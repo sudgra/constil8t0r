@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.182</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.183</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -5896,7 +5896,8 @@ input[type="range"]:hover, select:hover, .fx-fader:hover{outline:1px solid rgba(
 </style>
 <script id="v688-release-hold-behavior">
 (()=>{
- const redButtons=[document.querySelector('[data-quick="all"]'),document.getElementById('releaseAll')].filter(Boolean);
+ const redButtons=[document.querySelector('[data-quick="all"]'),document.getElementById('releaseAll'),document.querySelector('[data-quick="release"]'),document.getElementById('release')].filter(Boolean);
+ const selectedButton=b=>b.id==="release"||b.dataset.quick==="release";
  const main=document.getElementById('releaseSec'),quick=document.getElementById('quickReleaseTime');
  if(!redButtons.length||!main)return;
  const hud=document.createElement('div');hud.className='xy-release-hold-hud';hud.hidden=true;hud.setAttribute('role','status');
@@ -5917,8 +5918,8 @@ input[type="range"]:hover, select:hover, .fx-fader:hover{outline:1px solid rgba(
  };
  let session=null,hideTimer=null;
  const hide=()=>{hud.hidden=true};
- const show=(b)=>{clearTimeout(hideTimer);hud.hidden=false;const r=b.getBoundingClientRect();hud.style.left=Math.max(72,Math.min(innerWidth-72,r.left+r.width/2))+'px';hud.style.top=Math.max(76,r.top-9)+'px';};
- const finish=(performRelease=false)=>{if(!session)return;const wasActive=session.active;clearTimeout(session.timer);session.button.classList.remove('release-holding');if(wasActive){hideTimer=setTimeout(hide,650);}else hide();session=null;if(wasActive&&performRelease&&typeof releaseAll==='function')releaseAll();};
+ const show=(b)=>{clearTimeout(hideTimer);hud.querySelector('.release-hud-label').textContent=selectedButton(b)?'SELECTED RELEASE':'GLOBAL RELEASE';hud.hidden=false;const r=b.getBoundingClientRect();hud.style.left=Math.max(72,Math.min(innerWidth-72,r.left+r.width/2))+'px';hud.style.top=Math.max(76,r.top-9)+'px';};
+ const finish=(performRelease=false)=>{if(!session)return;const wasActive=session.active,selected=selectedButton(session.button);clearTimeout(session.timer);session.button.classList.remove('release-holding');if(wasActive){hideTimer=setTimeout(hide,650);}else hide();session=null;if(wasActive&&performRelease){if(selected)releaseSelected();else releaseAll();}};
  for(const button of redButtons){
   button.title+=' · hold / drag to set release (1–60 s), let go to release';
   button.addEventListener('pointerdown',e=>{
@@ -7676,7 +7677,7 @@ body[data-instrument-style=monograph] .gravity-wheel::before,body[data-instrumen
 .gravity-wheel:focus-visible .gravity-track{background:#bce9db!important}
 .build174{position:absolute;right:0;bottom:-3px;font:italic 600 9px system-ui;letter-spacing:.13em;color:currentColor;opacity:.55;pointer-events:none;white-space:nowrap}
 body:not(.constil-started) .feedback174,body:not(.constil-started) .build174{visibility:hidden}
-</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v6.182';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
+</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v6.183';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
 <script id="v6175-quiet-script">(()=>{
 const tip=document.createElement('div');tip.className='quiet175-tip';tip.setAttribute('role','tooltip');document.body.append(tip);let timer,owner;
 function hide(){clearTimeout(timer);tip.classList.remove('visible');owner=null}
@@ -7782,4 +7783,10 @@ if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(
  add('Grain Field','morph',()=>document.querySelector('.xy-performance-bar [data-quick="morph"]')?.click());
  function layout(){if(mq.matches){for(const el of groups){el.classList.add('mobile-fx-group');body.insertBefore(el,body.querySelector('.section'));}}else{groups.forEach((el,i)=>{homes[i].after(el);el.classList.remove('mobile-fx-group')})}}
  if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(layout);layout();
-})();</script></body></html>
+})();</script><style id="v6183-gravity-field">
+.gravity-wheel .gravity-fill::before{content:"";position:absolute;display:block;inset:-6px -9px -5px -95px!important;opacity:.95!important;background:radial-gradient(ellipse 75% 65% at 91% 55%,rgba(121,222,193,.40),transparent 100%),radial-gradient(ellipse 65% 43% at 80% 24%,rgba(143,233,207,.27),transparent 100%),radial-gradient(ellipse 60% 48% at 86% 82%,rgba(78,167,158,.28),transparent 100%)!important;filter:none!important;mask-image:none!important;-webkit-mask-image:none!important;transform-origin:100% 100%;animation:gravityField183 12s ease-in-out infinite alternate!important;pointer-events:none}
+.gravity-wheel[aria-valuenow="0"] .gravity-fill::before{display:none!important}
+@keyframes gravityField183{0%{transform:translate(-1px,0) scale(.86,.96)}50%{transform:translate(-6px,-3px) scale(1.04,1.02)}100%{transform:translate(1px,2px) scale(.93,.98)}}
+@media(pointer:coarse) and (max-width:950px){body .gravity-wheel .gravity-fill::before{inset:-4px -6px -4px -45px!important}}
+@media(prefers-reduced-motion:reduce){.gravity-wheel .gravity-fill::before{animation:none!important}}
+</style></body></html>
