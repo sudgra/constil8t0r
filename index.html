@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.181</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.182</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -7676,7 +7676,7 @@ body[data-instrument-style=monograph] .gravity-wheel::before,body[data-instrumen
 .gravity-wheel:focus-visible .gravity-track{background:#bce9db!important}
 .build174{position:absolute;right:0;bottom:-3px;font:italic 600 9px system-ui;letter-spacing:.13em;color:currentColor;opacity:.55;pointer-events:none;white-space:nowrap}
 body:not(.constil-started) .feedback174,body:not(.constil-started) .build174{visibility:hidden}
-</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v6.181';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
+</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v6.182';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
 <script id="v6175-quiet-script">(()=>{
 const tip=document.createElement('div');tip.className='quiet175-tip';tip.setAttribute('role','tooltip');document.body.append(tip);let timer,owner;
 function hide(){clearTimeout(timer);tip.classList.remove('visible');owner=null}
@@ -7763,4 +7763,23 @@ const add=(label,key,fn)=>{if(bar.querySelector('[data-action="'+key+'"]'))retur
 add('Release','release',()=>document.querySelector('.xy-performance-bar [data-quick="release"]')?.click());add('Keyboard','keys',()=>document.querySelector('.xy-performance-bar [data-quick="keys"]')?.click());add('Spawn','spawn',()=>setXYTool('spawn'));add('Delete','delete',()=>setXYTool('delete'));
 const tone=bar.querySelector('[data-action="tone"]');if(tone)tone.onclick=()=>{const b=[...document.querySelectorAll('.desktop-dock button')].find(x=>/^(tone|oscillators|sound)$/i.test(x.textContent.trim()));if(b)b.click();else document.querySelector('.performance-rail.left .rail-group')?.scrollIntoView();};
 if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(layout);layout();
+})();</script><style id="v6182-mobile-controls">
+@media (pointer:coarse) and (max-width:950px){
+ body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ body input:not([readonly]):not([type=range]):not([type=checkbox]):not([type=button]),body textarea,body [contenteditable=true]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+ #mobile159 .feedback174,#mobile159 [data-action=delete],#mobile159 [data-action=spawn]{display:none!important}
+ #panel-fx .mobile-fx-group{display:block;margin:10px 0;padding:10px;border:1px solid #39434a;border-radius:5px}
+ #panel-fx .mobile-fx-group .rail-title{margin-bottom:8px}
+}
+</style><script id="v6182-mobile-controls-script">(()=>{
+ const mq=matchMedia('(pointer:coarse) and (max-width:950px)');
+ const bar=document.getElementById('mobile159'),body=document.querySelector('#panel-fx .panel-body');
+ const groups=[document.querySelector('.performance-rail.right .fx-console')?.closest('.rail-group'),document.querySelector('.performance-rail.right .master-performance')].filter(Boolean);
+ if(!bar||!body||groups.length!==2)return;
+ const homes=groups.map(el=>{const marker=document.createComment('mobile FX home');el.before(marker);return marker});
+ const add=(label,key,handler)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.action=key;b.onclick=handler;bar.insertBefore(b,bar.querySelector('.mobile159-note'));};
+ add('Release Cluster','releaseCluster',()=>document.getElementById('releaseCluster')?.click());
+ add('Grain Field','morph',()=>document.querySelector('.xy-performance-bar [data-quick="morph"]')?.click());
+ function layout(){if(mq.matches){for(const el of groups){el.classList.add('mobile-fx-group');body.insertBefore(el,body.querySelector('.section'));}}else{groups.forEach((el,i)=>{homes[i].after(el);el.classList.remove('mobile-fx-group')})}}
+ if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(layout);layout();
 })();</script></body></html>
