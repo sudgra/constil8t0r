@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.184</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v7.0 experimental</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -7677,7 +7677,7 @@ body[data-instrument-style=monograph] .gravity-wheel::before,body[data-instrumen
 .gravity-wheel:focus-visible .gravity-track{background:#bce9db!important}
 .build174{position:absolute;right:0;bottom:-3px;font:italic 600 9px system-ui;letter-spacing:.13em;color:currentColor;opacity:.55;pointer-events:none;white-space:nowrap}
 body:not(.constil-started) .feedback174,body:not(.constil-started) .build174{visibility:hidden}
-</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v6.184';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
+</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v7.0 experimental';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
 <script id="v6175-quiet-script">(()=>{
 const tip=document.createElement('div');tip.className='quiet175-tip';tip.setAttribute('role','tooltip');document.body.append(tip);let timer,owner;
 function hide(){clearTimeout(timer);tip.classList.remove('visible');owner=null}
@@ -7789,4 +7789,43 @@ if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(
 .xy-release-hold-hud[data-release-kind="selected"] .release-hud-time{color:inherit}
 :is(#release,[data-quick="release"]).release-holding{outline-color:currentColor!important}
 body[data-instrument-style=monograph] :is(#release,.xy-performance-bar [data-quick="release"]){color:#c4d2d0!important;border-color:#586865!important;background:#222b2c!important}
-</style></body></html>
+</style><style id="v7-workspaces-style">
+.workspace-nav{display:none}
+@media (min-width:951px) and (pointer:fine){
+ body.constil-started .workspace-nav{display:flex;align-items:center;gap:4px;padding:7px 10px;margin:0 10px 5px;border:1px solid #394b4b;border-radius:6px;background:#141d20;color:#acc4bf}
+ .workspace-nav .workspace-label{font:600 10px system-ui;letter-spacing:.14em;text-transform:uppercase;margin-right:10px;color:#789790}
+ .workspace-nav button{background:transparent;color:#a6bbb6;border:1px solid transparent;border-radius:4px;padding:8px 14px;font:600 12px system-ui;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+ .workspace-nav button:hover,.workspace-nav button:focus-visible{border-color:#6f988e;color:#eefbf6}
+ .workspace-nav button[aria-pressed=true]{background:#31564e;color:#f0fff8;border-color:#729e90}
+ .workspace-nav .workspace-more{margin-left:auto;border-color:#465b58;font-weight:500}
+ body[data-instrument-style=monograph] .workspace-nav{background:#101010;border-color:#393939}
+ body[data-instrument-style=monograph] .workspace-nav button[aria-pressed=true]{background:#353535;border-color:#aaa;color:#fff}
+ body[data-workspace=create]:not(.workspace-more):not(.beta-focus) .performance-grid{grid-template-columns:clamp(170px,15vw,230px) minmax(0,1fr)!important}
+ body[data-workspace=create]:not(.workspace-more) .performance-rail.right{display:none!important}
+ body[data-workspace=create]:not(.workspace-more) .performance-rail.left>.rail-group:not([data-workspace-create]){display:none!important}
+ body[data-workspace=perform]:not(.workspace-more) .performance-rail>.rail-group:not([data-workspace-perform]){display:none!important}
+ body[data-workspace=create]:not(.workspace-more) .desktop-dock,body[data-workspace=perform]:not(.workspace-more) .desktop-dock{display:none!important}
+ body[data-workspace=create]:not(.workspace-more) .constil-recorder:not(.recording){display:none!important}
+ body[data-workspace=perform]:not(.workspace-more) .foot-tip,body[data-workspace=create]:not(.workspace-more) .foot-tip{display:none!important}
+ body[data-workspace=perform]:not(.workspace-more) .performance-grid{grid-template-columns:clamp(150px,12vw,190px) minmax(0,1fr) clamp(170px,14vw,220px)!important}
+ body.beta-focus .performance-rail{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.workspace-nav button{transition:none}}
+</style>
+<script id="v7-workspaces-controller">(()=>{
+ const grid=document.querySelector('.performance-grid');if(!grid)return;
+ const left=[...document.querySelectorAll('.performance-rail.left>.rail-group')],right=[...document.querySelectorAll('.performance-rail.right>.rail-group')];
+ [0,1,2,3].forEach(i=>left[i]?.setAttribute('data-workspace-create',''));
+ [2,3,4].forEach(i=>left[i]?.setAttribute('data-workspace-perform',''));
+ [0,1].forEach(i=>right[i]?.setAttribute('data-workspace-perform',''));
+ const nav=document.createElement('nav');nav.className='workspace-nav';nav.setAttribute('aria-label','Creative workspace');
+ const label=document.createElement('span');label.className='workspace-label';label.textContent='Workspace';nav.append(label);
+ const modes=[['create','Create','Start with voices, shapes and harmony'],['adjust','Adjust','Shape voices, effects and settings'],['perform','Perform','Play, transform and record']];
+ const buttons=[];let current='create';
+ for(const [id,title,tip] of modes){const b=document.createElement('button');b.type='button';b.textContent=title;b.title=tip;b.addEventListener('click',()=>select(id));nav.append(b);buttons.push([id,b]);}
+ const more=document.createElement('button');more.type='button';more.className='workspace-more';more.textContent='More controls';more.title='Show all controls without changing workspace';nav.append(more);
+ function sync(){document.body.dataset.workspace=current;buttons.forEach(([id,b])=>b.setAttribute('aria-pressed',String(id===current)));const expanded=document.body.classList.contains('workspace-more');more.setAttribute('aria-pressed',String(expanded));more.textContent=expanded?'Fewer controls':'More controls';more.hidden=current==='adjust';requestAnimationFrame(()=>{if(typeof resizeConstellation==='function')resizeConstellation()});}
+ function select(id){current=id;document.body.classList.remove('workspace-more');sync()}
+ more.addEventListener('click',()=>{document.body.classList.toggle('workspace-more');sync()});grid.before(nav);sync();
+})();</script>
+</body></html>
