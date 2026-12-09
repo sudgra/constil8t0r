@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.184</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.185</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
- const blocked=!appleMobile&&(/Windows|Android/i.test(ua)||/Win|Android/i.test(platform));
+ const isWindows=!appleMobile&&(/Windows/i.test(ua)||/^Win/i.test(platform));
+ if(isWindows)document.documentElement.classList.add('constil-windows');
+ const blocked=!appleMobile&&(/Android/i.test(ua)||/Android/i.test(platform));
  if(!blocked)return;
  // Stop parsing the instrument on unsupported platforms, before audio or visual setup.
- document.write('<style>html{color-scheme:dark;background:#101519;color:#dce5e2;font:15px/1.6 system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center}section{max-width:360px;padding:32px}h1{font-size:clamp(28px,7vw,42px);letter-spacing:.08em;font-weight:600;margin:0}h2{font-size:15px;margin-top:30px}p{color:#a7b8b4}plaintext{display:none!important}</style><body><section><h1>constil8t0R</h1><p>Experimental instrument &middot; Beta</p><h2>Supported platforms</h2><p>macOS &mdash; Chrome or Safari recommended<br>iPhone / iPad &mdash; Safari (experimental)</p><p>Windows and Android support is currently in development.</p></section><plaintext hidden>');
+ document.write('<style>html{color-scheme:dark;background:#101519;color:#dce5e2;font:15px/1.6 system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center}section{max-width:360px;padding:32px}h1{font-size:clamp(28px,7vw,42px);letter-spacing:.08em;font-weight:600;margin:0}h2{font-size:15px;margin-top:30px}p{color:#a7b8b4}plaintext{display:none!important}</style><body><section><h1>constil8t0R</h1><p>Experimental instrument &middot; Beta</p><h2>Supported platforms</h2><p>macOS &mdash; Chrome or Safari recommended<br>iPhone / iPad &mdash; Safari (experimental)</p><p>Android support is currently in development.</p></section><plaintext hidden>');
 })();
 </script>
 <style>
@@ -2888,7 +2890,9 @@ function endPointer(e){
   state.drag=null;
 }
 sky.addEventListener('pointerup',endPointer);sky.addEventListener('pointercancel',endPointer);
-const visualDetail={on:true};
+// Windows begins with lower visual load; the existing Visual control can restore detail.
+const visualDetail={on:!document.documentElement.classList.contains('constil-windows')};
+if(!visualDetail.on){$('visualQuiet').setAttribute('aria-pressed','false');$('visualQuiet').textContent='· minimal'}
 $('visualQuiet').onclick=()=>{visualDetail.on=!visualDetail.on;$('visualQuiet').setAttribute('aria-pressed',String(visualDetail.on));$('visualQuiet').textContent=visualDetail.on?'✧ visual':'· minimal'};
 function atmosphericField(t,W,H){
  if(!visualDetail.on)return;
@@ -3026,7 +3030,7 @@ const W=sky.width,H=sky.height;cx.fillStyle=document.body.dataset.instrumentStyl
 if(document.body.classList.contains('orion163-ready')){cx.clearRect(0,0,W,H);}
 // Compute each visual planet once per frame, rather than filtering all voices
 // for every grid sample. Fades smoothly back to flat without any voices.
-const lensPlanets=state.voices.filter(v=>!v.dead&&!v.releaseAt).slice(0,64).map(v=>({
+const lensPlanets=(!document.documentElement.classList.contains('constil-windows')||visualDetail.on?state.voices:[]).filter(v=>!v.dead&&!v.releaseAt).slice(0,64).map(v=>({
  x:panX(v.pan),y:midiY(clamp(v.midi,minMidi,maxMidi)),
  radius:9+Math.min(8,(v.driftDepth||0)*5),seed:(Number(v.id)||0)*.39
 }));
@@ -7677,7 +7681,7 @@ body[data-instrument-style=monograph] .gravity-wheel::before,body[data-instrumen
 .gravity-wheel:focus-visible .gravity-track{background:#bce9db!important}
 .build174{position:absolute;right:0;bottom:-3px;font:italic 600 9px system-ui;letter-spacing:.13em;color:currentColor;opacity:.55;pointer-events:none;white-space:nowrap}
 body:not(.constil-started) .feedback174,body:not(.constil-started) .build174{visibility:hidden}
-</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v6.184';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
+</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v6.185';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
 <script id="v6175-quiet-script">(()=>{
 const tip=document.createElement('div');tip.className='quiet175-tip';tip.setAttribute('role','tooltip');document.body.append(tip);let timer,owner;
 function hide(){clearTimeout(timer);tip.classList.remove('visible');owner=null}
@@ -7789,4 +7793,11 @@ if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(
 .xy-release-hold-hud[data-release-kind="selected"] .release-hud-time{color:inherit}
 :is(#release,[data-quick="release"]).release-holding{outline-color:currentColor!important}
 body[data-instrument-style=monograph] :is(#release,.xy-performance-bar [data-quick="release"]){color:#c4d2d0!important;border-color:#586865!important;background:#222b2c!important}
+</style><style id="v6185-windows-compatibility">
+@media (min-width:951px) and (pointer:fine){
+ html.constil-windows body.constil-started .brand-lockup svg{max-height:80px!important;width:auto!important;max-width:100%!important}
+ html.constil-windows body.constil-started .brand-header{min-height:0!important;padding-top:4px!important;padding-bottom:4px!important}
+}
+html.constil-windows .gravity-wheel .gravity-fill::before{filter:none!important}
+html.constil-windows #orion163 .orion163-layer{animation:none!important;will-change:auto!important}
 </style></body></html>
