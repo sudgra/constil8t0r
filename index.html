@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.186</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.187</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -2428,7 +2428,7 @@ function chooseConstellationShape(index){
  document.querySelectorAll('[data-constellation-index]').forEach(b=>b.classList.toggle('active',Number(b.dataset.constellationIndex)===constellationIndex));
 }
 function renderConstellationPicker(node){if(!node)return;node.replaceChildren();const fragment=document.createDocumentFragment();constellationTemplates.forEach((shape,i)=>{const b=document.createElement('button');b.type='button';b.dataset.constellationIndex=i;b.innerHTML=shapeSvg(shape)+'<span>'+shape.name+'</span>';b.title='Place '+shape.name+' · '+shape.points.length+' stars';b.addEventListener('click',()=>{chooseConstellationShape(i);setSpawnMode('constellation')});fragment.append(b)});node.append(fragment);chooseConstellationShape(constellationIndex)}
-let spawnPreview={p:null,angle:0,scale:1,alpha:0,gesture:null,cluster:null,readyAt:0};
+let spawnPreview={p:null,angle:0,scale:1,alpha:0,gesture:null,cluster:null,readyAt:0,offset:null};
 function previewReady(){return document.body.classList.contains('constil-started')&&!document.body.classList.contains('constil-first-reveal')}
 function previewOffsets(mode){
  const spread=state.spawnSpread, a=spawnPreview.angle, scale=spawnPreview.scale, c=Math.cos(a),sn=Math.sin(a);
@@ -2452,7 +2452,7 @@ function drawSpawnPreview(t,dt){
  cx.save();cx.globalAlpha=spawnPreview.alpha*.65;cx.strokeStyle='#a5d9cd';cx.fillStyle='#c1e9df';cx.lineWidth=1;
  if(mode==='constellation')for(const [a,b] of chosenConstellation().edges){if(!pts[a]||!pts[b])continue;cx.beginPath();cx.moveTo(...pts[a]);cx.lineTo(...pts[b]);cx.stroke()}
  for(const [x,y] of pts){cx.beginPath();cx.arc(x,y,3,0,Math.PI*2);cx.fill();cx.beginPath();cx.arc(x,y,8+Math.sin(t*.002)*1.5,0,Math.PI*2);cx.stroke()}
- cx.globalAlpha=spawnPreview.alpha*.7;cx.font='11px system-ui';cx.fillText(mode==='one'?'SOLO':mode==='cluster'?'CLUSTER':'CONSTELLATION',clamp(p.x+12,8,sky.width-105),clamp(p.y-14,15,sky.height-8));cx.restore();
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches, wave=still?0:Math.sin(t*.0018);cx.globalAlpha=spawnPreview.alpha*(.55+.19*wave);cx.font='10px system-ui';cx.fillText(mode==='one'?'SOLO':mode==='cluster'?'CLUSTER':'CONSTELLATION',clamp(p.x+12,8,sky.width-105),clamp(p.y-16+wave*3,15,sky.height-8));cx.restore();
 }
 function spawnConstellation(p){
  const template=chosenConstellation();const centerPitch=yMidi(p.y),centerPan=xPan(p.x),group=state.nextId;
@@ -2756,7 +2756,7 @@ window.addEventListener('resize',resizeConstellation);requestAnimationFrame(resi
 function canvasPt(e){const r=sky.getBoundingClientRect();return {x:(e.clientX-r.left)*sky.width/r.width,y:(e.clientY-r.top)*sky.height/r.height}}
 function hit(p){let best=null,dist=22;for(const v of state.voices){if(v.dead||v.releaseAt)continue;const d=Math.hypot(panX(v.pan)-p.x,midiY(v.midi)-p.y);if(d<dist){best=v;dist=d}}return best}
 sky.addEventListener('pointerleave',()=>{if(!spawnPreview.gesture)spawnPreview.p=null});
-sky.addEventListener('pointerup',e=>{const q=spawnPreview.gesture;if(!q||q.id!==e.pointerId)return;spawnPreview.gesture=null;if(performance.now()-q.start<220&&Math.hypot(canvasPt(e).x-q.p.x,canvasPt(e).y-q.p.y)<9&&state.xyTool==='spawn'){spawnAtPoint(q.p);spawnPreview.cluster=null;}spawnPreview.p=canvasPt(e);});
+sky.addEventListener('pointerup',e=>{const q=spawnPreview.gesture;if(!q||q.id!==e.pointerId)return;spawnPreview.gesture=null;if(performance.now()-q.start<220&&Math.hypot(canvasPt(e).x-q.p.x,canvasPt(e).y-q.p.y)<9&&state.xyTool==='spawn'){spawnAtPoint(q.p);spawnPreview.cluster=null;}const end=canvasPt(e);if(performance.now()-q.start>=220){spawnPreview.offset={x:q.p.x-end.x,y:q.p.y-end.y};spawnPreview.p=q.p;}else{spawnPreview.offset=null;spawnPreview.p=end;}});
 sky.addEventListener('pointercancel',()=>{spawnPreview.gesture=null;spawnPreview.p=null});
 sky.addEventListener('wheel',e=>{if(!previewReady()||state.xyTool!=='spawn'||state.spawnMode==='one'||e.ctrlKey||e.metaKey)return;e.preventDefault();spawnPreview.angle+=clamp(e.deltaY*(e.deltaMode===1?16:1),-100,100)*.003;spawnPreview.p=canvasPt(e);},{passive:false});
 state.xyTool='spawn';
@@ -2874,7 +2874,7 @@ sky.addEventListener('pointerdown',e=>{
 });
 sky.addEventListener('pointermove',e=>{
  const p=canvasPt(e);
- if(e.pointerType==='mouse'){const q=spawnPreview.gesture;if(q&&q.id===e.pointerId){if(performance.now()-q.start>220){spawnPreview.scale=clamp(q.scale+(q.p.y-p.y+p.x-q.p.x)/120,.35,2.4);}return;}spawnPreview.p=p;}
+ if(e.pointerType==='mouse'){const q=spawnPreview.gesture;if(q&&q.id===e.pointerId){if(performance.now()-q.start>220){spawnPreview.scale=clamp(q.scale+(q.p.y-p.y+p.x-q.p.x)/120,.35,2.4);}return;}if(spawnPreview.offset){spawnPreview.offset.x*=.86;spawnPreview.offset.y*=.86;spawnPreview.p={x:p.x+spawnPreview.offset.x,y:p.y+spawnPreview.offset.y};}else spawnPreview.p=p;}
  if(state.marquee&&state.marquee.ptr===e.pointerId){state.marquee.end=p;return}
  if(!state.drag||state.drag.ptr!==e.pointerId)return;
  const old=state.drag.last,dx=xPan(p.x)-xPan(old.x),dy=yMidi(p.y)-yMidi(old.y);
@@ -7712,7 +7712,7 @@ body[data-instrument-style=monograph] .gravity-wheel::before,body[data-instrumen
 .gravity-wheel:focus-visible .gravity-track{background:#bce9db!important}
 .build174{position:absolute;right:0;bottom:-3px;font:italic 600 9px system-ui;letter-spacing:.13em;color:currentColor;opacity:.55;pointer-events:none;white-space:nowrap}
 body:not(.constil-started) .feedback174,body:not(.constil-started) .build174{visibility:hidden}
-</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v6.186';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
+</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v6.187';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
 <script id="v6175-quiet-script">(()=>{
 const tip=document.createElement('div');tip.className='quiet175-tip';tip.setAttribute('role','tooltip');document.body.append(tip);let timer,owner;
 function hide(){clearTimeout(timer);tip.classList.remove('visible');owner=null}
