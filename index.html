@@ -3366,7 +3366,7 @@ function openStepEditor(index){const s=state.keyboard.sequence[index];if(!s)retu
  panel.hidden=false;updateWorkstation();
 }
 function updateSequenceUI(){const k=state.keyboard,elem=$('sequenceSteps');elem.classList.toggle('reverse-playback',!!k.reverseVisual);elem.replaceChildren();if(!k.sequence.length){elem.textContent='No recorded chords yet';return}
- k.sequence.forEach((s,i)=>{const b=document.createElement('button');b.className='step-tag'+(k.playing&&i===((k.stepIndex-1+k.sequence.length)%k.sequence.length)?' current':'');b.innerHTML='<small>'+(i+1)+'</small>'+formatStep(s);b.title='Click to audition';b.onclick=()=>triggerSequenceStep(s,true);elem.append(b)});
+ k.sequence.forEach((s,i)=>{const b=document.createElement('button');b.className='step-tag'+(k.playing&&i===((k.stepIndex-1+k.sequence.length)%k.sequence.length)?' current':'');const stepNumber=document.createElement('small');stepNumber.textContent=String(i+1);b.append(stepNumber,document.createTextNode(formatStep(s)));b.title='Click to audition';b.onclick=()=>triggerSequenceStep(s,true);elem.append(b)});
 }
 function triggerSequenceStep(step,fromLoop=true){
  if(!state.keyboard.enabled)setKeyboardEnabled(true);
