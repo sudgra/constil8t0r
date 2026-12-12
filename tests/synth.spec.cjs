@@ -40,3 +40,43 @@ test('recovery survives a reload and the periodic save',async({page})=>{
   await page.waitForTimeout(11000);
   expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k))?.name,storageKey)).toBe('Solstice');
 });
+test('round trip a performance download and undo',async({page})=>{
+  await begin(page);
+  await page.evaluate(()=>document.getElementById('loadPreset').click());
+  const scene=await save(page);
+  await load(page,{...scene,name:'Returned'});
+  await expect(page.locator('.session-dialog')).toBeHidden();
+  await expect(page.locator('#sessionName')).toHaveValue('Returned');
+  expect(await count(page)).toBe(scene.voices.length);
+  await page.locator('#sessionUndo').click();
+  expect(await count(page)).toBe(scene.voices.length);
+});
+test('invalid nested data and a failed audio allocation preserve the original oscillators',async({page})=>{
+  await begin(page);
+  const scene=await save(page);
+  const key=storageKey;
+  await page.evaluate(k=>{window.original=state.voices.slice();window.raw=localStorage.getItem(k)},key);
+  for(const patch of [
+    {keyboard:{sequence:[{root:0,quality:'<b>invalid</b>'}]}},
+    {keyboard:{sequence:[{key:'invalid',mode:'shape'}]}},
+    {voices:[null]}, {state:{quality:'constructor'}}, {selected:{}},
+    {constellations:[{id:1,ids:[1],edges:[null]}]}, {keyboard:{sequence:null}},
+    {voices:Array(129).fill(scene.voices[0])}, {transport:{beats:0}},
+    {ui:{wave:{}}}, {midiLearn:{bad:null}}, {state:{fx:{feedback:10}}}
+  ]){
+    await page.evaluate(()=>document.querySelector('#sessionMessage').textContent='');
+    await load(page,{...scene,...patch});
+    await expect(page.locator('#sessionMessage')).toContainText('failed');
+  }
+  await page.evaluate(()=>{
+    const real=state.audio.createOscillator.bind(state.audio);
+    let calls=0;
+    state.audio.createOscillator=()=>{
+      if(++calls===4){state.audio.createOscillator=real;throw Error('test allocation failure')}
+      return real();
+    };
+  });
+  await load(page,scene);
+  await expect(page.locator('#sessionMessage')).toContainText('test allocation failure');
+  expect(await page.evaluate(k=>window.original.every((v,i)=>!v.dead&&v===state.voices[i])&&localStorage.getItem(k)===window.raw,key)).toBe(true);
+});

@@ -4027,7 +4027,7 @@ function midiMappedEvent(data){if(!data||data.length<3)return false;const comman
 }
 midiLoadMappings();midiRenderLearnRows();
 $('midiClearMappings').onclick=()=>{if(!confirm('Clear all MIDI assignments?'))return;midiLearnMappings={};midiLearningTarget=null;midiSaveMappings();midiRenderLearnRows();$('midiLearnStatus').textContent='Mappings cleared'};
-window.constilMidiMappings={get:()=>JSON.parse(JSON.stringify(midiLearnMappings)),set:(data)=>{if(!data||typeof data!=='object')return;midiLearnMappings={};for(const [id,m] of Object.entries(data))if(midiLearnDefs[id]&&m&&['cc','note'].includes(m.type)&&Number.isInteger(m.number)&&m.number>=0&&m.number<128)midiLearnMappings[id]={type:m.type,number:m.number,channel:Math.max(0,Math.min(15,Number(m.channel)||0)),mode:m.mode==='relative'?'relative':'absolute'};midiSaveMappings();midiRenderLearnRows()}};
+window.constilMidiMappings={get:()=>JSON.parse(JSON.stringify(midiLearnMappings)),set:(data)=>{if(!data||typeof data!=='object')return;midiLearnMappings={};for(const [id,m] of Object.entries(data))if(Object.hasOwn(midiLearnDefs,id)&&m&&['cc','note'].includes(m.type)&&Number.isInteger(m.number)&&m.number>=0&&m.number<128)midiLearnMappings[id]={type:m.type,number:m.number,channel:Math.max(0,Math.min(15,Number(m.channel)||0)),mode:m.mode==='relative'?'relative':'absolute'};midiSaveMappings();midiRenderLearnRows()}};
 function onMidiMessage(e){const data=e.data;if(!data||data.length<3)return;
  if(midiMappedEvent(data))return;
  if((data[0]&0xf0)===0x80&&Object.values(midiLearnMappings).some(m=>m.type==='note'&&m.number===data[1]&&m.channel===(data[0]&15)))return;
@@ -6377,6 +6377,102 @@ main:fullscreen .stage{margin-bottom:0!important}
  const vFields=['id','group','midi','base','pan','basePan','target','wave','character','driftDepth','localGravity','driftSpeed','driftPath','level','tone','width','shimmer','grain','phase','phase2','spd','pitchMode','positionMode','constellationId','constellationNode','constellationLinked','constellationAnchorMidi','constellationAnchorPan','spawnInitialSpread','attackDuration','singleNoteKey','morphGroup'];
  const groupFields=['kind','name','ids','edges','centerMidi','centerPan','holdSeconds','releaseSeconds','phase'];
  const uiIgnore=new Set(['audioInputDevice','sessionFile','sessionName','editStepBeats','editStepHold','editStepRoot','editStepQuality','mainPlay','stepSeconds','morphEnabled','morphMixSlider','morphFxSlider']);
+ // Only user-controlled, portable parameters cross the project boundary.
+ // Keep audio nodes, timer handles and frame clocks out of files and undo.
+ const sceneKeys='gravity motion wander bright volume release edgeEchoOn edgeEchoAmount root quality nextId spawnMode spawnSpread xMapping yMapping xDepth yDepth chordLife freeze'.split(' ');
+ const keyboardKeys='enabled shape transposition octave glide bloom autoShuffle shuffleRange sequence record reverseVisual seconds mode scope inputMode'.split(' ');
+ const sections={
+  morph:'enabled x y mix nextGroup radius strength drift mode grainSize density texture wet sync character outputDb',
+  envelope:'attack triggerOn gap triggerAttack',
+  performance:'filter delayMix delayFeedback division sweepTailAmount sweepTailFeedback',
+  fx:'shimmer grain shimmerAmount grainAmount grainLength shimmerPitch reverbAmount reverbDecay shimmerCutoff grainCutoff delayCutoff feedback preDelay subAmount rootSubAmount hold plateOn'
+ };
+ for(const name in sections)sections[name]=sections[name].split(' ');
+ const pick=(obj,keys)=>Object.fromEntries(keys.filter(k=>Object.hasOwn(obj,k)).map(k=>[k,obj[k]]));
+ function applyParameters(sf){
+  Object.assign(state,pick(sf,sceneKeys));
+  for(const name in sections)Object.assign(state[name],pick(sf[name]||{},sections[name]));
+ }
+ function validateProject(p){
+  const check=(ok,where)=>{if(!ok)throw Error('Invalid '+where+'. Current performance kept.')};
+  const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+  const number=(x,min=-1e9,max=1e9)=>Number.isFinite(x)&&x>=min&&x<=max;
+  const id=x=>Number.isSafeInteger(x)&&x>=0&&x<Number.MAX_SAFE_INTEGER;
+  const short=x=>typeof x==='string'&&x.length<=256;
+  const list=(x,n)=>Array.isArray(x)&&x.length<=n;
+  const has=(map,k)=>short(k)&&Object.hasOwn(map,k);
+  function scalars(data,template,keys){
+   check(obj(data),'settings');
+   for(const [key,value] of Object.entries(pick(data,keys))){
+    check(typeof value===typeof template[key]&&(number(value)||short(value)||typeof value==='boolean'),key);
+   }
+  }
+  check(obj(p)&&p.format==='constil8tor-performance'&&p.version===1&&obj(p.state)&&obj(p.keyboard),'project format');
+  check(Array.isArray(p.voices)&&list(p.constellations,4096),'scene');
+  if(p.voices.length>activeVoiceLimit())throw Error('This project needs '+p.voices.length+' voices. Current limit is '+activeVoiceLimit()+'.');
+  check(p.name===undefined||short(p.name),'project name');
+  const sf=p.state,k=p.keyboard;
+  scalars(sf,state,sceneKeys);
+  for(const name in sections)if(sf[name]!==undefined)scalars(sf[name],state[name],sections[name]);
+  for(const key of ['volume','gravity','motion','wander','bright','edgeEchoAmount','spawnSpread'])if(key in sf)check(number(sf[key],0,1),key);
+  for(const [name,keys] of Object.entries({fx:['shimmerAmount','grainAmount','reverbAmount','feedback','subAmount','rootSubAmount'],performance:['delayMix','delayFeedback','sweepTailAmount','sweepTailFeedback'],morph:['mix','wet','texture','strength','character']})){
+   for(const key of keys)if(sf[name]?.[key]!==undefined)check(number(sf[name][key],0,1),key);
+  }
+  if(sf.fx?.grainLength!==undefined)check(number(sf.fx.grainLength,.01,1),'grain size');
+  if(sf.fx?.shimmerPitch!==undefined)check(number(sf.fx.shimmerPitch,.25,4),'shimmer pitch');
+  if(sf.morph?.outputDb!==undefined)check(number(sf.morph.outputDb,-90,12),'output level');
+  if(sf.volume!==undefined)check(sf.volume<=.7,'volume');
+  if(sf.fx?.reverbDecay!==undefined)check(number(sf.fx.reverbDecay,.1,18),'decay');
+  if('nextId' in sf)check(id(sf.nextId),'next voice');
+  if('spawnMode' in sf)check(['one','cluster','constellation'].includes(sf.spawnMode),'spawn mode');
+  const root=x=>Number.isInteger(x)&&x>=0&&x<12;
+  if('root' in sf)check(root(sf.root),'root');
+  if('quality' in sf)check(has(toneTable,sf.quality),'harmony');
+  scalars(k,state.keyboard,keyboardKeys.filter(key=>!['shape','sequence'].includes(key)));
+  check(list(k.shape??[],128)&&list(k.sequence??[],256),'keyboard');
+  if('shape' in k)check(Array.isArray(k.shape),'keyboard shape');
+  if('sequence' in k)check(Array.isArray(k.sequence),'sequence');
+  for(const sh of k.shape||[])check(obj(sh)&&id(sh.id)&&number(sh.midi)&&number(sh.pan),'keyboard shape');
+  for(const s of k.sequence||[]){
+   check(obj(s)&&(!('mode' in s)||['shape','smart'].includes(s.mode)),'step mode');
+   if('key' in s)check(has(KEYBOARD,s.key),'step key');
+   if(s.keyOrigin!=null)check(has(KEYBOARD,s.keyOrigin),'key origin');
+   if('root' in s||'quality' in s||!s.key)check(root(s.root)&&has(toneTable,s.quality),'step chord');
+   for(const key of ['beats','heldBeats','octave'])if(key in s)check(number(s[key],0,128),'step timing');
+  }
+  if('transport' in p){
+   check(obj(p.transport),'transport');
+   for(const key of ['bpm','beats'])if(key in p.transport)check(number(p.transport[key],.01,1000),key);
+  }
+  if('formationSeconds' in p)check(number(p.formationSeconds),'formation time');
+  if('constellationIndex' in p)check(id(p.constellationIndex)&&p.constellationIndex<constellationTemplates.length,'formation');
+  const seen=new Set();
+  for(const v of p.voices){
+   check(obj(v)&&id(v.id)&&!seen.has(v.id)&&number(v.base??v.midi)&&number(v.basePan??v.pan)&&SPAWN_WAVES.includes(v.wave),'voice');
+   seen.add(v.id);
+   for(const key of [...vFields,'ageSeconds'])if(key in v){
+    if(['wave','driftPath','pitchMode','positionMode','singleNoteKey'].includes(key))check(short(v[key]),key);
+    else if(key==='constellationLinked')check(typeof v[key]==='boolean',key);
+    else check(number(v[key]),key);
+   }
+   for(const key of ['level','tone','width','shimmer','grain','character'])if(key in v)check(number(v[key],0,4),key);
+  }
+  if('selected' in p)check(list(p.selected,128)&&p.selected.every(id),'selection');
+  seen.clear();
+  for(const g of p.constellations){
+   check(obj(g)&&id(g.id)&&!seen.has(g.id)&&list(g.ids,128)&&g.ids.every(id)&&list(g.edges,512),'formation');
+   seen.add(g.id);
+   for(const pair of g.edges)check(list(pair,2)&&pair.length===2&&pair.every(i=>id(i)&&i<128),'formation link');
+   for(const key of ['ageMs','centerMidi','centerPan','holdSeconds','releaseSeconds','phase'])if(key in g)check(number(g[key]),key);
+   for(const key of ['name','kind'])if(key in g)check(short(g[key]),key);
+  }
+  for(const key of ['oscCharacters','ui','mappings','midiLearn'])if(key in p)check(obj(p[key]),key);
+  for(const x of Object.values(p.oscCharacters||{}))check(number(x,0,1),'oscillator');
+  for(const x of Object.values(p.ui||{}))check(short(x)||typeof x==='boolean','control');
+  for(const x of Object.values(p.mappings||{}))check(short(x),'shortcut');
+  for(const x of Object.values(p.midiLearn||{}))check(obj(x)&&['cc','note'].includes(x.type)&&id(x.number)&&x.number<128&&(x.channel===undefined||number(x.channel,0,15)),'MIDI assignment');
+  return p;
+ }
  function serialize(){
   const now=performance.now();
   const ui={};for(const e of document.querySelectorAll('input[id],select[id]')){
@@ -6388,14 +6484,11 @@ main:fullscreen .stage{margin-bottom:0!important}
    out.ageSeconds=state.audio?Math.max(0,state.audio.currentTime-v.createdAt):0;
    return out;});
   const constellations=[];for(const [id,g] of constellationGroups){const out={id,ageMs:Math.max(0,now-(g.created||now))};for(const k of groupFields)if(g[k]!==undefined)out[k]=clone(g[k]);constellations.push(out)}
-  const stateFields={};for(const key of ['gravity','motion','wander','bright','volume','release','edgeEchoOn','edgeEchoAmount','root','quality','nextId','spawnMode','spawnSpread','xMapping','yMapping','xDepth','yDepth','chordLife','freeze'])stateFields[key]=state[key];
-  stateFields.morph=clone(state.morph);stateFields.envelope=clone(state.envelope);stateFields.performance={};stateFields.fx={};
-  for(const [k,v] of Object.entries(state.performance))if(['number','string','boolean'].includes(typeof v))stateFields.performance[k]=v;
-  for(const [k,v] of Object.entries(state.fx))if(['number','string','boolean'].includes(typeof v)&&k!=='ready')stateFields.fx[k]=v;
-  const k=state.keyboard;
-  const keyboard={};for(const key of ['enabled','shape','transposition','octave','glide','bloom','autoShuffle','shuffleRange','sequence','record','reverseVisual','seconds','mode','scope','inputMode'])if(k[key]!==undefined)keyboard[key]=clone(k[key]);
+  const stateFields=pick(state,sceneKeys);
+  for(const [name,keys] of Object.entries(sections))stateFields[name]=pick(state[name],keys);
+  const keyboard=clone(pick(state.keyboard,keyboardKeys));
   keyboard.playing=false;keyboard.paused=false;
-  return {format:'constil8tor-performance',version:1,savedAt:new Date().toISOString(),name:byId('sessionName')?.value||'Untitled constellation',state:stateFields,keyboard,transport:{bpm:state.transport.bpm,beats:state.transport.beats},voices,constellations,selected:[...state.selected].filter(id=>live.some(v=>v.id===id)),ui,mappings:typeof actionShortcuts!=='undefined'?clone(actionShortcuts):{},constellationIndex:typeof constellationIndex==='number'?constellationIndex:0,formationSeconds:numeric(byId('formationHold')?.dataset?.seconds,10),oscCharacters:clone(oscCharacters),midiLearn:window.constilMidiMappings?.get?.()||{}};
+  return {format:'constil8tor-performance',version:1,savedAt:new Date().toISOString(),name:byId('sessionName')?.value||'Untitled constellation',state:stateFields,keyboard,transport:{bpm:state.transport.bpm,beats:state.transport.beats},voices,constellations,selected:[...state.selected].filter(id=>live.some(v=>v.id===id)),ui,mappings:typeof actionShortcuts!=='undefined'?clone(actionShortcuts):{},constellationIndex:typeof constellationIndex==='number'?constellationIndex:0,formationSeconds:formationHoldSeconds,oscCharacters:clone(oscCharacters),midiLearn:window.constilMidiMappings?.get?.()||{}};
  }
  // Structural signatures exclude the autonomous drift animation: only intentional changes make history entries.
  function signature(s){const a=clone(s);delete a.savedAt;delete a.name;
@@ -6572,8 +6665,7 @@ main:fullscreen .stage{margin-bottom:0!important}
   return true;
  }
  function deepRestore(project,{silent=false}={}){
-  if(!project||project.format!=='constil8tor-performance'||project.version!==1||!Array.isArray(project.voices)||project.voices.length>64||!project.state||!project.keyboard||!Array.isArray(project.constellations))throw Error('Unsupported or invalid Constil8t0R performance file.');
-  if(project.midiLearn)window.constilMidiMappings?.set?.(project.midiLearn);
+  if(project.voices.length>activeVoiceLimit())throw Error('Increase the voice limit to restore this scene');
   // Surgical musical edits keep unrelated audio voices and transport alive.
   if(silent && restoreVoiceOnly(project,{silent}))return;
   // Global gravity/motion edits are continuous controls: do not replace voices.
@@ -6596,44 +6688,42 @@ main:fullscreen .stage{margin-bottom:0!important}
     return;
    }
   }
+  // Keep the old graph playing until the candidate and its controls are complete.
+  const before=serialize(),old=state.voices,selection=state.selected;
+  const groups=new Map(constellationGroups),morphGroups=new Map(morphGroupByCluster);
+  const transport={...state.transport},keyboard={...state.keyboard,heldKeys:new Set(state.keyboard.heldKeys)};
+  let success=false;
   restoring=true;clearTimeout(autosaveTimer);
   try{
-   if(state.keyboard.playing)stopSequence();
-   const old=state.voices.slice();state.voices=[];state.selected.clear();
-   for(const v of old){v.dead=true;try{v.gain.gain.cancelScheduledValues(state.audio.currentTime);v.gain.gain.setTargetAtTime(0,state.audio.currentTime,.01)}catch(_){}for(const oscillator of [v.osc,v.fmOsc,v.subOsc])try{oscillator?.stop(state.audio.currentTime+.06)}catch(_){}}
+   state.voices=[];state.selected=new Set();
    constellationGroups.clear();
    const sf=project.state;
-   for(const key of ['gravity','motion','wander','bright','volume','release','edgeEchoOn','edgeEchoAmount','root','quality','nextId','spawnMode','spawnSpread','xMapping','yMapping','xDepth','yDepth','chordLife','freeze'])if(sf[key]!==undefined)state[key]=sf[key];
-   Object.assign(state.morph,sf.morph||{});Object.assign(state.envelope,sf.envelope||{});Object.assign(state.performance,sf.performance||{});Object.assign(state.fx,sf.fx||{});
-   for(const [k,val] of Object.entries(project.keyboard))if(!['playing','paused','loopHoldKey','loopGateDone','timer','stepIndex','recordHeld','heldKeys'].includes(k))state.keyboard[k]=clone(val);
+   applyParameters(sf);
+   Object.assign(state.keyboard,clone(pick(project.keyboard,keyboardKeys)));
    Object.assign(state.transport,{bpm:numeric(project.transport?.bpm,90),beats:numeric(project.transport?.beats,4),selected:-1,stepStarted:0,nextAt:0,editor:-1});
-   Object.assign(oscCharacters,project.oscCharacters||{});
+   Object.assign(oscCharacters,pick(project.oscCharacters||{},SPAWN_WAVES));
    if(typeof constellationIndex==='number'&&Number.isInteger(project.constellationIndex))constellationIndex=project.constellationIndex;
-   const hold=byId('formationHold');if(hold&&Number.isFinite(Number(project.formationSeconds)))hold.dataset.seconds=String(project.formationSeconds);
-   // Reapply semantic UI settings using the original controls, but do not invoke destructive buttons.
+   if(Number.isFinite(project.formationSeconds))setFormationHold(project.formationSeconds);
+   // Only restore controls that are also exported by this build.
    for(const [id,val] of Object.entries(project.ui||{})){
-    const e=byId(id);if(!e||!e.matches('input,select')||e.type==='file')continue;
+    if(!Object.hasOwn(before.ui,id))continue;
+    const e=byId(id);
     if(e.type==='checkbox')e.checked=!!val;else if([...e.options||[]].length&&!([...e.options].some(o=>o.value===String(val))))continue;else e.value=String(val);
    }
-   for(const [id,val] of Object.entries(project.ui||{})){
-    const e=byId(id);if(!e)continue;
-    // These controls only refresh audio/UI parameters, mappings, or gain stages.
-    if(['root','quality','gravity','motion','wander','brightness','master','releaseSec','shimmerAmount','grainAmount','plateAmount','djFilter','perfDelayMix','perfDelayFeedback','sweepTailAmount','sweepTailFeedback','xMapping','yMapping','xDepth','yDepth','keyboardGlide','mainChordGlide','keyboardBloom','mainChordBloom','mainBpm','mainBeats','spawnAttack','spawnSpread','shimmerOn','grainOn','edgeEcho','echoAmount'].includes(id))e.dispatchEvent(new Event('input',{bubbles:true}));
+   // Do not simulate gestures during restore. The model owns gain and timing.
+   for(const [key,control] of Object.entries({gravity:'gravity',motion:'motion',wander:'wander',bright:'brightness',volume:'master',release:'releaseSec',spawnSpread:'spawnSpread'})){
+    const value=key==='release'?state[key]:Math.round(state[key]*100);
+    byId(control).value=value;
+    const label=byId(control+'O');if(label)label.textContent=value+(key==='release'?' s':'%');
    }
-   // Restore authoring values in case a DOM event coerced or retuned one of them.
-   for(const key of ['gravity','motion','wander','bright','volume','release','edgeEchoOn','edgeEchoAmount','root','quality','nextId','spawnMode','spawnSpread','xMapping','yMapping','xDepth','yDepth','chordLife'])if(sf[key]!==undefined)state[key]=sf[key];
-   Object.assign(state.morph,sf.morph||{});Object.assign(state.envelope,sf.envelope||{});Object.assign(state.performance,sf.performance||{});Object.assign(state.fx,sf.fx||{});
-   if(typeof actionShortcuts!=='undefined'&&project.mappings&&typeof project.mappings==='object'){
-    for(const key of Object.keys(actionShortcuts))if(typeof project.mappings[key]==='string')actionShortcuts[key]=project.mappings[key];
-    try{localStorage.setItem('constil8t0r.shortcuts',JSON.stringify(actionShortcuts))}catch(_){}
-    if(typeof renderShortcutRows==='function')renderShortcutRows();if(typeof updateXYToolLegends==='function')updateXYToolLegends();
-   }
+   byId('root').value=state.root;byId('quality').value=state.quality;
+   if(typeof syncMainWaveButtons==='function')syncMainWaveButtons();
    const now=performance.now();for(const g of project.constellations){if(!Number.isFinite(Number(g.id)))continue;const restored={created:now-Math.max(0,numeric(g.ageMs))};for(const key of groupFields)if(g[key]!==undefined)restored[key]=clone(g[key]);constellationGroups.set(Number(g.id),restored)}
    morphGroupByCluster.clear();
-   if(project.voices.length){startAudio();}
+   if(project.voices.length&&!state.audio)throw Error('Start audio before opening a performance');
    for(const data of project.voices){
     const midi=clamp(numeric(data.base,data.midi),minMidi,maxMidi),pan=clamp(numeric(data.basePan,data.pan),-1,1);
-    const v=voice(midi,pan,numeric(data.group),data.wave);if(!v)continue;
+    const v=voice(midi,pan,numeric(data.group),data.wave);if(!v)throw Error('Could not construct voice');
     for(const key of vFields){if(['wave','group'].includes(key))continue;if(data[key]!==undefined&&typeof data[key]!=='object')v[key]=data[key];}
     v.createdAt=state.audio.currentTime-Math.max(0,numeric(data.ageSeconds));v.visualBornAt=performance.now()-Math.max(0,numeric(data.ageSeconds))*1000;
     v.transition=null;v.keyboardTarget=null;v.releaseAt=null;v.dead=false;v.trail=[];
@@ -6641,10 +6731,11 @@ main:fullscreen .stage{margin-bottom:0!important}
    }
    state.nextId=Math.max(numeric(sf.nextId,1),...state.voices.map(v=>v.id+1),1);
    morphGroupByCluster.clear();for(const v of state.voices)if(v.group>0)morphGroupByCluster.set(v.group,v.morphGroup||1);
-   Object.assign(state.morph,sf.morph||{});
+   refreshRestoredAudio();
    window.__constilMorphRefresh?.();
    state.selected=new Set((project.selected||[]).filter(id=>state.voices.some(v=>v.id===id)));
-   state.keyboard.playing=false;state.keyboard.paused=false;state.keyboard.loopHoldKey=null;state.keyboard.heldKeys.clear();
+   Object.assign(state.keyboard,{playing:false,paused:false,loopHoldKey:null,heldKeys:new Set(),recordHeld:new Map(),recordLastAt:null,playedChord:null,stepIndex:0});
+   byId('transportCountdown').textContent='—';
    if(typeof setSpawnMode==='function')setSpawnMode(state.spawnMode);
    if(typeof refreshPerformanceAudio==='function')refreshPerformanceAudio();
    if(typeof refreshPerformanceUI==='function')refreshPerformanceUI();
@@ -6655,8 +6746,45 @@ main:fullscreen .stage{margin-bottom:0!important}
    if(typeof updateWorkstation==='function')updateWorkstation();
    byId('sessionName').value=project.name||'Untitled constellation';
    if(byId('keyboardScaleLock')&&byId('keyboardScaleLockWindow'))byId('keyboardScaleLockWindow').checked=byId('keyboardScaleLock').checked;
-   window.__constilMorphRefresh?.();baseline=serialize();if(!silent)mark('Performance loaded · '+state.voices.length+' voices · sequencer ready (stopped)');
-  }finally{restoring=false;saveSoon()}
+   if(!silent)mark('Performance loaded · '+state.voices.length+' voices · sequencer ready (stopped)');
+   if(project.mappings){
+    Object.assign(actionShortcuts,pick(project.mappings,Object.keys(actionShortcuts)));
+    renderShortcutRows();updateXYToolLegends();
+   }
+   if(project.midiLearn)window.constilMidiMappings?.set?.(project.midiLearn);
+   baseline=serialize();
+   if(project.mappings)try{localStorage.setItem('constil8t0r.shortcuts',JSON.stringify(actionShortcuts))}catch(_){/* session-only */}
+   success=true;
+   for(const v of old)fadeDetached(v);
+  }catch(error){
+   for(const v of state.voices)fadeDetached(v);
+   state.voices=old;state.selected=selection;
+   for(const [map,copy] of [[constellationGroups,groups],[morphGroupByCluster,morphGroups]]){
+    map.clear();for(const [id,g] of copy)map.set(id,g);
+   }
+   applyParameters(before.state);Object.assign(state.keyboard,keyboard);Object.assign(state.transport,transport);
+   Object.assign(oscCharacters,before.oscCharacters);Object.assign(actionShortcuts,before.mappings);
+   constellationIndex=before.constellationIndex;setFormationHold(before.formationSeconds);
+   for(const [id,value] of Object.entries(before.ui)){
+    const el=byId(id);if(el)el[el.type==='checkbox'?'checked':'value']=value;
+   }
+   byId('sessionName').value=before.name;
+   setSpawnMode(state.spawnMode);refreshPerformanceAudio();refreshRestoredAudio();
+   updateCount();updateKeyboardStatus();updateWorkstation();
+   throw error;
+  }finally{restoring=false;if(success)saveSoon()}
+ }
+ function refreshRestoredAudio(){
+  if(!state.audio)return;
+  state.master.gain.setTargetAtTime(state.volume*.65,state.audio.currentTime,.07);
+  refreshFxParameters();setGranularHold(!!state.fx.hold);
+ }
+ function fadeDetached(v){
+  v.dead=true;
+  const t=state.audio?.currentTime||0;
+  for(const node of [v.gain,v.subGain])try{node?.gain.cancelScheduledValues(t);node?.gain.setTargetAtTime(0,t,.01)}catch(_){/* detached */}
+  for(const osc of [v.osc,v.fmOsc,v.subOsc])try{if(osc){osc.onended=null;osc.stop(t+.06)}}catch(_){/* already stopped */}
+
  }
  function step(direction){
   // Resolve any unfinished gesture before navigating the history. Timed event
@@ -6690,8 +6818,8 @@ main:fullscreen .stage{margin-bottom:0!important}
   try{const p=serialize();const blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(p.name||'constil8tor').replace(/[^a-z0-9 _-]/gi,'').trim().replace(/ +/g,'_').slice(0,50)+'.constil8tor.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);persist();mark('Performance file saved · '+p.voices.length+' voices')}catch(e){mark('Save failed: '+e.message)}
  };
  byId('sessionImport').onclick=()=>byId('sessionFile').click();
- byId('sessionFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>2e6)throw Error('File is too large');const p=JSON.parse(await f.text());if(!p||p.format!=='constil8tor-performance')throw Error('Not a Constil8t0R project');checkRecovery();const raw=recovery.available?recovery.check():null;if(recovery.pending&&recovery.hasRecovery&&!confirm('Opening a project replaces the protected recovery when loading succeeds. Continue?'))return;const before=serialize();deepRestore(p);adoptRecovery(raw);persist();undoStack.push(before);if(undoStack.length>MAX_HISTORY)undoStack.shift();redoStack=[];historyButtons();close()}catch(err){mark('Open failed: '+err.message)}finally{e.target.value=''}});
- byId('sessionRecover').onclick=()=>{try{const raw=recovery.check();if(!raw)throw Error('No recovery available');const before=serialize();deepRestore(JSON.parse(raw));adoptRecovery(raw);persist();undoStack.push(before);if(undoStack.length>MAX_HISTORY)undoStack.shift();redoStack=[];historyButtons();close()}catch(e){mark('Recovery failed: '+e.message)}};
+ byId('sessionFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>2e6)throw Error('File is too large');const p=validateProject(JSON.parse(await f.text()));checkRecovery();const raw=recovery.available?recovery.check():null;if(recovery.pending&&recovery.hasRecovery&&!confirm('Opening a project replaces the protected recovery when loading succeeds. Continue?'))return;const before=serialize();deepRestore(p);adoptRecovery(raw);persist();undoStack.push(before);if(undoStack.length>MAX_HISTORY)undoStack.shift();redoStack=[];historyButtons();close()}catch(err){mark('Open failed: '+err.message)}finally{e.target.value=''}});
+ byId('sessionRecover').onclick=()=>{try{const raw=recovery.check();if(!raw)throw Error('No recovery available');const before=serialize();deepRestore(validateProject(JSON.parse(raw)));adoptRecovery(raw);persist();undoStack.push(before);if(undoStack.length>MAX_HISTORY)undoStack.shift();redoStack=[];historyButtons();close()}catch(e){mark('Recovery failed: '+e.message)}};
  byId('sessionFresh').onclick=()=>{checkRecovery();const raw=recovery.available?recovery.check():null;if(!confirm('Start a new empty performance and replace any protected recovery? Your current scene remains available through Undo.'))return;const before=serialize();if(state.keyboard.playing)stopSequence();state.voices.slice().forEach(v=>{try{v.osc.stop();v.fmOsc?.stop();v.subOsc?.stop()}catch(_){}v.dead=true});state.voices=[];constellationGroups.clear();state.selected.clear();state.keyboard.sequence=[];updateCount();updateKeyboardStatus();commit(before);adoptRecovery(raw);persist();close();mark('New empty performance')};
  // One history step per completed gesture or button action; never per audio/animation frame.
  // Capture before the event; compare once the app's own pointer/slider handlers have settled.
