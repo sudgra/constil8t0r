@@ -6331,6 +6331,25 @@ main:fullscreen .stage{margin-bottom:0!important}
 (()=>{
  'use strict';
  const STORAGE_KEY='constil8t0r.session.v1';
+ function createRecoveryGuard(read,write){
+ let observed=null,pending=true,available=false;
+ try{observed=read();available=true;pending=observed!==null}catch(_){}
+ function check(){
+  try{const current=read();if(!available||current!==observed){observed=current;pending=true}available=true;return current}
+  catch(err){available=false;pending=true;throw err}
+ }
+ return {
+  check,
+  get pending(){return pending},
+  get available(){return available},
+  get hasRecovery(){return available&&observed!==null},
+  adopt(expected){try{if(check()!==expected)return false;pending=false;return true}catch(_){return false}},
+  persist(makeValue){
+   try{check();if(pending)return false;const next=makeValue();if(check()!==observed||pending)return false;write(next);observed=next;return true}
+   catch(_){available=false;pending=true;return false}
+  }
+ };
+}
  const MAX_HISTORY=36;
  const byId=id=>document.getElementById(id);
  const panel=document.querySelector('.stage-center .canvaswrap') || document.querySelector('.stage-center .xy-tools') || document.querySelector('.xy-tools');
@@ -6339,9 +6358,20 @@ main:fullscreen .stage{margin-bottom:0!important}
  tools.innerHTML='<button class="session-open" id="sessionOpen" type="button" title="Save / Open performance project" aria-label="Save or open project">💾</button><button id="sessionUndo" type="button" title="Undo · Ctrl/Cmd+Z" aria-label="Undo">↶</button><button id="sessionRedo" type="button" title="Redo · Ctrl/Cmd+Shift+Z" aria-label="Redo">↷</button>';
  panel.append(tools);
  const overlay=document.createElement('div');overlay.className='session-dialog';overlay.hidden=true;
- overlay.innerHTML='<div class="session-card" role="dialog" aria-modal="true" aria-labelledby="sessionTitle"><button class="session-close" id="sessionClose" type="button">✕ Close</button><h2 id="sessionTitle">💾 PERFORMANCE FILE</h2><p>Save the whole musical scene as one portable project. Open it later, or recover an automatically saved session after a refresh.</p><input type="text" id="sessionName" aria-label="Performance name" value="Untitled constellation" maxlength="90"/><div class="session-actions"><button class="session-primary" type="button" id="sessionExport">↓ Save project</button><button type="button" id="sessionImport">↑ Open project</button><button type="button" id="sessionRecover">⟲ Recover last session</button><button type="button" id="sessionFresh">✧ New / clear</button></div><p class="session-note">Files use .constil8tor.json · recovery stays in this browser · imported sounds resume only after you start audio.</p><p id="sessionMessage" role="status">Ready</p><input id="sessionFile" type="file" accept=".json,.constil8tor.json,application/json" hidden/></div>';
+ overlay.innerHTML='<div class="session-card" role="dialog" aria-modal="true" aria-labelledby="sessionTitle"><button class="session-close" id="sessionClose" type="button">✕ Close</button><h2 id="sessionTitle">💾 PERFORMANCE FILE</h2><p>Save the whole musical scene as one portable project. Open it later, or recover an automatically saved session after a refresh.</p><input type="text" id="sessionName" aria-label="Performance name" value="Untitled constellation" maxlength="90"/><div class="session-actions"><button class="session-primary" type="button" id="sessionExport">↓ Save project</button><button type="button" id="sessionImport">↑ Open project</button><button type="button" id="sessionRecover">⟲ Recover last session</button><button type="button" id="sessionFresh">✧ New / clear</button></div><p class="session-note">Files use .constil8tor.json · recovery stays in this browser · imported sounds resume only after you start audio.</p><p id="sessionRecoveryHint" role="status"></p><p id="sessionMessage" role="status">Ready</p><input id="sessionFile" type="file" accept=".json,.constil8tor.json,application/json" hidden/></div>';
  document.body.append(overlay);
- let restoring=false,undoStack=[],redoStack=[],baseline=null,pendingAction=null,gestureSnapshot=null,autosaveTimer=0,saveBlocked=false,historyEpoch=0;
+ let restoring=false,undoStack=[],redoStack=[],baseline=null,pendingAction=null,gestureSnapshot=null,autosaveTimer=0,historyEpoch=0;
+ const recovery=createRecoveryGuard(()=>localStorage.getItem(STORAGE_KEY),value=>localStorage.setItem(STORAGE_KEY,value));
+ function updateRecoveryUI(){
+  const open=byId('sessionOpen'),hint=byId('sessionRecoveryHint');
+  byId('sessionRecover').disabled=!recovery.hasRecovery;
+  open.classList.toggle('recovery-pending',recovery.pending&&recovery.hasRecovery);
+  open.title=recovery.pending&&recovery.hasRecovery?'Saved session protected · Recover or New / clear':'Save / Open performance project';
+  open.setAttribute('aria-label',open.title);
+  hint.textContent=!recovery.available?'Browser recovery unavailable or blocked. Save a project file to keep your work.':recovery.pending?(recovery.hasRecovery?'Previous recovery is protected. Recover it, or explicitly start a new session / open a project to replace it.':'Recovery changed in another tab. Choose New / clear or Open project to resume autosave.'):'Autosave active in this browser.';
+ }
+ function checkRecovery(){try{recovery.check()}catch(_){}updateRecoveryUI()}
+ function adoptRecovery(raw){recovery.adopt(raw);updateRecoveryUI()}
  const clone=x=>JSON.parse(JSON.stringify(x));
  const numeric=(x,backup=0)=>Number.isFinite(Number(x))?Number(x):backup;
  const vFields=['id','group','midi','base','pan','basePan','target','wave','character','driftDepth','localGravity','driftSpeed','driftPath','level','tone','width','shimmer','grain','phase','phase2','spd','pitchMode','positionMode','constellationId','constellationNode','constellationLinked','constellationAnchorMidi','constellationAnchorPan','spawnInitialSpread','attackDuration','singleNoteKey','morphGroup'];
@@ -6380,8 +6410,8 @@ main:fullscreen .stage{margin-bottom:0!important}
  }
  function historyButtons(){byId('sessionUndo').disabled=!undoStack.length;byId('sessionRedo').disabled=!redoStack.length;}
  function mark(message){byId('sessionMessage').textContent=message;if(typeof setStatus==='function')setStatus(message)}
- function persist(){if(restoring||saveBlocked)return;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(serialize()))}catch(err){console.warn('Constil8t0R auto recovery not available',err)}}
- function saveSoon(){if(restoring||saveBlocked)return;clearTimeout(autosaveTimer);autosaveTimer=setTimeout(persist,1200)}
+ function persist(){if(restoring)return;recovery.persist(()=>JSON.stringify(serialize()));updateRecoveryUI()}
+ function saveSoon(){if(restoring||recovery.pending)return;clearTimeout(autosaveTimer);autosaveTimer=setTimeout(persist,1200)}
  function commit(before){
   if(restoring||!before)return;
   const after=serialize(),prior=signature(before),next=signature(after);
@@ -6652,7 +6682,7 @@ main:fullscreen .stage{margin-bottom:0!important}
  byId('sessionUndo').addEventListener('click',()=>step('undo'));
  byId('sessionRedo').addEventListener('click',()=>step('redo'));
  const close=()=>overlay.hidden=true;
- byId('sessionOpen').addEventListener('click',()=>{overlay.hidden=false;byId('sessionName').focus();byId('sessionRecover').disabled=!localStorage.getItem(STORAGE_KEY)});
+ byId('sessionOpen').addEventListener('click',()=>{overlay.hidden=false;byId('sessionName').focus();checkRecovery()});
  byId('sessionClose').onclick=close;
  overlay.addEventListener('pointerdown',e=>{if(e.target===overlay)close()});
  document.addEventListener('keydown',e=>{if(!overlay.hidden&&e.key==='Escape'){e.preventDefault();close();return}if(e.repeat||!((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z')||e.target.closest?.('input,textarea,[contenteditable=true]'))return;e.preventDefault();e.stopImmediatePropagation();step(e.shiftKey?'redo':'undo')},true);
@@ -6660,9 +6690,9 @@ main:fullscreen .stage{margin-bottom:0!important}
   try{const p=serialize();const blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(p.name||'constil8tor').replace(/[^a-z0-9 _-]/gi,'').trim().replace(/ +/g,'_').slice(0,50)+'.constil8tor.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);persist();mark('Performance file saved · '+p.voices.length+' voices')}catch(e){mark('Save failed: '+e.message)}
  };
  byId('sessionImport').onclick=()=>byId('sessionFile').click();
- byId('sessionFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>2e6)throw Error('File is too large');const p=JSON.parse(await f.text());if(!p||p.format!=='constil8tor-performance')throw Error('Not a Constil8t0R project');const before=serialize();deepRestore(p);undoStack.push(before);if(undoStack.length>MAX_HISTORY)undoStack.shift();redoStack=[];historyButtons();close()}catch(err){mark('Open failed: '+err.message)}finally{e.target.value=''}});
- byId('sessionRecover').onclick=()=>{try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)throw Error('No recovery available');const before=serialize();deepRestore(JSON.parse(raw));undoStack.push(before);redoStack=[];historyButtons();close()}catch(e){mark('Recovery failed: '+e.message)}};
- byId('sessionFresh').onclick=()=>{if(!confirm('Start a new empty performance? Your current session remains available through Undo.'))return;const before=serialize();if(state.keyboard.playing)stopSequence();state.voices.slice().forEach(v=>{try{v.osc.stop();v.fmOsc?.stop();v.subOsc?.stop()}catch(_){}v.dead=true});state.voices=[];constellationGroups.clear();state.selected.clear();state.keyboard.sequence=[];updateCount();updateKeyboardStatus();commit(before);close();mark('New empty performance')};
+ byId('sessionFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>2e6)throw Error('File is too large');const p=JSON.parse(await f.text());if(!p||p.format!=='constil8tor-performance')throw Error('Not a Constil8t0R project');checkRecovery();const raw=recovery.available?recovery.check():null;if(recovery.pending&&recovery.hasRecovery&&!confirm('Opening a project replaces the protected recovery when loading succeeds. Continue?'))return;const before=serialize();deepRestore(p);adoptRecovery(raw);persist();undoStack.push(before);if(undoStack.length>MAX_HISTORY)undoStack.shift();redoStack=[];historyButtons();close()}catch(err){mark('Open failed: '+err.message)}finally{e.target.value=''}});
+ byId('sessionRecover').onclick=()=>{try{const raw=recovery.check();if(!raw)throw Error('No recovery available');const before=serialize();deepRestore(JSON.parse(raw));adoptRecovery(raw);persist();undoStack.push(before);if(undoStack.length>MAX_HISTORY)undoStack.shift();redoStack=[];historyButtons();close()}catch(e){mark('Recovery failed: '+e.message)}};
+ byId('sessionFresh').onclick=()=>{checkRecovery();const raw=recovery.available?recovery.check():null;if(!confirm('Start a new empty performance and replace any protected recovery? Your current scene remains available through Undo.'))return;const before=serialize();if(state.keyboard.playing)stopSequence();state.voices.slice().forEach(v=>{try{v.osc.stop();v.fmOsc?.stop();v.subOsc?.stop()}catch(_){}v.dead=true});state.voices=[];constellationGroups.clear();state.selected.clear();state.keyboard.sequence=[];updateCount();updateKeyboardStatus();commit(before);adoptRecovery(raw);persist();close();mark('New empty performance')};
  // One history step per completed gesture or button action; never per audio/animation frame.
  // Capture before the event; compare once the app's own pointer/slider handlers have settled.
  const isOurUI=e=>!!e.target.closest?.('.session-dialog,.session-tools');
@@ -6690,7 +6720,8 @@ main:fullscreen .stage{margin-bottom:0!important}
  window.addEventListener('pagehide',persist);
  window.addEventListener('beforeunload',persist);
  historyButtons();baseline=serialize();
- try{if(localStorage.getItem(STORAGE_KEY)){byId('sessionRecover').disabled=false;const hint=tools.querySelector('.session-hint');if(hint)hint.textContent='PROJECT · RECOVERY READY'}}catch(_){}
+ checkRecovery();
+ window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY||e.key===null)checkRecovery()});
 })();
 </script>
 
@@ -7844,4 +7875,4 @@ body[data-instrument-style=monograph] .descriptor188{color:#aaa}
 body[data-instrument-style=monograph] .descriptorPlate188{fill:#303030;stroke:#aaa}
 body[data-instrument-style=monograph] .descriptor188 text{fill:#ddd}
 @media(prefers-reduced-motion:reduce){.descriptorMist188{animation:none}}
-</style></body></html>
+</style><style id="recovery-guard-style">.session-open.recovery-pending{outline:1px solid #e1be79;outline-offset:1px}#sessionRecoveryHint{font-size:12px;line-height:1.4;color:inherit}</style></body></html>
