@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.185</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.186</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -2428,15 +2428,41 @@ function chooseConstellationShape(index){
  document.querySelectorAll('[data-constellation-index]').forEach(b=>b.classList.toggle('active',Number(b.dataset.constellationIndex)===constellationIndex));
 }
 function renderConstellationPicker(node){if(!node)return;node.replaceChildren();const fragment=document.createDocumentFragment();constellationTemplates.forEach((shape,i)=>{const b=document.createElement('button');b.type='button';b.dataset.constellationIndex=i;b.innerHTML=shapeSvg(shape)+'<span>'+shape.name+'</span>';b.title='Place '+shape.name+' · '+shape.points.length+' stars';b.addEventListener('click',()=>{chooseConstellationShape(i);setSpawnMode('constellation')});fragment.append(b)});node.append(fragment);chooseConstellationShape(constellationIndex)}
+let spawnPreview={p:null,angle:0,scale:1,alpha:0,gesture:null,cluster:null,readyAt:0};
+function previewReady(){return document.body.classList.contains('constil-started')&&!document.body.classList.contains('constil-first-reveal')}
+function previewOffsets(mode){
+ const spread=state.spawnSpread, a=spawnPreview.angle, scale=spawnPreview.scale, c=Math.cos(a),sn=Math.sin(a);
+ let points;
+ if(mode==='constellation')points=chosenConstellation().points.map(([x,y])=>[(x-.5)*(.13+spread*.42)*2,(.5-y)*(4.5+spread*10)*2]);
+ else if(mode==='cluster'){
+ const n=Math.max(1,Number($('count').value)||4);
+ if(!spawnPreview.cluster||spawnPreview.cluster.length!==n)spawnPreview.cluster=Array.from({length:n},(_,i)=>[Math.random(),Math.random()]);
+ points=spawnPreview.cluster.map(([r,q],i)=>[(i%2===0?1:-1)*(.18+.82*r)*spread*.46,(n===1?0:(i-(n-1)/2)/Math.max(1,(n-1)/2))*(.15+spread*12)+(q-.5)*spread*2.7]);
+ }else return [[0,0]];
+ const px=Math.max(1,sky.width-60)/2,py=Math.max(1,sky.height-50)/60;
+ return points.map(([pan,midi])=>[(pan*px*c+midi*py*sn)*scale/px,(midi*py*c-pan*px*sn)*scale/py]);
+}
+function drawSpawnPreview(t,dt){
+ const ready=previewReady();if(!ready)spawnPreview.readyAt=0;else if(!spawnPreview.readyAt)spawnPreview.readyAt=t;
+ const p=spawnPreview.p,mode=state.spawnMode;
+ const show=ready&&t-spawnPreview.readyAt>700&&p&&state.xyTool==='spawn'&&!state.drag&&!state.marquee&&!hit(p);
+ spawnPreview.alpha+=(Number(!!show)-spawnPreview.alpha)*(1-Math.exp(-dt*5));
+ if(!p||spawnPreview.alpha<.005)return;
+ const pts=previewOffsets(mode).map(([pan,midi],i)=>[panX(clamp(xPan(p.x)+pan,-1,1))+Math.sin(t*.0015+i*2)*1.5,midiY(clamp(yMidi(p.y)+midi,minMidi,maxMidi))+Math.cos(t*.0012+i*2)*1.5]);
+ cx.save();cx.globalAlpha=spawnPreview.alpha*.65;cx.strokeStyle='#a5d9cd';cx.fillStyle='#c1e9df';cx.lineWidth=1;
+ if(mode==='constellation')for(const [a,b] of chosenConstellation().edges){if(!pts[a]||!pts[b])continue;cx.beginPath();cx.moveTo(...pts[a]);cx.lineTo(...pts[b]);cx.stroke()}
+ for(const [x,y] of pts){cx.beginPath();cx.arc(x,y,3,0,Math.PI*2);cx.fill();cx.beginPath();cx.arc(x,y,8+Math.sin(t*.002)*1.5,0,Math.PI*2);cx.stroke()}
+ cx.globalAlpha=spawnPreview.alpha*.7;cx.font='11px system-ui';cx.fillText(mode==='one'?'SOLO':mode==='cluster'?'CLUSTER':'CONSTELLATION',clamp(p.x+12,8,sky.width-105),clamp(p.y-14,15,sky.height-8));cx.restore();
+}
 function spawnConstellation(p){
  const template=chosenConstellation();const centerPitch=yMidi(p.y),centerPan=xPan(p.x),group=state.nextId;
  const spread=state.spawnSpread;const pitchRange=4.5+spread*10,panRange=.13+spread*.42;
  const holdSeconds=formationHoldSeconds;
  const created=[];constellationGroups.set(group,{kind:'constellation',name:template.name,ids:[],edges:template.edges.map(pair=>pair.slice()),created:performance.now(),centerMidi:centerPitch,centerPan:centerPan,holdSeconds,releaseSeconds:4,phase:Math.random()*6.283});
- for(const [x,y] of template.points){
+ for(const [panOffset,pitchOffset] of previewOffsets('constellation')){
   // Shape offsets are anchored at the click; ordinary pitch gravity and audio FX still apply.
-  const midi=clamp(centerPitch+(.5-y)*pitchRange*2,minMidi,maxMidi);
-  const pan=clamp(centerPan+(x-.5)*panRange*2,-1,1);
+  const midi=clamp(centerPitch+pitchOffset,minMidi,maxMidi);
+  const pan=clamp(centerPan+panOffset,-1,1);
   const v=voice(midi,pan,group);
   if(v){v.constellationId=group;v.constellationNode=created.length;v.constellationLinked=true;v.constellationAnchorMidi=midi;v.constellationAnchorPan=pan;v.driftDepth=.24;v.driftSpeed=.65;created.push(v);constellationGroups.get(group).ids.push(v.id)}
  }
@@ -2455,15 +2481,15 @@ function spawnAtPoint(p, single=false){
  const count=cluster?Math.max(1,Number($('count').value)||4):1;
  const group=state.nextId,created=[];
  if(cluster)constellationGroups.set(group,{kind:'cluster',ids:[],edges:[]});
- const spread=state.spawnSpread;
+ const spread=state.spawnSpread, offsets=cluster?previewOffsets('cluster'):null;
  for(let i=0;i<count;i++){
    const fraction=count===1?0:(i-(count-1)/2)/Math.max(1,(count-1)/2);
    // Spread affects placement only. Do not change driftDepth or localGravity:
    // after the initial click, every voice remains free to drift and respond to harmony.
    const pitchOffset=cluster?fraction*(.15+spread*12)+(Math.random()-.5)*spread*2.7:(Math.random()-.5)*spread*3.1;
    const panOffset=cluster?((i%2===0?1:-1)*(.18+.82*Math.random())*spread*.46):(Math.random()-.5)*spread*.30;
-   const pitch=clamp(centerPitch+pitchOffset,minMidi,maxMidi);
-   const pan=clamp(centerPan+panOffset,-1,1);
+   const pitch=clamp(centerPitch+(offsets?offsets[i][1]:pitchOffset),minMidi,maxMidi);
+   const pan=clamp(centerPan+(offsets?offsets[i][0]:panOffset),-1,1);
    const v=voice(pitch,pan,group);
    if(v){if(!cluster){v.spawnInitialSpread=spread;v.spawnPrecisionAt=performance.now();}created.push(v);if(cluster)constellationGroups.get(group).ids.push(v.id)}
  }
@@ -2729,6 +2755,10 @@ if(typeof ResizeObserver!=='undefined'){new ResizeObserver(resizeConstellation).
 window.addEventListener('resize',resizeConstellation);requestAnimationFrame(resizeConstellation);
 function canvasPt(e){const r=sky.getBoundingClientRect();return {x:(e.clientX-r.left)*sky.width/r.width,y:(e.clientY-r.top)*sky.height/r.height}}
 function hit(p){let best=null,dist=22;for(const v of state.voices){if(v.dead||v.releaseAt)continue;const d=Math.hypot(panX(v.pan)-p.x,midiY(v.midi)-p.y);if(d<dist){best=v;dist=d}}return best}
+sky.addEventListener('pointerleave',()=>{if(!spawnPreview.gesture)spawnPreview.p=null});
+sky.addEventListener('pointerup',e=>{const q=spawnPreview.gesture;if(!q||q.id!==e.pointerId)return;spawnPreview.gesture=null;if(performance.now()-q.start<220&&Math.hypot(canvasPt(e).x-q.p.x,canvasPt(e).y-q.p.y)<9&&state.xyTool==='spawn'){spawnAtPoint(q.p);spawnPreview.cluster=null;}spawnPreview.p=canvasPt(e);});
+sky.addEventListener('pointercancel',()=>{spawnPreview.gesture=null;spawnPreview.p=null});
+sky.addEventListener('wheel',e=>{if(!previewReady()||state.xyTool!=='spawn'||state.spawnMode==='one'||e.ctrlKey||e.metaKey)return;e.preventDefault();spawnPreview.angle+=clamp(e.deltaY*(e.deltaMode===1?16:1),-100,100)*.003;spawnPreview.p=canvasPt(e);},{passive:false});
 state.xyTool='spawn';
 function setXYTool(tool){
  state.xyTool=tool;
@@ -2839,11 +2869,12 @@ sky.addEventListener('pointerdown',e=>{
   }
   if(h){if(e.shiftKey){if(state.selected.has(h.id))state.selected.delete(h.id);else state.selected.add(h.id)}else if(!state.selected.has(h.id)){state.selected.clear();state.selected.add(h.id)}
     state.drag=e.shiftKey?null:{id:h.id,last:p,ptr:e.pointerId,group:[...state.selected]};
-  }else if(!selecting){spawnAtPoint(p);state.drag=null}
+  }else if(!selecting){if(e.pointerType==='mouse'&&previewReady()&&state.spawnMode!=='one'){spawnPreview.gesture={id:e.pointerId,p,start:performance.now(),scale:spawnPreview.scale};spawnPreview.p=p;}else spawnAtPoint(p);state.drag=null}
   updateCount()
 });
 sky.addEventListener('pointermove',e=>{
  const p=canvasPt(e);
+ if(e.pointerType==='mouse'){const q=spawnPreview.gesture;if(q&&q.id===e.pointerId){if(performance.now()-q.start>220){spawnPreview.scale=clamp(q.scale+(q.p.y-p.y+p.x-q.p.x)/120,.35,2.4);}return;}spawnPreview.p=p;}
  if(state.marquee&&state.marquee.ptr===e.pointerId){state.marquee.end=p;return}
  if(!state.drag||state.drag.ptr!==e.pointerId)return;
  const old=state.drag.last,dx=xPan(p.x)-xPan(old.x),dy=yMidi(p.y)-yMidi(old.y);
@@ -3206,7 +3237,7 @@ state.ripples=state.ripples.filter(r=>t-r.t<850);for(const r of state.ripples){
  cx.strokeStyle=`rgba(133,232,218,${(.6*(1-p)*rise).toFixed(4)})`;
  cx.lineWidth=2;cx.stroke();
 }
-transportTick(t);requestAnimationFrame(draw)}requestAnimationFrame(draw);
+drawSpawnPreview(t,dt);transportTick(t);requestAnimationFrame(draw)}requestAnimationFrame(draw);
 // Snapshot the current constellation as a transposable chord shape. A=C maps to the untransposed shape.
 function captureShape(notify=true){
   const k=state.keyboard;
@@ -3366,7 +3397,7 @@ function openStepEditor(index){const s=state.keyboard.sequence[index];if(!s)retu
  panel.hidden=false;updateWorkstation();
 }
 function updateSequenceUI(){const k=state.keyboard,elem=$('sequenceSteps');elem.classList.toggle('reverse-playback',!!k.reverseVisual);elem.replaceChildren();if(!k.sequence.length){elem.textContent='No recorded chords yet';return}
- k.sequence.forEach((s,i)=>{const b=document.createElement('button');b.className='step-tag'+(k.playing&&i===((k.stepIndex-1+k.sequence.length)%k.sequence.length)?' current':'');b.innerHTML='<small>'+(i+1)+'</small>'+formatStep(s);b.title='Click to audition';b.onclick=()=>triggerSequenceStep(s,true);elem.append(b)});
+ k.sequence.forEach((s,i)=>{const b=document.createElement('button');b.className='step-tag'+(k.playing&&i===((k.stepIndex-1+k.sequence.length)%k.sequence.length)?' current':'');const stepNumber=document.createElement('small');stepNumber.textContent=String(i+1);b.append(stepNumber,document.createTextNode(formatStep(s)));b.title='Click to audition';b.onclick=()=>triggerSequenceStep(s,true);elem.append(b)});
 }
 function triggerSequenceStep(step,fromLoop=true){
  if(!state.keyboard.enabled)setKeyboardEnabled(true);
@@ -7681,7 +7712,7 @@ body[data-instrument-style=monograph] .gravity-wheel::before,body[data-instrumen
 .gravity-wheel:focus-visible .gravity-track{background:#bce9db!important}
 .build174{position:absolute;right:0;bottom:-3px;font:italic 600 9px system-ui;letter-spacing:.13em;color:currentColor;opacity:.55;pointer-events:none;white-space:nowrap}
 body:not(.constil-started) .feedback174,body:not(.constil-started) .build174{visibility:hidden}
-</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v6.185';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
+</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','142');v.setAttribute('text-anchor','end');v.textContent='v6.186';logo.append(v)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
 <script id="v6175-quiet-script">(()=>{
 const tip=document.createElement('div');tip.className='quiet175-tip';tip.setAttribute('role','tooltip');document.body.append(tip);let timer,owner;
 function hide(){clearTimeout(timer);tip.classList.remove('visible');owner=null}
