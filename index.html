@@ -8382,12 +8382,13 @@ body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;
   }
   if(ids.length)b.setAttribute('aria-controls',ids.join(' '));
   b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();e.stopPropagation();enterDrawer(key);}});
-  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fine()&&!pinned)choose(key)});b.addEventListener('pointerleave',later);
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fine()&&!pinned&&!body.dataset.livingPhraseOpen)choose(key)});b.addEventListener('pointerleave',later);
  }
  const releaseSource=document.querySelector('.xy-performance-bar [data-quick="all"]');
  const projectSource=document.getElementById('sessionOpen');
  const releaseButton=button('release','Release all',()=>releaseSource?.click());
- const projectButton=button('project','Project',()=>{choose(null);projectSource?.click()});
+ const projectButton=button('project','Project',()=>{document.dispatchEvent(new Event('living:phrase-dismiss'));choose(null);projectSource?.click()});
+ document.addEventListener('living:phrase-open',()=>{if(body.classList.contains('living-preview'))choose(null)});
  const projectNote=document.createElement('small');projectNote.hidden=true;projectButton.append(projectNote);
  function mirrorEssential(){
   const status=projectSource?.dataset.status||'';
@@ -8610,10 +8611,11 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
  makeButton('Stop all loops',()=>{stopAll();announce('Loops stopped. Saved slots retained.');},panel).id='livingLoopStop';
  const status=document.createElement('p');status.id='livingLoopStatus';status.setAttribute('role','status');status.textContent='Ready. Record while other loops are stopped.';panel.append(status);document.body.append(panel);
  const launchers=[];
- function launcher(id,parent){const b=makeButton('Phrase loops',()=>{if(panel.hidden){panel.hidden=false;close.focus({preventScroll:true});}else hide(false);refresh()},parent);b.id=id;b.setAttribute('aria-controls',panel.id);launchers.push(b);return b;}
+ function launcher(id,parent){const b=makeButton('Phrase loops',()=>{if(panel.hidden){panel.hidden=false;document.body.dataset.livingPhraseOpen='true';document.dispatchEvent(new Event('living:phrase-open'));close.focus({preventScroll:true});}else hide(false);refresh()},parent);b.id=id;b.setAttribute('aria-controls',panel.id);launchers.push(b);return b;}
  launcher('livingLoopLaunch',recorder);
  if(mobile)launcher('livingLoopTouch',mobile);
- function hide(focus){panel.hidden=true;refresh();if(focus){const b=launchers.find(x=>x.getClientRects().length&&getComputedStyle(x).visibility==='visible');b?.focus({preventScroll:true});}}
+ function hide(focus){panel.hidden=true;delete document.body.dataset.livingPhraseOpen;refresh();if(focus){const edge=document.body.classList.contains('living-preview')?document.querySelector('#livingNav [data-living-action=perform]'):null;const b=edge||launchers.find(x=>x.getClientRects().length&&getComputedStyle(x).visibility==='visible');b?.focus({preventScroll:true});}}
+ document.addEventListener('living:phrase-dismiss',()=>{if(!panel.hidden)hide(false)});
  function announce(text){status.textContent=text;}
  function refresh(){
   const playing=slots.filter(x=>x.source).length;
@@ -8705,8 +8707,10 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
   if(Object.values(actionShortcuts).includes(e.key)||(state.keyboard.enabled&&reservedKeys.has(e.key)))return;
   e.preventDefault();e.stopImmediatePropagation();activate(Number(e.key)-1);
  },true);
- // Switching drawers hides the controls, never stops an intentional phrase.
- new MutationObserver(()=>{if(document.body.classList.contains('living-preview')&&document.body.dataset.livingOpen!=='perform'&&!panel.hidden)hide(false)}).observe(document.body,{attributes:true,attributeFilter:['data-living-open','class']});
+ // A phrase panel replaces (rather than stacks on) the Perform drawer.
+ // Explicit drawer selection or changing view dismisses controls, not playback.
+ let wasLiving=document.body.classList.contains('living-preview');
+ new MutationObserver(()=>{const living=document.body.classList.contains('living-preview');if(!panel.hidden&&(living!==wasLiving||(living&&document.body.dataset.livingOpen)))hide(false);wasLiving=living;}).observe(document.body,{attributes:true,attributeFilter:['data-living-open','class']});
  refresh();
 })();
 </script>
