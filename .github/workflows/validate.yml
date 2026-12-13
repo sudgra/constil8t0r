@@ -1,0 +1,22 @@
+name: Validate instrument
+on:
+  pull_request:
+  push:
+    branches: ['development/**', 'fix/**']
+permissions:
+  contents: read
+jobs:
+  checks:
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run check

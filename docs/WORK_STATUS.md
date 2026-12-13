@@ -26,3 +26,6 @@ First 36-case run passed 33. All engines caught identical placement drift on cli
 
 ## Recovery follow-up · TECH-01 and TECH-06
 Full 39f98a3 run passed 45/45 in 49.8 seconds. Standalone resume guide 37cf885. Attached review is identical to the v6.185 review already read. Rechecked the actual storage guard. A write error marked the store unreadable, a later read hid the cause and no option let a player resume with the current take. Keep read and write status separate, leave the last file recoverable, support cancel and explicit replacement, retain the mapped Project shortcut. Added quota and missing Web Audio scenarios. Six targeted tests passed across Chromium, WebKit and Firefox. Continue with the release validation gate and complete audit matrix.
+
+## Release validation and Claude review
+b3d2f35 covers quota and resume. See docs/REVIEW.md for the complete original TECH-01 through TECH-14 crosswalk, UI, platform, performance and deferred work. Added a separate candidate port, hash validation, local release gate and read-only workflow. bash -n deploy.sh passed. No deployment command, remote CI or publication ran. Running npm run check against the exported standalone v6.191 passed all 51 inline scripts, 8 reference renders and 51/51 browser cases in 58.0 s for the browser phase.

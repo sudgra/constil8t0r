@@ -2,7 +2,7 @@
 // No floating point hashes across different hardware or JS runtimes.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const reference=fs.readFileSync('tests/fixtures/grains-6.190.txt','utf8');
-const candidate=fs.readFileSync('index.html','utf8').split('// This is *time-domain grain freeze*')[1].split('function refreshFxParameters')[0].split('\n').slice(1).join('\n');
+const candidate=fs.readFileSync(process.env.CONSTIL_HTML||'index.html','utf8').split('// This is *time-domain grain freeze*')[1].split('function refreshFxParameters')[0].split('\n').slice(1).join('\n');
 function render(src,name,fallback,sr){
  let seed=4711;
  const MathSeed=Object.create(Math);
