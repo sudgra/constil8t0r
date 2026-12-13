@@ -19,4 +19,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit
+      # Firefox's bare AudioContext also failed on the previous runner, with
+      # no default ALSA/PipeWire output. Give CI a real virtual audio endpoint.
+      # Do not change autoplay settings, product startup, or test assertions.
+      - name: Configure CI virtual audio output
+        run: |
+          if ! command -v pulseaudio >/dev/null || ! command -v pactl >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y pulseaudio pulseaudio-utils
+          fi
+          pactl info || pulseaudio --start --exit-idle-time=-1
+          pactl info
+          pactl load-module module-null-sink sink_name=constil_ci
+          pactl set-default-sink constil_ci
+          pactl list short sinks
       - run: npm run check
