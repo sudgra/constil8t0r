@@ -24,6 +24,12 @@ export npm_config_cache="$PWD/../../work/npm-cache"
 - b3d2f35 handles quota failure and deliberate resume with confirmation. 45/45 initial tests plus six targeted quota and missing-audio cases passed.
 - Final standalone digest 92106f6ce725f5654a734ca6723a0528ecf41e1f8e641a1e97a017bf063e5bca. Explicit-file npm run check passed 51 inline script checks, 8 seeded DSP comparisons and 51/51 browser tests. Local release gate and development CI configuration added. No remote CI run or deployment.
 
-## Next action
+- bb1f237 added the release gate and [complete TECH-01 through TECH-14 plan](docs/REVIEW.md). The optional [audition](docs/AUDITION.md) recorded 15.787 seconds of 48 kHz stereo in Chromium, verified wet output with no clipped samples or reported underruns and loaded five voices from a v6.190 file. Downsampled mono review revealed flutter at high character. A rare click remains unconfirmed. Keep the original stereo WAV for comparison.
 
-Read [all 14 review items and outstanding acceptance checks](docs/REVIEW.md). Collect the optional audition and legacy import results. Confirm the GitHub update and package the review files. Rare granular clicks, timing independence, hardware performance, touch and keyboard accessibility remain open. See DESIGN.md and PRODUCT.md for the interaction rationale.
+## Next steps in order
+
+1. Confirm upstream and issue state. See docs/REVIEW.md for original acceptance criteria, platform priorities and the feature roadmap. Avoid repeating verified setup. Inspect git log and the status of the local branch before making changes.
+2. Start npm run dev. In a separate shell run node tests/audition.cjs and listen to test-results/audition/grain-field.wav. Extend tests/dsp.cjs with seeded transitions at grain recycle, wrap, hold and rate changes. Save exact event indices and compare isolated discontinuities on both adapters. Establish a failing fixture before changing sound. Repeat the eight reference comparisons.
+3. Exercise rollback on later UI failures, active sequence imports and redo history. Separate the remaining DOM reads in transport and proximity from advanceScene. Test hidden tabs and frame stalls without changing existing background behaviour by accident.
+4. Repeat randomized voice profiles on the affected older Firefox Mac. Check maximum WAV capture, real iPad and iPhone orientation, interruptions, touch mapping, MIDI, keyboard and Windows scaling. Review small controls, tight dock spacing and tutorial placement. Emulated layouts and headless WebKit do not verify native Safari or device stability.
+5. For each completed batch run npm run check -- /absolute/path/to/candidate.html on an updated copy, compare to index.html, record results and commit. No production publish, remote CI run or release approval so far.

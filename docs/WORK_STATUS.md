@@ -29,3 +29,6 @@ Full 39f98a3 run passed 45/45 in 49.8 seconds. Standalone resume guide 37cf885. 
 
 ## Release validation and Claude review
 b3d2f35 covers quota and resume. See docs/REVIEW.md for the complete original TECH-01 through TECH-14 crosswalk, UI, platform, performance and deferred work. Added a separate candidate port, hash validation, local release gate and read-only workflow. bash -n deploy.sh passed. No deployment command, remote CI or publication ran. Running npm run check against the exported standalone v6.191 passed all 51 inline scripts, 8 reference renders and 51/51 browser cases in 58.0 s for the browser phase.
+
+## Short audition
+Review gate bb1f237. Chromium played five voices and recorded a 15.787 s stereo WAV including activation, high character and deactivation. 0 reported underruns, 0 clipped samples. The downsampled mono preview had conspicuous flutter with high character. No confirmed isolated click. Five voices loaded from the v6.190 export. See docs/AUDITION.md. Rechecked four upstream heads and issue through 7662308454. Main still 328a080.
