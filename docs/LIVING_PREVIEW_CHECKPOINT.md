@@ -1,0 +1,24 @@
+# Living Observatory · isolated prototype checkpoint · 13 December 2026
+
+**Do not merge or deploy.** Parent: dc08844371e14f182ebe732031fbfcf3c2a6e573 (development/christmas-stability); implementation: c4c3afbb434a4c62ddc7686fe7897157e0f9f31d. This is a v6.191-based P1 preview, not a released v6.192. The branch's index.html is the actual standalone preview. The baseline was read from the remote, not a Codex local checkout.
+
+## Scope
+- One additive CSS and JS block at the end of index.html; stripping that block reproduces the parent file exactly. Existing synthesis, import, persistence, release and rendering code has not been edited.
+- Living is the preview default, with a permanent Studio fallback after entry. Create, Harmony, Motion, Sound and Perform are bottom-edge controls. Existing UI elements act as contextual drawers. Fine-pointer hover previews, click/tap pins or closes, Escape closes and restores focus. Touch uses the existing mobile action bar. Release All and Project delegate to the original controls.
+- Header and canvas geometry use fixed viewport regions throughout entry and panel reveal; the existing tutorial switches to Studio to retain its original targets. No new 3D rendering, DSP or polyphony limit changes.
+- Design decisions for review: single bottom edge rather than multiple hot zones, static depth from the existing canvas, one pinned drawer at a time; original interface remains available. Not yet a complete contextual inspector redesign.
+
+## Actual verification
+- Node --check on the added controller: passed.
+- A local synthetic DOM fixture in Chromium: four viewport configurations passed (1440x900 desktop, 820x1180 touch tablet, 390x844 touch phone, 844x390 touch landscape). Header and canvas rectangles stayed identical across simulated entry/cluster/reveal/started classes and drawer switches; mouse hover and timeout, pin/switch/close, Escape, Studio fallback, and proxy release/project clicks were exercised. No fixture canvas-spawn events from proxy controls or fixture page errors.
+- Fixture work caught and corrected a selector-specificity conflict in header visibility and a shared :is() rule that unintentionally inherited ID specificity.
+- Remote readback verified exact added block length 11947 characters and FNV-1a 60d8c291, with unchanged parent source after removing that block. Main remained 328a0803a9e45b725472fdfca3af1531feb3d5ee.
+- **Not tested:** actual full application execution, original 51-case suite, actual audio/gesture behavior, screenshots on full application, real Safari/iOS, Firefox, Windows/Android, native device performance. Direct Git/network access in the execution environment was unavailable; GitHub connector read/write worked but could not transfer the full HTML into the browser test filesystem. The fixture is a structural prototype test, not a product test. CSS interactions with existing layout patches and all original control reachability remain open. No audio or deployment sign-off.
+
+## Capacity investigation (read-only)
+The parent activeVoiceLimit returns 24 on matching coarse/small displays, 64 normally, and 128 when the desktop experimental flag and capability test permit it. voice() rejects when state.voices.length reaches this limit; placementPoints() slices formations using that same allocated count. releaseVoice() leaves an allocation until oscillator onended after the configured release duration + 1 second. updateCount() also displays state.voices.length, so the apparent voice limit includes release tails. A partially fitting constellation may be truncated. This is a plausible contributor to perceived early saturation, not a measured cause of every limit event. Prior checkpoint reported 765 Chromium underruns at 128; no cap increase on this branch.
+
+## Next
+1. Retrieve the actual branch index.html to a browser-enabled checkout. Run node syntax validator and targeted Playwright entry geometry, actual Create/Perform toolbar, harmony, release/project, keyboard focus, touch, Studio fallback, session recovery/import, no accidental spawn. Inspect old class/ID selectors, modal layering, tutorial and fullscreen; review actual screenshots at desktop, tablet portrait/landscape, phone portrait/landscape and reduced motion. Do not claim parity until verified. Add first-run guidance and explicit XY mapping; refine drawer groups, atmospheric depth and selected voice inspector only after full app tests.
+2. Add a scoped diagnostic test for sounding/releasing/allocated voices and actual formation capacity, then profile randomized 12/24/64/128 sessions and release tails with underrun/audio-clock measurements before allocator changes. Keep long releases and musical sustain intact.
+3. Reproduce granular clicks with deterministic event fixtures before changing DSP. Continue using issue #1 and DESIGN.md as canonical direction. Recheck remote stability branch before rebasing; keep Codex and this experimental branch separate.
