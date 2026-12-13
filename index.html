@@ -8245,7 +8245,7 @@ body.living-preview .performance-grid{display:block!important;padding:0!importan
 body.living-preview .performance-grid>.stage-center{display:block!important;width:100%!important;max-width:100%!important;position:static!important}
 html body.living-preview.living-preview .stage-center>.canvaswrap{position:fixed!important;inset:var(--living-header) 8px var(--living-bottom) 8px!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;max-width:none!important;margin:0!important;transform:none!important;transition:none!important;overflow:hidden!important;border-radius:12px!important}
 body.living-preview .stage-center>.canvaswrap #sky{width:100%!important;height:100%!important;aspect-ratio:auto!important}
-body.living-preview.constil-await-begin #launchMessage{position:fixed!important;inset:0!important;padding-top:0!important}
+body.living-preview.constil-await-begin #launchMessage{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;padding-top:0!important}
 body.living-preview :is(.stagehead,.harmony-disclosure,.performance-rail,.stage-footer,.desktop-dock,.constil-audio-utility,.constil-recorder,.mobile-performance,.footer,.xy-tools,.xy-performance-bar,.overhint,.gravity-wheel,.session-tools,.spatial-wheel,.outer-nebula,.cosmic-encoder){display:none!important}
 body.living-preview #mobile159{display:none!important}
 body.living-preview.constil-started:is([data-living-open=create],[data-living-open=motion]) .performance-grid>.performance-rail.left,
@@ -8278,6 +8278,29 @@ body:not(.living-preview) #livingNav button:not([data-living-action=toggle]){dis
 body[data-instrument-style=monograph] #livingNav button{background:#242424;color:#eee;border-color:#666}
 @media(max-width:680px){body.living-preview #livingNav{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}body.living-preview.constil-started #livingNav{display:grid}#livingNav button{min-width:0;padding:4px 2px;font-size:12px;white-space:normal}}
 @media(prefers-reduced-motion:reduce){body.living-preview :is(.stage,.stage-center,.performance-grid,.brand-header,.canvaswrap){transition:none!important;animation:none!important}}
+
+/* P2: dock hover previews near the edge control, without moving the field. */
+body.living-preview.constil-started:is([data-living-open=create],[data-living-open=motion]) .performance-grid>.performance-rail.left,
+body.living-preview.constil-started[data-living-open=sound] .performance-grid>.performance-rail.right,
+body.living-preview.constil-started[data-living-open=harmony] .harmony-disclosure{
+ top:auto!important;bottom:calc(var(--living-bottom) + 10px)!important;
+}
+#livingFieldHUD{display:none;pointer-events:none;position:fixed;inset:calc(var(--living-header) + 12px) 20px calc(var(--living-bottom) + 10px) 20px;z-index:96;font:500 11px/1.35 system-ui,sans-serif;color:#c3d6d1;text-shadow:0 1px 4px #071218;letter-spacing:.04em}
+body.living-preview.constil-started:not(.constil-first-reveal) #livingFieldHUD{display:block}
+#livingFieldHUD span{position:absolute;max-width:95%;background:#141c24a6;padding:3px 6px;border-radius:4px;box-sizing:border-box}
+#livingFieldHUD .living-y{left:0;top:0;color:#a8c9c1}
+#livingFieldHUD .living-x{bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;color:#a8c9c1}
+#livingFieldHUD .living-count{right:0;top:0;text-align:right;font-variant-numeric:tabular-nums}
+#livingFieldHUD .living-mode{left:0;top:25px;opacity:.82}
+#livingFieldHUD .living-status{left:50%;bottom:27px;transform:translateX(-50%);text-align:center;max-width:min(90%,420px);color:#e2d6b7}
+#livingFieldHUD .living-status[hidden]{display:none}
+body[data-instrument-style=monograph] #livingFieldHUD{color:#ddd;text-shadow:0 1px 4px #000}
+body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;color:#ddd}
+@media(max-width:680px){
+ #livingFieldHUD{inset:calc(var(--living-header) + 9px) 13px calc(var(--living-bottom) + 7px) 13px;font-size:10px;letter-spacing:0}
+ #livingFieldHUD .living-y{max-width:50%}#livingFieldHUD .living-count{max-width:49%}
+ #livingFieldHUD .living-mode{top:32px;max-width:52%}
+}
 </style>
 <script id="living-preview-controller-192">
 (()=>{
@@ -8290,9 +8313,9 @@ body[data-instrument-style=monograph] #livingNav button{background:#242424;color
  function mode(on){choose(null);body.classList.toggle('living-preview',on);const b=buttons.get('toggle');b.textContent=on?'Studio':'Living';b.setAttribute('aria-pressed',String(on));requestAnimationFrame(()=>{if(typeof resizeConstellation==='function')resizeConstellation()});}
  function button(key,label,handler){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.livingAction=key;b.addEventListener('click',handler);nav.append(b);buttons.set(key,b);return b;}
  const fine=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
- function later(){clearTimeout(leaveTimer);if(!pinned)leaveTimer=setTimeout(()=>{if(!pinned)choose(null)},320);}
+ function later(){clearTimeout(leaveTimer);if(!pinned)leaveTimer=setTimeout(()=>{if(!pinned)choose(null)},650);}
  for(const [key,label] of [['create','Create'],['harmony','Harmony'],['motion','Motion'],['sound','Sound'],['perform','Perform']]){
-  const b=button(key,label,()=>{if(open===key&&pinned)choose(null);else choose(key,true)});b.setAttribute('aria-expanded','false');b.title=label+' controls; click or tap to pin / close';
+  const b=button(key,label,()=>{if(open===key&&pinned)choose(null);else choose(key,true)});b.setAttribute('aria-expanded','false');b.title=label+' controls; click or tap to pin or close';
   b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fine()&&!pinned)choose(key)});b.addEventListener('pointerleave',later);
  }
  button('release','Release all',()=>document.querySelector('.xy-performance-bar [data-quick="all"]')?.click());
@@ -8303,6 +8326,42 @@ body[data-instrument-style=monograph] #livingNav button{background:#242424;color
  document.addEventListener('pointerout',e=>{if(inDrawer(e.target)&&!inDrawer(e.relatedTarget)&&!(e.relatedTarget instanceof Node&&nav.contains(e.relatedTarget)))later()},true);
  document.addEventListener('pointerdown',e=>{if(inDrawer(e.target))choose(open,true)},true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open&&body.classList.contains('living-preview')&&!document.querySelector('.session-dialog:not([hidden]),.shortcut-help-overlay:not([hidden]),.guide148-tip:not([hidden])')){const b=buttons.get(open);choose(null);b?.focus();e.preventDefault();e.stopImmediatePropagation()}},true);
+
+ // Read-only field feedback. Count allocations exactly as the allocator does.
+ // Keep this helper pure so release-tail accounting can be tested independently.
+ function fieldCapacity(voices,limit){
+  const allocated=voices.length;
+  let live=0,fading=0;
+  for(const v of voices){if(v.dead)continue;if(v.releaseAt)fading++;else live++;}
+  return {allocated,live,fading,limit,remaining:Math.max(0,limit-allocated)};
+ }
+ const hud=document.createElement('div');hud.id='livingFieldHUD';hud.setAttribute('aria-label','Playing field information');main.append(hud);
+ function hudPart(cls){const el=document.createElement('span');el.className=cls;hud.append(el);return el;}
+ const hy=hudPart('living-y'),hx=hudPart('living-x'),hc=hudPart('living-count'),hm=hudPart('living-mode'),hs=hudPart('living-status');
+ hs.setAttribute('role','status');hs.hidden=true;
+ function write(el,value){if(el.textContent!==value)el.textContent=value;}
+ const xNames={pan:'PAN',filter:'PAN + FILTER',width:'PAN + PULSE WIDTH',level:'PAN + LEVEL',shimmer:'PAN + SHIMMER',grain:'PAN + GRAIN'};
+ const yNames={pitch:'PITCH',filter:'PITCH + FILTER',level:'PITCH + LEVEL',shimmer:'PITCH + SHIMMER',grain:'PITCH + GRAIN'};
+ let lastStatus=document.getElementById('status')?.textContent||'',statusAt=0;
+ function syncField(){
+  if(document.hidden||!body.classList.contains('living-preview')||!body.classList.contains('constil-started'))return;
+  const c=fieldCapacity(state.voices,activeVoiceLimit());
+  for(const [key,value] of Object.entries(c))if(hud.dataset[key]!==String(value))hud.dataset[key]=String(value);
+  write(hc,c.allocated+'/'+c.limit+' voices'+(c.fading?' · '+c.fading+' fading':''));
+  hc.setAttribute('aria-label',c.live+' live, '+c.fading+' fading, '+c.allocated+' allocated of '+c.limit+' voices');
+  write(hx,'← X · '+(xNames[state.xMapping]||'PAN')+' →');
+  write(hy,'↑ Y · '+(yNames[state.yMapping]||'PITCH'));
+  const tool=state.xyTool;
+  const modeName=state.spawnMode==='one'?'Solo':state.spawnMode==='cluster'?'Cluster':'Constellation';
+  write(hm,tool==='select'?'Select · drag to edit':tool==='delete'?'Delete · release a voice':'Spawn · '+modeName);
+  const message=document.getElementById('status')?.textContent||'';
+  if(message!==lastStatus){lastStatus=message;statusAt=performance.now();write(hs,message);}
+  hs.hidden=!message||!statusAt||performance.now()-statusAt>3400;
+ }
+ // No audio graph changes, no per-frame instrumentation, no polling in hidden tabs.
+ setInterval(syncField,400);
+ document.addEventListener('visibilitychange',syncField);
+
  // The existing tutorial requires original targets; switch to Studio before it opens.
  document.getElementById('constilTutorial')?.addEventListener('click',()=>mode(false),true);
  const guide=document.querySelector('.guide148-tip');if(guide)new MutationObserver(()=>{if(!guide.hidden&&body.classList.contains('living-preview'))mode(false)}).observe(guide,{attributes:true,attributeFilter:['hidden']});
