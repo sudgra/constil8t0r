@@ -8272,6 +8272,12 @@ body.constil-started #livingNav{display:flex}
 #livingNav button{pointer-events:auto;min-width:44px;min-height:44px;padding:6px 12px;background:#17232de8;color:#d9e8e4;border:1px solid #50636a;border-radius:8px;font:inherit;white-space:nowrap}
 #livingNav button[aria-expanded=true]{background:#354b50;border-color:#acc8be;color:#fff}
 #livingNav button[data-living-action=release]{color:#ffcec4;border-color:#9c625b}
+#livingNav button[data-living-action=project].living-recovery{border-color:#e1be79!important;box-shadow:inset 0 0 0 1px #e1be79;color:#ffe2a6!important}
+#livingNav button[data-living-action=release].living-release-guide{outline:2px solid #d88a7b;outline-offset:2px}
+#livingFieldHUD .living-count[data-full=true]{color:#f1d3a1}
+#livingNav button[data-living-action=project] small{display:block;font-size:10px;font-weight:600;line-height:1.05;white-space:normal}
+#livingNav button[data-living-action=project] small[hidden]{display:none}
+
 #livingNav button:focus-visible{outline:2px solid #d2e7dc;outline-offset:2px}
 body:not(.living-preview) #livingNav{left:8px;right:auto;bottom:8px}
 body:not(.living-preview) #livingNav button:not([data-living-action=toggle]){display:none}
@@ -8320,8 +8326,24 @@ body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;
   const b=button(key,label,()=>{if(open===key&&pinned)choose(null);else choose(key,true)});b.setAttribute('aria-expanded','false');b.title=label+' controls; click or tap to pin or close';
   b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fine()&&!pinned)choose(key)});b.addEventListener('pointerleave',later);
  }
- button('release','Release all',()=>document.querySelector('.xy-performance-bar [data-quick="all"]')?.click());
- button('project','Project',()=>document.getElementById('sessionOpen')?.click());
+ const releaseSource=document.querySelector('.xy-performance-bar [data-quick="all"]');
+ const projectSource=document.getElementById('sessionOpen');
+ const releaseButton=button('release','Release all',()=>releaseSource?.click());
+ const projectButton=button('project','Project',()=>{choose(null);projectSource?.click()});
+ const projectNote=document.createElement('small');projectNote.hidden=true;projectButton.append(projectNote);
+ function mirrorEssential(){
+  const status=projectSource?.dataset.status||'';
+  const warning=projectSource?.classList.contains('recovery-pending')||!!status;
+  projectButton.classList.toggle('living-recovery',!!warning);
+  projectNote.hidden=!warning;projectNote.textContent=warning?(status.startsWith('Autosave unavailable')?'Save needed':'Recovery'):'';
+  projectButton.title=status||'Save or open project';
+  projectButton.setAttribute('aria-label',status?'Project · '+status:'Save or open project');
+  releaseButton.classList.toggle('living-release-guide',!!releaseSource?.classList.contains('release-pulse147'));
+ }
+ const essentialObserver=new MutationObserver(mirrorEssential);
+ if(projectSource)essentialObserver.observe(projectSource,{attributes:true,attributeFilter:['class','data-status']});
+ if(releaseSource)essentialObserver.observe(releaseSource,{attributes:true,attributeFilter:['class']});
+ mirrorEssential();
  button('toggle','Studio',()=>mode(!body.classList.contains('living-preview')));
  function inDrawer(node){return open&&node instanceof Element&&node.closest(targets[open]);}
  document.addEventListener('pointerover',e=>{if(inDrawer(e.target))clearTimeout(leaveTimer)},true);
@@ -8349,7 +8371,8 @@ body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;
   if(document.hidden||!body.classList.contains('living-preview')||!body.classList.contains('constil-started'))return;
   const c=fieldCapacity(state.voices,activeVoiceLimit());
   for(const [key,value] of Object.entries(c))if(hud.dataset[key]!==String(value))hud.dataset[key]=String(value);
-  write(hc,c.allocated+'/'+c.limit+' voices'+(c.fading?' · '+c.fading+' fading':''));
+  write(hc,c.allocated+'/'+c.limit+' voices'+(c.fading?' · '+c.fading+' fading':'')+(c.remaining===0?' · full':''));
+  hc.dataset.full=String(c.remaining===0);
   hc.setAttribute('aria-label',c.live+' live, '+c.fading+' fading, '+c.allocated+' allocated of '+c.limit+' voices');
   write(hx,'← X · '+(xNames[state.xMapping]||'PAN')+' →');
   write(hy,'↑ Y · '+(yNames[state.yMapping]||'PITCH'));
@@ -8367,7 +8390,8 @@ body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;
  // The existing tutorial requires original targets; switch to Studio before it opens.
  document.getElementById('constilTutorial')?.addEventListener('click',()=>mode(false),true);
  const guide=document.querySelector('.guide148-tip');if(guide)new MutationObserver(()=>{if(!guide.hidden&&body.classList.contains('living-preview'))mode(false)}).observe(guide,{attributes:true,attributeFilter:['hidden']});
- mode(true);
+ // Explicit Studio entry for comparison and original-control regression tests.
+ mode(new URLSearchParams(location.search).get('view')!=='studio');
 })();
 </script>
 </body></html>

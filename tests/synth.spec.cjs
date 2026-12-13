@@ -1,9 +1,10 @@
 const {test, expect} = require('@playwright/test');
 const fs = require('node:fs/promises');
 const storageKey='constil8t0r.session.v1';
+// Keep original-control assertions in Studio; Living has its own integration suite.
 const count=page=>page.evaluate(()=>state.voices.filter(v=>!v.dead&&!v.releaseAt).length);
 async function begin(page){
-  await page.goto('/');
+  await page.goto('/?view=studio');
   await page.locator('#constilBegin').click();
   await page.waitForSelector('body.constil-started');
   await expect.poll(()=>count(page)).toBeGreaterThan(0);
@@ -92,7 +93,7 @@ test('failed graph and rejected unlock can be retried',async({page})=>{
       };
     }
   });
-  await page.goto('/');
+  await page.goto('/?view=studio');
   const button=page.locator('#constilBegin');
   await button.click();
   await expect(page.locator('#audioNotice')).toContainText('setup failed');
@@ -239,7 +240,7 @@ test('touch placement, project controls and orientation changes',async({browser,
   }finally{await context.close()}
 });
 test('tutorial keeps initial target clear and walks the first steps',async({page})=>{
-  await page.goto('/');
+  await page.goto('/?view=studio');
   await page.locator('#constilTutorial').click();
   const tip=page.locator('.guide148-tip');
   await expect(tip).toBeVisible();
@@ -275,7 +276,7 @@ test('recover explicitly, detect other tab changes, preserve protected storage',
   await expect(page.locator('.session-dialog')).toBeHidden();
   expect(await count(page)).toBe(scene.voices.length);
   const other=await context.newPage();
-  await other.goto('/');
+  await other.goto('/?view=studio');
   await other.evaluate(({key,scene})=>localStorage.setItem(key,JSON.stringify({...scene,name:'Another performance'})),{key:storageKey,scene});
   await expect(page.locator('#sessionOpen')).toHaveClass(/recovery-pending/);
   await save(page);
@@ -316,7 +317,7 @@ test('missing Web Audio leaves a readable error and no half-started voices',asyn
   await page.addInitScript(()=>{
     for(const name of ['AudioContext','webkitAudioContext'])Object.defineProperty(window,name,{value:undefined});
   });
-  await page.goto('/');
+  await page.goto('/?view=studio');
   await page.locator('#constilBegin').click();
   await expect(page.locator('#audioNotice')).toContainText('Web Audio unavailable');
   await expect(page.locator('#constilBegin')).toBeEnabled();
