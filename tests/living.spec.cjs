@@ -101,3 +101,32 @@ for(const [name,width,height] of [['tablet',820,1180],['phone',390,844],['landsc
   }finally{await ctx.close()}
  });
 }
+
+test('Living keyboard drawer entry, focus and return without spawning',async({page})=>{
+ test.setTimeout(60000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const before=await begin(page),initial=await allocated(page);
+ for(const key of ['create','harmony','motion','sound','perform']){
+  const b=action(page,key);
+  const controlled=await b.getAttribute('aria-controls');
+  expect(controlled).toBeTruthy();
+  await b.focus();
+  await expect(b).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(b).toHaveAttribute('aria-expanded','true');
+  await expect.poll(()=>b.evaluate(el=>el.getAttribute('aria-controls').split(' ').some(id=>document.getElementById(id)?.contains(document.activeElement)))).toBe(true);
+  stable(before,await geometry(page));
+  await page.keyboard.press('Escape');
+  await expect(b).toHaveAttribute('aria-expanded','false');
+  await expect(b).toBeFocused();
+ }
+ const create=action(page,'create');
+ await create.focus();
+ await page.keyboard.press('Enter');
+ await expect(create).toHaveAttribute('aria-expanded','true');
+ await expect.poll(()=>create.evaluate(el=>el.getAttribute('aria-controls').split(' ').some(id=>document.getElementById(id)?.contains(document.activeElement)))).toBe(true);
+ await page.keyboard.press('Escape');
+ await expect(create).toBeFocused();
+ expect(await allocated(page)).toBe(initial);
+ expect(errors).toEqual([]);
+});
