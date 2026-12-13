@@ -2160,7 +2160,23 @@ function additiveWave(a,kind){
 // cycling through all nine types before repeating. The manual selection is retained.
 const SPAWN_WAVES=['pulse','sawtooth','triangle','sine','square','softsaw','organ','pwm','fm'];
 let waveBag=[];
+// P6 experimental page-session palette; restored explicit waveforms bypass it.
+let spawnMix=[],spawnMixBag=[];
+function setSpawnMix(waves){
+ const next=SPAWN_WAVES.filter(w=>Array.isArray(waves)&&waves.includes(w));
+ spawnMix=next.length>=2?next:[];spawnMixBag=[];
+ window.__livingMixRefresh?.();
+}
+function chooseMixedSpawnWave(){
+ if(!spawnMix.length)return null;
+ if(!spawnMixBag.length){
+  spawnMixBag=spawnMix.slice();
+  for(let i=spawnMixBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[spawnMixBag[i],spawnMixBag[j]]=[spawnMixBag[j],spawnMixBag[i]];}
+ }
+ return spawnMixBag.pop();
+}
 function chooseSpawnWave(){
+ const mixed=chooseMixedSpawnWave();if(mixed!==null)return mixed;
  if(!document.getElementById('randomOsc')?.checked)return $('wave').value;
  if(!waveBag.length){
   waveBag=SPAWN_WAVES.slice();
@@ -6896,6 +6912,7 @@ main:fullscreen .stage{margin-bottom:0!important}
    baseline=serialize();
    if(project.mappings)try{localStorage.setItem('constil8t0r.shortcuts',JSON.stringify(actionShortcuts))}catch(_){/* session-only */}
    success=true;
+   if(!silent)setSpawnMix([]); // Opening a project ends the experimental page palette.
    for(const v of old)fadeDetached(v);
   }catch(error){
    for(const v of state.voices)fadeDetached(v);
@@ -8351,7 +8368,7 @@ body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;
  document.addEventListener('pointerover',e=>{if(inDrawer(e.target))clearTimeout(leaveTimer)},true);
  document.addEventListener('pointerout',e=>{if(inDrawer(e.target)&&!inDrawer(e.relatedTarget)&&!(e.relatedTarget instanceof Node&&nav.contains(e.relatedTarget)))later()},true);
  document.addEventListener('pointerdown',e=>{if(inDrawer(e.target))choose(open,true)},true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open&&body.classList.contains('living-preview')&&!document.querySelector('.session-dialog:not([hidden]),.shortcut-help-overlay:not([hidden]),.guide148-tip:not([hidden])')){const b=buttons.get(open);choose(null);b?.focus();e.preventDefault();e.stopImmediatePropagation()}},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open&&body.classList.contains('living-preview')&&!document.querySelector('.session-dialog:not([hidden]),.shortcut-help-overlay:not([hidden]),.guide148-tip:not([hidden]),#livingMixDialog[open]')){const b=buttons.get(open);choose(null);b?.focus();e.preventDefault();e.stopImmediatePropagation()}},true);
 
  // Read-only field feedback. Count allocations exactly as the allocator does.
  // Keep this helper pure so release-tail accounting can be tested independently.
@@ -8409,6 +8426,68 @@ body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;
  const guide=document.querySelector('.guide148-tip');if(guide)new MutationObserver(()=>{if(!guide.hidden&&body.classList.contains('living-preview'))mode(false)}).observe(guide,{attributes:true,attributeFilter:['hidden']});
  // Explicit Studio entry for comparison and original-control regression tests.
  mode(new URLSearchParams(location.search).get('view')!=='studio');
+})();
+</script>
+
+<style id="living-mix-p6">
+#livingMixLaunch,#livingMixTouch{min-height:44px;font:inherit;max-width:100%;white-space:normal}
+#livingMixLaunch{display:block;width:100%;margin-top:5px}
+#livingMixLaunch[data-mixed=true],#livingMixTouch[data-mixed=true]{border-color:#9ccebb;color:#bce9d9}
+#livingMixDialog{box-sizing:border-box;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:1px solid #536e70;border-radius:12px;background:#18242d;color:#d9e8e4;font:14px/1.45 system-ui,sans-serif;box-shadow:0 12px 48px #0008}
+#livingMixDialog::backdrop{background:#071015b8}
+#livingMixDialog h2{font-size:17px;margin:0 0 8px;color:inherit}
+#livingMixDialog p{margin:8px 0;color:inherit}
+#livingMixDialog .mix-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#livingMixDialog .mix-options label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 7px;border:1px solid #50636a;border-radius:6px;cursor:pointer}
+#livingMixDialog input{width:18px;height:18px;flex-shrink:0;accent-color:#91ccba}
+#livingMixDialog .mix-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#livingMixDialog button{min-height:44px;padding:7px 12px;background:#293b40;color:inherit;border:1px solid #65817e;border-radius:6px;font:inherit}
+#livingMixDialog button:disabled{opacity:.45}
+#livingMixDialog :focus-visible{outline:2px solid #bce9d9;outline-offset:2px}
+body[data-instrument-style=monograph] #livingMixDialog{background:#222;color:#eee;border-color:#777}
+</style>
+<script id="living-mix-controller-p6">
+(()=>{
+ const desktop=document.querySelector('.performance-rail.left .wave-console'),mobile=document.getElementById('mobile159');
+ const wave=document.getElementById('wave'),random=document.getElementById('randomOsc');
+ if(!desktop||!wave||!random||typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
+ const dialog=document.createElement('dialog');dialog.id='livingMixDialog';dialog.setAttribute('aria-labelledby','livingMixTitle');
+ const heading=document.createElement('h2');heading.id='livingMixTitle';heading.textContent='Oscillator mix';dialog.append(heading);
+ const description=document.createElement('p');description.textContent='Choose at least two types for new voices. Each selected type appears once per shuffled cycle. Already-playing voices stay unchanged.';dialog.append(description);
+ const options=document.createElement('div');options.className='mix-options';dialog.append(options);
+ const inputs=new Map();
+ for(const kind of SPAWN_WAVES){
+  const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=kind;
+  const name=[...wave.options].find(o=>o.value===kind)?.textContent||kind;
+  label.append(input,document.createTextNode(name));options.append(label);inputs.set(kind,input);
+ }
+ const note=document.createElement('p');note.setAttribute('role','status');dialog.append(note);
+ const scope=document.createElement('p');scope.textContent='Experimental · this page only. Not saved in project files; opening a project or changing the original oscillator selection ends the mix.';dialog.append(scope);
+ const actions=document.createElement('div');actions.className='mix-actions';dialog.append(actions);
+ function makeButton(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',fn);actions.append(b);return b;}
+ const draft=()=>[...inputs].filter(([,el])=>el.checked).map(([kind])=>kind);
+ const apply=makeButton('Use mix',()=>{setSpawnMix(draft());dialog.close()});apply.id='livingMixApply';
+ makeButton('Use original palette',()=>{setSpawnMix([]);dialog.close()}).id='livingMixReset';
+ makeButton('Cancel',()=>dialog.close()).id='livingMixCancel';
+ function updateDraft(){const count=draft().length;apply.disabled=count<2;note.textContent=count<2?'Select at least two types.':count+' types · equal shares over each complete cycle';}
+ for(const input of inputs.values())input.addEventListener('change',updateDraft);
+ document.body.append(dialog);
+ function open(){
+  if(dialog.open)return;
+  for(const [kind,input] of inputs)input.checked=spawnMix.includes(kind);
+  updateDraft();dialog.showModal();
+ }
+ const launchers=[];
+ function launcher(id){const b=document.createElement('button');b.id=id;b.type='button';b.setAttribute('aria-haspopup','dialog');b.addEventListener('click',open);launchers.push(b);return b;}
+ desktop.after(launcher('livingMixLaunch'));
+ if(mobile)mobile.insertBefore(launcher('livingMixTouch'),mobile.querySelector('.mobile159-note'));
+ function refresh(){
+  for(const b of launchers){b.dataset.mixed=String(spawnMix.length>0);b.textContent=spawnMix.length?'Mix · '+spawnMix.length+' types':'Oscillator mix';b.title=spawnMix.length?'Active: '+spawnMix.join(', '):'Choose a mix of oscillator types for new voices';}
+ }
+ window.__livingMixRefresh=refresh;
+ wave.addEventListener('change',()=>setSpawnMix([]));random.addEventListener('change',()=>setSpawnMix([]));
+ dialog.addEventListener('keydown',e=>e.stopPropagation());
+ refresh();
 })();
 </script>
 </body></html>
