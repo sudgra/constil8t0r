@@ -8534,7 +8534,8 @@ body.living-preview #livingLoopPanel{top:calc(var(--living-header) + 8px);max-he
 #livingLoopPanel p{margin:8px 0;color:inherit;font-size:12px}
 #livingLoopPanel button{min-height:44px;min-width:44px;font:inherit;color:inherit;white-space:normal;padding:5px 8px}
 #livingLoopPanel .loop-slot{padding:5px 0;border-top:1px solid #536e7055}
-#livingLoopPanel .loop-slot span{flex:1;font-size:12px;font-variant-numeric:tabular-nums}
+#livingLoopPanel .loop-slot span{flex:1;min-width:0;font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:360px){#livingLoopPanel .loop-slot{gap:4px}#livingLoopPanel .loop-slot button{padding-inline:4px}}
 #livingLoopPanel button[data-state=recording]{color:#ffb6b0;border-color:#bc7974}
 #livingLoopPanel button[data-state=playing]{color:#a7e7d2;border-color:#78ab9d}
 #livingLoopPanel label{display:flex;align-items:center;gap:8px;min-height:44px}
@@ -8557,19 +8558,45 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
   for(let ch=0;ch<buffer.numberOfChannels;ch++){
    const data=buffer.getChannelData(ch);
    for(let i=0;i<n;i++){const a=i/Math.max(1,n-1);data[i]*=a;data[frames-1-i]*=a;}
+   // Canonical silence at both loop edges, including negative source samples.
+   if(frames>0){data[0]=0;data[frames-1]=0;}
   }
+ }
+ // Export exactly the played frames, not the preallocated silent capacity.
+ function phraseWav(buffer,frames){
+  if(!Number.isInteger(frames)||frames<1||frames>buffer.length||frames>576000||buffer.numberOfChannels!==2)throw Error('Invalid phrase buffer');
+  const rate=buffer.sampleRate,out=new ArrayBuffer(44+frames*4),v=new DataView(out);
+  const tag=(offset,str)=>{for(let i=0;i<str.length;i++)v.setUint8(offset+i,str.charCodeAt(i));};
+  tag(0,'RIFF');v.setUint32(4,36+frames*4,true);tag(8,'WAVE');tag(12,'fmt ');v.setUint32(16,16,true);
+  v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,rate,true);v.setUint32(28,rate*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);
+  tag(36,'data');v.setUint32(40,frames*4,true);
+  const left=buffer.getChannelData(0),right=buffer.getChannelData(1);
+  const pcm=x=>Math.round(Math.max(-1,Math.min(1,Number.isFinite(x)?x:0))*32767);
+  for(let i=0;i<frames;i++){v.setInt16(44+i*4,pcm(left[i]),true);v.setInt16(46+i*4,pcm(right[i]),true);}
+  return out;
+ }
+ function exportPhrase(i){
+  const s=slots[i];if(!s.buffer||capture||slots.some(x=>x.source))return;
+  let url=null,a=null;
+  try{
+   const blob=new Blob([phraseWav(s.buffer,s.frames)],{type:'audio/wav'});
+   url=URL.createObjectURL(blob);a=document.createElement('a');a.href=url;a.download='constil8tor-phrase-'+(i+1)+'-'+Date.now()+'.wav';document.body.append(a);a.click();
+   announce('WAV export requested for slot '+(i+1)+'.');
+  }catch(err){announce('Phrase export failed; the slot is retained.');console.warn('Phrase export',err);}
+  finally{a?.remove();if(url){const savedUrl=url;setTimeout(()=>URL.revokeObjectURL(savedUrl),60000);}}
  }
  const panel=document.createElement('section');panel.id='livingLoopPanel';panel.hidden=true;panel.setAttribute('aria-label','Experimental phrase loops');
  const header=document.createElement('header'),title=document.createElement('strong');title.textContent='Phrase loops · experiment';header.append(title);panel.append(header);
  function makeButton(text,fn,parent){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',fn);parent.append(b);return b;}
  const close=makeButton('Close',()=>hide(true),header);close.id='livingLoopClose';
- const description=document.createElement('p');description.textContent='Record the stereo instrument mix for up to 12 seconds (shorter at high sample rates). Stop recording, then play. Free-time, no overdub or tempo sync. Slots stay on this page only; not saved in projects or undo.';panel.append(description);
+ const description=document.createElement('p');description.textContent='Record the stereo instrument mix for up to 12 seconds (shorter at high sample rates). Stop recording, then play. Free-time, no overdub or tempo sync. Slots stay on this page only; export a WAV before closing. Not saved in projects or undo.';panel.append(description);
  const rows=slots.map((_,i)=>{
   const row=document.createElement('div');row.className='loop-slot';row.dataset.slot=String(i+1);
   const label=document.createElement('span');row.append(label);
   const action=makeButton('Record',()=>activate(i),row);action.id='livingLoopSlot'+(i+1);
   const clear=makeButton('Clear',()=>{if(slots[i].source||capture?.index===i)return;slots[i].buffer=null;slots[i].frames=0;announce('Slot '+(i+1)+' cleared.');refresh()},row);clear.id='livingLoopClear'+(i+1);
-  panel.append(row);return {label,action,clear};
+  const save=makeButton('WAV',()=>exportPhrase(i),row);save.id='livingLoopWav'+(i+1);save.setAttribute('aria-label','Export slot '+(i+1)+' as WAV');
+  panel.append(row);return {label,action,clear,save};
  });
  const shortcuts=document.createElement('label'),keys=document.createElement('input');keys.type='checkbox';keys.id='livingLoopKeys';shortcuts.append(keys,document.createTextNode('Enable 1–4 shortcuts (unassigned keys only)'));panel.append(shortcuts);
  makeButton('Stop all loops',()=>{stopAll();announce('Loops stopped. Saved slots retained.');},panel).id='livingLoopStop';
@@ -8582,12 +8609,13 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
  function announce(text){status.textContent=text;}
  function refresh(){
   const playing=slots.filter(x=>x.source).length;
-  rows.forEach(({label,action,clear},i)=>{
+  rows.forEach(({label,action,clear,save},i)=>{
    const s=slots[i],rec=capture?.index===i,mode=rec?'recording':s.source?'playing':s.buffer?'ready':'empty';
    action.dataset.state=mode;action.textContent=rec?'Finish':s.source?'Stop':s.buffer?'Play':'Record';
    action.setAttribute('aria-label','Slot '+(i+1)+' '+action.textContent);
    action.disabled=!!capture&&!rec||(!s.buffer&&!rec&&playing>0);
    clear.disabled=!s.buffer||!!s.source||rec;
+   save.disabled=!s.buffer||!!capture||playing>0;
    label.textContent=(i+1)+' · '+(rec?'Recording':s.buffer?(s.frames/s.buffer.sampleRate).toFixed(1)+' s':'Empty');
   });
   const active=capture?'REC '+(capture.index+1):playing?playing+' playing':'';
