@@ -1,0 +1,48 @@
+44100 noisey-grain worklet {
+  error: 0,
+  peak: 0.31998929381370544,
+  step: 0.026886088773608208,
+  dc: 0.000016324631594622487
+}
+44100 noisey-grain fallback {
+  error: 0,
+  peak: 0.31999891996383667,
+  step: 0.026886120438575745,
+  dc: 0.000020851557749486164
+}
+44100 constil-proximity-cloud worklet {
+  error: 0,
+  peak: 0.34140822291374207,
+  step: 0.017583741806447506,
+  dc: -0.0000108012712947099
+}
+44100 constil-proximity-cloud fallback {
+  error: 0,
+  peak: 0.34140822291374207,
+  step: 0.017583741806447506,
+  dc: 0.0000026433314102823508
+}
+48000 noisey-grain worklet {
+  error: 0,
+  peak: 0.3199988007545471,
+  step: 0.02470354735851288,
+  dc: 0.000030116179432581245
+}
+48000 noisey-grain fallback {
+  error: 0,
+  peak: 0.31999683380126953,
+  step: 0.024779160507023335,
+  dc: 0.000029153290680074334
+}
+48000 constil-proximity-cloud worklet {
+  error: 0,
+  peak: 0.342673122882843,
+  step: 0.01612777356058359,
+  dc: -0.000003368776835426912
+}
+48000 constil-proximity-cloud fallback {
+  error: 0,
+  peak: 0.342673122882843,
+  step: 0.01612777356058359,
+  dc: 0.000009872597362626207
+}

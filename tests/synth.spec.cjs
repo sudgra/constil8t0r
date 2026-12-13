@@ -119,3 +119,22 @@ test('record real stereo samples, stop and download WAV',async({page})=>{
   expect(wav.readUInt16LE(22)).toBe(2);
   expect(wav.subarray(44).some(b=>b!==0)).toBe(true);
 });
+test('worklet denial uses fallback and simulation advances independently of paint',async({page})=>{
+  await page.addInitScript(()=>{
+    if(window.AudioWorklet)AudioWorklet.prototype.addModule=()=>Promise.reject(Error('test worklet unavailable'));
+    else Object.defineProperty((window.AudioContext||window.webkitAudioContext).prototype,'audioWorklet',{get:()=>undefined});
+  });
+  await begin(page);
+  await page.waitForFunction(()=>state.fx.ready);
+  expect(await page.evaluate(()=>state.fx.engine)).toBe('compatibility fallback');
+  expect(await page.evaluate(()=>{
+    const paint=paintScene;
+    try{
+      paintScene=()=>{throw Error('Paint should be independent')};
+      state.morph.enabled=true;
+      const before=state.morphPresence;
+      advanceScene(performance.now(),.033);
+      return state.morphPresence>before;
+    }finally{paintScene=paint}
+  })).toBe(true);
+});

@@ -1,1 +1,1 @@
-{"name":"constil8t0r-beta","private":true,"scripts":{"dev":"node tests/server.cjs","test":"playwright test","check":"python3 validate-html.py index.html && npm test"},"devDependencies":{"@playwright/test":"1.66.0"}}
+{"name":"constil8t0r-beta","private":true,"scripts":{"dev":"node tests/server.cjs","test":"playwright test","check":"python3 validate-html.py index.html && node tests/dsp.cjs && npm test","profile":"node tests/profile.cjs","screens":"node tests/screens.cjs"},"devDependencies":{"@playwright/test":"1.66.0"}}

@@ -1800,21 +1800,23 @@ function nearestNote(m){return chordNotes().reduce((a,b)=>Math.abs(b-m)<Math.abs
 function randomChord(){state.root=Math.floor(Math.random()*12);state.quality=Math.random()<.5?'minor':'major';$('root').value=state.root;$('quality').value=state.quality;if(state.keyboard.record&&state.voices.some(v=>!v.dead&&!v.releaseAt)){playSmartChord(state.root,state.quality,false)}else applyHarmony()}
 // AudioWorklet granular engine: preserves the last rolling buffer on Hold.
 // This is *time-domain grain freeze* (not an FFT/spectral freeze).
-const GRAIN_PROCESSOR=String.raw`
+// One processor definition, two hosts. Keep the compatibility engine's
+// original random source, shimmer delay and ring duration for existing music.
+function defineGrains(AudioWorkletProcessor,registerProcessor,sampleRate,compat=false){
 class NoiseyGrain extends AudioWorkletProcessor {
- constructor(o){super(); const sr=sampleRate;this.size=Math.ceil(sr*2.7);this.ring=[new Float32Array(this.size),new Float32Array(this.size)];this.write=0;this.frames=0;this.hold=false;this.base=0;this.rate=o.processorOptions.rate||1;this.grain=Math.max(1500,Math.floor(sr*(o.processorOptions.grain||.14)));this.density=Math.max(2,Math.min(5,o.processorOptions.density||2));this.oldGrain=this.grain;this.oldRate=this.rate;this.grainFade=0;this.pendingGrain=null;this.pendingRate=null;this.port.onmessage=e=>{const d=e.data||{};if(d.type==='density'){this.density=Math.max(2,Math.min(5,Math.round(d.value||2)));}if(d.type==='hold'){this.hold=!!d.on;this.base=this.write;} else if(d.type==='grain'){const next=Math.max(800,Math.floor(sr*d.sec));if(this.grainFade>0)this.pendingGrain=next;else if(next!==this.grain){this.oldGrain=this.grain;this.oldRate=this.rate;this.grain=next;this.grainFade=Math.round(sr*.025);}}else if(d.type==='rate'){const next=Math.max(.25,Math.min(4,d.rate));if(this.grainFade>0)this.pendingRate=next;else if(next!==this.rate){this.oldGrain=this.grain;this.oldRate=this.rate;this.rate=next;this.grainFade=Math.round(sr*.025);}}};}
- sample(channel,pos){const size=this.size;let p=((pos%size)+size)%size;const i=p|0;const k=p-i;const a=this.ring[channel][i],b=this.ring[channel][(i+1)%size];return a+(b-a)*k;}
+ constructor(o){super(); const sr=sampleRate;this.size=Math.ceil(sr*(compat?3:2.7));this.ring=[new Float32Array(this.size),new Float32Array(this.size)];this.write=0;this.frames=0;this.hold=false;this.base=0;this.rate=o.processorOptions.rate||1;this.grain=Math.max(compat?0:1500,Math.floor(sr*(o.processorOptions.grain||.14)));this.density=Math.max(2,Math.min(5,o.processorOptions.density||2));this.oldGrain=this.grain;this.oldRate=this.rate;this.grainFade=0;this.pendingGrain=null;this.pendingRate=null;this.port.onmessage=e=>{const d=e.data||{};if(d.type==='density'){this.density=Math.max(2,Math.min(5,Math.round(d.value||2)));}if(d.type==='hold'){this.hold=!!d.on;this.base=this.write;} else if(d.type==='grain'){const next=Math.max(800,Math.floor(sr*d.sec));if(this.grainFade>0)this.pendingGrain=next;else if(next!==this.grain){this.oldGrain=this.grain;this.oldRate=this.rate;this.grain=next;this.grainFade=Math.round(sr*.025);}}else if(d.type==='rate'){const next=Math.max(.25,Math.min(4,d.rate));if(this.grainFade>0)this.pendingRate=next;else if(next!==this.rate){this.oldGrain=this.grain;this.oldRate=this.rate;this.rate=next;this.grainFade=Math.round(sr*.025);}}};}
+ sample(channel,pos){const size=this.size;let p=((pos%size)+size)%size;const i=p|0;const k=p-i;const a=this.ring[channel][i],b=this.ring[channel][(i+1)%size];return compat?a*(1-k)+b*k:a+(b-a)*k;}
  process(inputs,outputs){const input=inputs[0]||[],out=outputs[0];if(!out)return true;
  const n=out[0].length,sr=sampleRate;for(let i=0;i<n;i++){
   const pos=this.write;const a=input[0]?.[i]||0,b=input[1]?.[i]??a;
   if(!this.hold){this.ring[0][pos]=a;this.ring[1][pos]=b;this.write=(pos+1)%this.size;}
   // Keep the entire grain behind the capture head even at high pitch rates.
-  const base=(this.hold?this.base:this.write)-this.grain*Math.max(2.1,this.rate+.02);
+  const base=(this.hold?this.base:this.write)-this.grain*Math.max(compat?2.15:2.1,this.rate+.02);
   const frame=this.frames++,phase=(frame%this.grain)/this.grain;
   let l=0,r=0,w=0,oldL=0,oldR=0,oldW=0;
   for(let k=0;k<this.density;k++){const ph=(phase+k/this.density)%1;const hann=.5-.5*Math.cos(ph*2*Math.PI);const rp=base+ph*this.grain*this.rate;
    l+=this.sample(0,rp)*hann;r+=this.sample(1,rp)*hann;w+=hann;
-   if(this.grainFade>0){const oldPhase=((frame%this.oldGrain)/this.oldGrain+k/this.density)%1,oldWin=.5-.5*Math.cos(oldPhase*2*Math.PI),oldPos=(this.hold?this.base:this.write)-this.oldGrain*Math.max(2.1,this.oldRate+.02)+oldPhase*this.oldGrain*this.oldRate;oldL+=this.sample(0,oldPos)*oldWin;oldR+=this.sample(1,oldPos)*oldWin;oldW+=oldWin;}}
+   if(this.grainFade>0){const oldPhase=((frame%this.oldGrain)/this.oldGrain+k/this.density)%1,oldWin=.5-.5*Math.cos(oldPhase*2*Math.PI),oldPos=(this.hold?this.base:this.write)-this.oldGrain*Math.max(compat?2.15:2.1,this.oldRate+.02)+oldPhase*this.oldGrain*this.oldRate;oldL+=this.sample(0,oldPos)*oldWin;oldR+=this.sample(1,oldPos)*oldWin;oldW+=oldWin;}}
   let left=l/Math.max(.5,w),right=r/Math.max(.5,w);if(this.grainFade>0){const mix=1-this.grainFade/Math.max(1,Math.round(sr*.025));left=oldL/Math.max(.5,oldW)*(1-mix)+left*mix;right=oldR/Math.max(.5,oldW)*(1-mix)+right*mix;this.grainFade--;if(!this.grainFade&&(this.pendingGrain!==null||this.pendingRate!==null)){const next=this.pendingGrain??this.grain,nextRate=this.pendingRate??this.rate;this.pendingGrain=this.pendingRate=null;if(next!==this.grain||nextRate!==this.rate){this.oldGrain=this.grain;this.oldRate=this.rate;this.grain=next;this.rate=nextRate;this.grainFade=Math.round(sr*.025);}}}
   out[0][i]=left;if(out[1])out[1][i]=right;
  }
@@ -1841,7 +1843,7 @@ class ConstellationCloud extends AudioWorkletProcessor {
    if(d.type==='fx2mode')this.fx2Mode=!!d.on;
   };
  }
- random(){this.randState=(1664525*this.randState+1013904223)>>>0;return this.randState/4294967296}
+ random(){if(compat)return Math.random();this.randState=(1664525*this.randState+1013904223)>>>0;return this.randState/4294967296}
  sample(ch,p){const ix=((Math.floor(p)%this.size)+this.size)%this.size;const frac=p-Math.floor(p);
   return this.ring[ch][ix]*(1-frac)+this.ring[ch][(ix+1)%this.size]*frac;}
  startGrain(){if(this.recorded<sampleRate*.075||this.random()>this.activity)return;
@@ -1850,6 +1852,7 @@ class ConstellationCloud extends AudioWorkletProcessor {
   // Read at a variable distance behind the write cursor, never from unrecorded space.
   const back=Math.min(this.recorded-128,this.size-128-Math.ceil(len*Math.max(0,1-this.rate*.74)),Math.max(len*Math.max(1.25,this.rate*1.35),Math.min(this.size*.78,len*(1.9+this.random()*this.jitter*5))));
   const base=(this.freeze?this.frozenWrite:this.write)-back;
+  if(compat&&this.grains.length>=10)return;
   const flavor=this.fx2Mode?this.random():1;
   const fx2Ratio=this.fx2Mode?(flavor<.18?.75:flavor<.29?1.125:1):1;
   const rate=this.rate*fx2Ratio*(1+(this.random()-.5)*this.jitter*.012);
@@ -1894,73 +1897,28 @@ class ConstellationCloud extends AudioWorkletProcessor {
  }
 }
 registerProcessor('constil-proximity-cloud',ConstellationCloud);
-`;
-
-// ScriptProcessor fallback for local files and browsers that block blob AudioWorklets.
-// This executes on the UI thread, so it is a compatibility fallback rather than the ideal release engine.
-function fallbackGrainNode(ctx,rate,grainSeconds){
- const size=Math.ceil(ctx.sampleRate*3),ring=[new Float32Array(size),new Float32Array(size)];
- const n=ctx.createScriptProcessor(1024,2,2);
- const st={write:0,frame:0,hold:false,base:0,rate,density:2,grain:Math.floor(ctx.sampleRate*grainSeconds),oldGrain:Math.floor(ctx.sampleRate*grainSeconds),oldRate:rate,grainFade:0,pendingGrain:null,pendingRate:null};
- const sample=(ch,pos)=>{const p=((pos%size)+size)%size,i=Math.floor(p),k=p-i;return ring[ch][i]*(1-k)+ring[ch][(i+1)%size]*k};
- n.port={postMessage(d){if(d.type==='density')st.density=Math.max(2,Math.min(5,Math.round(d.value||2)));if(d.type==='hold'){st.hold=!!d.on;st.base=st.write;}if(d.type==='grain'){const next=Math.max(800,Math.floor(ctx.sampleRate*d.sec));if(st.grainFade>0)st.pendingGrain=next;else if(next!==st.grain){st.oldGrain=st.grain;st.oldRate=st.rate;st.grain=next;st.grainFade=Math.round(ctx.sampleRate*.025);}}if(d.type==='rate'){const next=Math.max(.25,Math.min(4,d.rate));if(st.grainFade>0)st.pendingRate=next;else if(next!==st.rate){st.oldGrain=st.grain;st.oldRate=st.rate;st.rate=next;st.grainFade=Math.round(ctx.sampleRate*.025);}}}};
- n.onaudioprocess=e=>{const count=e.outputBuffer.length,inputs=[e.inputBuffer.getChannelData(0),e.inputBuffer.getChannelData(1)],outs=[e.outputBuffer.getChannelData(0),e.outputBuffer.getChannelData(1)];
- for(let i=0;i<count;i++){
-  if(!st.hold){for(let ch=0;ch<2;ch++)ring[ch][st.write]=inputs[ch][i]||0;st.write=(st.write+1)%size;}
-  const frame=st.frame++,phase=(frame%st.grain)/st.grain,base=(st.hold?st.base:st.write)-st.grain*Math.max(2.15,st.rate+.02);
-  for(let ch=0;ch<2;ch++){let sum=0,w=0,old=0,oldW=0;for(let j=0;j<st.density;j++){const ph=(phase+j/st.density)%1,window=.5-.5*Math.cos(ph*2*Math.PI);sum+=sample(ch,base+ph*st.grain*st.rate)*window;w+=window;if(st.grainFade>0){const oldPh=((frame%st.oldGrain)/st.oldGrain+j/st.density)%1,oldWin=.5-.5*Math.cos(oldPh*2*Math.PI),oldBase=(st.hold?st.base:st.write)-st.oldGrain*Math.max(2.15,st.oldRate+.02);old+=sample(ch,oldBase+oldPh*st.oldGrain*st.oldRate)*oldWin;oldW+=oldWin;}}const mix=st.grainFade>0?1-st.grainFade/Math.max(1,Math.round(ctx.sampleRate*.025)):1;outs[ch][i]=old/Math.max(.5,oldW)*(1-mix)+sum/Math.max(.5,w)*mix;}if(st.grainFade>0&&!--st.grainFade&&(st.pendingGrain!==null||st.pendingRate!==null)){const next=st.pendingGrain??st.grain,nextRate=st.pendingRate??st.rate;st.pendingGrain=st.pendingRate=null;if(next!==st.grain||nextRate!==st.rate){st.oldGrain=st.grain;st.oldRate=st.rate;st.grain=next;st.rate=nextRate;st.grainFade=Math.round(ctx.sampleRate*.025);}}
- }
- };return n;
 }
-// Offline-compatible granular cloud for browsers where blob AudioWorklets are unavailable.
-// Matches the stochastic Hann-windowed behavior of the AudioWorklet implementation.
-function fallbackProximityCloud(ctx){
- const size=Math.ceil(ctx.sampleRate*4),ring=[new Float32Array(size),new Float32Array(size)];
+const GRAIN_PROCESSOR='('+defineGrains.toString()+')(AudioWorkletProcessor,registerProcessor,sampleRate);';
+function compatibilityGrain(ctx,name,processorOptions={}){
+ const classes={};
+ class LocalProcessor{
+  constructor(){this.port={postMessage:data=>this.port.onmessage({data})}}
+ }
+ defineGrains(LocalProcessor,(id,C)=>classes[id]=C,ctx.sampleRate,true);
+ const processor=new classes[name]({processorOptions});
  const node=ctx.createScriptProcessor(1024,2,2);
- const st={write:0,recorded:0,clock:0,grains:[],sizeSec:.23,rate:1,density:3,jitter:.26,activity:1,spread:.35,freeze:false,frozenWrite:0,resumeLeft:0,resumeFrom:[0,0],normLevel:1,outputFade:1,fadeMode:0,holdPending:null,fx2Mode:false,dcPrevIn:[0,0],dcPrevOut:[0,0]};
- const rand=()=>Math.random();
- const read=(ch,p)=>{const floor=Math.floor(p),i=((floor%size)+size)%size,frac=p-floor;return ring[ch][i]*(1-frac)+ring[ch][(i+1)%size]*frac};
- node.port={postMessage(d){
-  if(d.type==='grain')st.sizeSec=Math.max(.035,Math.min(1.7,+d.sec||.23));
-  if(d.type==='rate')st.rate=Math.max(.2,Math.min(2.4,+d.rate||1));
-  if(d.type==='density')st.density=Math.max(1,Math.min(7,+d.value||3));
-  if(d.type==='jitter')st.jitter=Math.max(0,Math.min(1,+d.value||0));
-  if(d.type==='activity')st.activity=Math.max(.15,Math.min(1,+d.value||0));
-  if(d.type==='spread')st.spread=Math.max(0,Math.min(1,+d.value||0));
-  if(d.type==='hold'){st.holdPending=!!d.on;if(st.holdPending!==st.freeze)st.fadeMode=1;else if(st.fadeMode===1)st.fadeMode=2;}
-  if(d.type==='fx2mode')st.fx2Mode=!!d.on;
- }};
- const launch=()=>{
-  if(st.recorded<ctx.sampleRate*.075||rand()>st.activity)return;
-  let len=Math.max(128,Math.round(st.sizeSec*ctx.sampleRate*(.82+rand()*.36)));
-  len=Math.min(len,Math.max(256,Math.floor((st.recorded-256)/Math.max(1.3,st.rate*1.4))));
-  const back=Math.min(st.recorded-128,size-128-Math.ceil(len*Math.max(0,1-st.rate*.74)),Math.max(len*Math.max(1.25,st.rate*1.35),Math.min(size*.78,len*(1.9+rand()*st.jitter*5))));
-  if(st.grains.length>=10)return; // Do not truncate a sounding grain.
-  st.grains.push({base:(st.freeze?st.frozenWrite:st.write)-back,age:0,len,rate:st.rate*(st.fx2Mode?((u)=>u<.18?.75:u<.29?1.125:1)(rand()):1)*(1+(rand()-.5)*st.jitter*.012),pan:(rand()-.5)*st.spread*.70});
- };
+ node.port=processor.port;
  node.onaudioprocess=e=>{
-  const input=[e.inputBuffer.getChannelData(0),e.inputBuffer.getChannelData(1)];
-  const output=[e.outputBuffer.getChannelData(0),e.outputBuffer.getChannelData(1)];
-  for(let i=0;i<output[0].length;i++){
-   if(st.fadeMode===1){st.outputFade=Math.max(0,st.outputFade-1/(ctx.sampleRate*.014));if(st.outputFade<=0){st.grains.length=0;st.clock=0;st.freeze=st.holdPending;if(st.freeze)st.frozenWrite=st.write;else{const last=(st.write+size-1)%size;st.resumeFrom=[ring[0][last],ring[1][last]];st.resumeLeft=Math.max(1,Math.round(ctx.sampleRate*.014));}st.fadeMode=2;}}
-   else if(st.fadeMode===2){st.outputFade=Math.min(1,st.outputFade+1/(ctx.sampleRate*.032));if(st.outputFade>=1)st.fadeMode=0;}
-   if(!st.freeze){const blend=st.resumeLeft>0?1-st.resumeLeft/Math.max(1,Math.round(ctx.sampleRate*.014)):1;for(let ch=0;ch<2;ch++)ring[ch][st.write]=st.resumeFrom[ch]+((input[ch][i]||0)-st.resumeFrom[ch])*blend;if(st.resumeLeft>0)st.resumeLeft--;st.write=(st.write+1)%size;st.recorded=Math.min(size,st.recorded+1);}
-   if(--st.clock<=0){launch();st.clock=Math.max(100,st.sizeSec*ctx.sampleRate/Math.max(1,st.density)*(1+(rand()-.5)*st.jitter*.9));}
-   let l=0,r=0,total=0;
-   for(let j=st.grains.length-1;j>=0;j--){const g=st.grains[j];if(g.age>=g.len){st.grains.splice(j,1);continue;}
-    const phase=g.age/g.len,window=.5-.5*Math.cos(Math.PI*2*phase),p=g.base+g.age*g.rate;
-    const a=read(0,p),b=read(1,p),mid=(a+b)*.5,side=(a-b)*.5;
-    l+=(mid+side*.82)*window*Math.sqrt(Math.max(0,1-g.pan));
-    r+=(mid-side*.82)*window*Math.sqrt(Math.max(0,1+g.pan));total+=window;g.age++;
-   }
-   const desiredNorm=1/Math.max(1,Math.sqrt(Math.max(1,total)));
-   st.normLevel+=(desiredNorm-st.normLevel)*.0009;
-   const srcL=Math.tanh(l*st.normLevel*.82)*st.outputFade,srcR=Math.tanh(r*st.normLevel*.82)*st.outputFade;
-   const hpL=srcL-st.dcPrevIn[0]+.996*st.dcPrevOut[0],hpR=srcR-st.dcPrevIn[1]+.996*st.dcPrevOut[1];
-   st.dcPrevIn[0]=srcL;st.dcPrevIn[1]=srcR;st.dcPrevOut[0]=hpL;st.dcPrevOut[1]=hpR;
-   output[0][i]=hpL;output[1][i]=hpR;
-  }
- };return node;
+  const stereo=buffer=>[buffer.getChannelData(0),buffer.getChannelData(1)];
+  processor.process([stereo(e.inputBuffer)],[stereo(e.outputBuffer)]);
+ };
+ return node;
+}
+function fallbackGrainNode(ctx,rate,grainSeconds){
+ return compatibilityGrain(ctx,'noisey-grain',{rate,grain:grainSeconds});
+}
+function fallbackProximityCloud(ctx){
+ return compatibilityGrain(ctx,'constil-proximity-cloud');
 }
 function refreshFxParameters(){const fx=state.fx,a=state.audio;if(!a)return;
  for(const node of [fx.grainNode,fx.shimmerNode])if(node?.port)node.port.postMessage({type:'grain',sec:fx.grainLength});
@@ -3099,11 +3057,9 @@ function gravityLens(x,y,t,planets,strength){
  }
  return {x:x+Math.max(-46,Math.min(46,vx)),y:y+Math.max(-46,Math.min(46,vy))};
 }
-function draw(t){
-// An audio-smoothing-rate canvas is not necessary; 30 fps saves CPU/GPU on laptops.
-if(state.lastVisualFrame&&t-state.lastVisualFrame<32){requestAnimationFrame(draw);return;}
-state.lastVisualFrame=t;
-let dt=state.lastTime?Math.min(.08,(t-state.lastTime)/1000):.016;state.lastTime=t;
+// Simulation is independent of canvas state. Keep the established foreground
+// cadence and hidden-tab pause while isolating exceptions in optional visuals.
+function advanceScene(t,dt){
 // Slow, reversible atmosphere and audio handoff. This value is intentionally not saved in project history.
 state.morphPresence=clamp((state.morphPresence||0)+(Number(!!state.morph.enabled)-(state.morphPresence||0))*(1-Math.exp(-dt/1.65)),0,1);
 // Proximity is spatial per voice: no group centroids, no A/B balance state.
@@ -3119,6 +3075,25 @@ if(state.rootSub&&state.audio){
  const presence=live?1:0;
  state.rootSub.gain.gain.setTargetAtTime((state.fx.rootSubAmount||0)*.145*presence,now,.22);
 }
+const active=state.audio&&state.running;
+// Compute once per frame: every active voice uses the same cloud normalization.
+const cloudVoices=active?Math.max(1,state.voices.filter(q=>!q.dead&&!q.releaseAt).length):1;
+for(const v of state.voices){if(v.dead)continue;
+if(active&&!v.releaseAt)soundVoice(v,dt,cloudVoices);
+else if(active&&v.releaseAt&&!state.freeze){
+ // Keep the visual trajectory and the releasing oscillator together.
+ motionPitch(v,dt,t);
+ const audioNow=state.audio.currentTime;
+ v.osc.frequency.setTargetAtTime(midiHz(clamp(v.midi,35,100)),audioNow,.045);
+ if(v.fmOsc)v.fmOsc.frequency.setTargetAtTime(midiHz(clamp(v.midi,35,100))*1.5,audioNow,.075);
+ if(v.subOsc)v.subOsc.frequency.setTargetAtTime(midiHz(clamp(v.midi-12,23,88)),audioNow,.05);
+ v.panner.pan.setTargetAtTime(v.pan,audioNow,.08);
+}
+
+}
+transportTick(t);
+}
+function paintScene(t,dt){
 const subHorizon=document.getElementById('subHorizon');if(subHorizon)subHorizon.style.setProperty('--sub-opacity',String((state.fx.rootSubAmount||0)*.72*(state.voices.some(v=>!v.dead&&!v.releaseAt)?1:.12)));
 const W=sky.width,H=sky.height;cx.fillStyle=document.body.dataset.instrumentStyle==='monograph'?'#111111':'#14191e';cx.fillRect(0,0,W,H);
 if(document.body.classList.contains('orion163-ready')){cx.clearRect(0,0,W,H);}
@@ -3240,20 +3215,7 @@ for(const nodes of groupedLinks.values()){
  }
 }
 cx.restore();
-const active=state.audio&&state.running;
-// Compute once per frame: every active voice uses the same cloud normalization.
-const cloudVoices=active?Math.max(1,state.voices.filter(q=>!q.dead&&!q.releaseAt).length):1;
 for(const v of state.voices){if(v.dead)continue;
-if(active&&!v.releaseAt)soundVoice(v,dt,cloudVoices);
-else if(active&&v.releaseAt&&!state.freeze){
- // Keep the visual trajectory and the releasing oscillator together.
- motionPitch(v,dt,t);
- const audioNow=state.audio.currentTime;
- v.osc.frequency.setTargetAtTime(midiHz(clamp(v.midi,35,100)),audioNow,.045);
- if(v.fmOsc)v.fmOsc.frequency.setTargetAtTime(midiHz(clamp(v.midi,35,100))*1.5,audioNow,.075);
- if(v.subOsc)v.subOsc.frequency.setTargetAtTime(midiHz(clamp(v.midi-12,23,88)),audioNow,.05);
- v.panner.pan.setTargetAtTime(v.pan,audioNow,.08);
-}
 const freezeBreathe=state.freeze?(0.75*Math.sin(t*.00077+(Number(v.id)||0)*1.6)):0;const x=panX(v.pan)+freezeBreathe,y=midiY(clamp(v.midi,minMidi,maxMidi))+(state.freeze?.65*Math.cos(t*.00068+(Number(v.id)||0)*.91):0);if(!state.freeze&&Math.random()<.28){v.trail.push({x,y});if(v.trail.length>34)v.trail.shift()}
 // Draw the WHOLE star (core, glow, selection ring, trails, telemetry)
 // through the same envelope used by the voice gain. A newly selected star
@@ -3300,7 +3262,17 @@ state.ripples=state.ripples.filter(r=>t-r.t<850);for(const r of state.ripples){
  cx.strokeStyle=`rgba(133,232,218,${(.6*(1-p)*rise).toFixed(4)})`;
  cx.lineWidth=2;cx.stroke();
 }
-drawSpawnPreview(t,dt);transportTick(t);requestAnimationFrame(draw)}requestAnimationFrame(draw);
+drawSpawnPreview(t,dt);
+}
+function draw(t){
+ requestAnimationFrame(draw);
+ if(state.lastVisualFrame&&t-state.lastVisualFrame<32)return;
+ state.lastVisualFrame=t;
+ const dt=state.lastTime?Math.min(.08,(t-state.lastTime)/1000):.016;state.lastTime=t;
+ advanceScene(t,dt);
+ paintScene(t,dt);
+}
+requestAnimationFrame(draw);
 // Snapshot the current constellation as a transposable chord shape. A=C maps to the untransposed shape.
 function captureShape(notify=true){
   const k=state.keyboard;
@@ -6538,7 +6510,7 @@ main:fullscreen .stage{margin-bottom:0!important}
     else if(key==='constellationLinked')check(typeof v[key]==='boolean',key);
     else check(number(v[key]),key);
    }
-   for(const key of ['level','tone','width','shimmer','grain','character'])if(key in v)check(number(v[key],0,4),key);
+   for(const key of ['level','tone','width','shimmer','grain','character'])if(key in v)check(number(v[key],0,key==='tone'?6:4),key);
   }
   if('selected' in p)check(list(p.selected,128)&&p.selected.every(id),'selection');
   seen.clear();

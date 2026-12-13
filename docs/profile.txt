@@ -1,0 +1,10 @@
+darwin arm64 firefox 162.0
+{"voices":12,"fx":"AudioWorklet","fps":15.3,"paintP95ms":3,"gapP95ms":125,"audioSeconds":3,"underruns":null,"cpu":128,"rssMiB":1130}
+{"voices":24,"fx":"AudioWorklet","fps":27.7,"paintP95ms":4,"gapP95ms":37,"audioSeconds":3,"underruns":null,"cpu":151,"rssMiB":1145}
+{"voices":64,"fx":"AudioWorklet","fps":28,"paintP95ms":7,"gapP95ms":37,"audioSeconds":3,"underruns":null,"cpu":167,"rssMiB":1146}
+{"voices":128,"fx":"AudioWorklet","fps":28.3,"paintP95ms":9,"gapP95ms":37,"audioSeconds":3,"underruns":null,"cpu":194,"rssMiB":1155}
+darwin arm64 chromium 160.0.8195.19
+{"voices":12,"fx":"AudioWorklet","fps":29.7,"paintP95ms":1.7999999970197678,"gapP95ms":34.5,"audioSeconds":3,"underruns":0,"cpu":112,"rssMiB":896}
+{"voices":24,"fx":"AudioWorklet","fps":30,"paintP95ms":1.7999999970197678,"gapP95ms":34.20000000298023,"audioSeconds":3,"underruns":0,"cpu":124,"rssMiB":860}
+{"voices":64,"fx":"AudioWorklet","fps":30,"paintP95ms":2.5,"gapP95ms":33.900000005960464,"audioSeconds":3,"underruns":0,"cpu":154,"rssMiB":901}
+{"voices":128,"fx":"AudioWorklet","fps":30,"paintP95ms":2.8000000044703484,"gapP95ms":34.099999994039536,"audioSeconds":2.55,"underruns":765,"cpu":200,"rssMiB":925}
