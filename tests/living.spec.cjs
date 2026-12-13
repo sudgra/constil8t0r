@@ -142,6 +142,8 @@ test('experimental phrase slots capture stereo, play, interlock and stop safely'
  const panel=page.locator('#livingLoopPanel'),slot=page.locator('#livingLoopSlot1'),wav=page.locator('#livingLoopWav1');
  await expect(wav).toBeDisabled();
  await expect(panel).toBeVisible();
+ await expect(action(page,'perform')).toHaveAttribute('aria-expanded','false');
+ await expect(page.locator('#livingLoopClose')).toBeFocused();
  stable(before,await geometry(page));
  // Observe the actual AudioBufferSource created for playback, not a fake graph.
  await page.evaluate(()=>{
@@ -154,11 +156,13 @@ test('experimental phrase slots capture stereo, play, interlock and stop safely'
  await expect(action(page,'perform')).toHaveAttribute('data-loop-active','true');
  await page.locator('#livingLoopClose').click();
  await expect(panel).toBeHidden();
+ await expect(action(page,'perform')).toBeFocused();
  await expect(action(page,'perform')).toHaveAttribute('aria-label',/REC 1/);
  // Audio-clock wait rather than assuming real-time playback on CI.
  const started=await page.evaluate(()=>state.audio.currentTime);
  await expect.poll(()=>page.evaluate(()=>state.audio.currentTime),{timeout:25000}).toBeGreaterThan(started+1);
  // The capture processor may lag the audio clock; allow its own frame count.
+ await action(page,'perform').click();
  await page.locator('#livingLoopLaunch').click();
  await expect.poll(()=>panel.locator('[data-slot="1"] span').textContent(),{timeout:10000}).toMatch(/REC [1-9]|REC 0\.[5-9]/);
  await slot.click();await expect(slot).toHaveAttribute('data-state','ready');
@@ -192,6 +196,7 @@ test('experimental phrase slots capture stereo, play, interlock and stop safely'
  await page.locator('#livingLoopClose').click();
  await page.keyboard.press('1');await expect(slot).toHaveAttribute('data-state','playing');
  await page.keyboard.press('1');await expect(slot).toHaveAttribute('data-state','ready');
+ await action(page,'perform').click();
  await page.locator('#livingLoopLaunch').click();
  await page.locator('#livingLoopClear1').click();
  await expect(slot).toHaveAttribute('data-state','empty');
@@ -222,4 +227,29 @@ test('fixed additive waves reuse context-local tables without changing offline s
   return rows;
  });
  for(const row of result){expect(row.reuse).toBe(true);expect(row.separate).toBe(true);expect(row.peak).toBeGreaterThan(0);expect(row.max).toBeLessThan(1e-6);}
+});
+
+test('Living phrase inspector replaces drawer, restores focus and keeps field stable',async({page})=>{
+ test.setTimeout(60000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const before=await begin(page),initial=await allocated(page);
+ const perform=action(page,'perform'),create=action(page,'create'),panel=page.locator('#livingLoopPanel');
+ async function openPhrase(){
+  await perform.click();await expect(perform).toHaveAttribute('aria-expanded','true');
+  await page.locator('#livingLoopLaunch').click();await expect(panel).toBeVisible();
+  await expect(perform).toHaveAttribute('aria-expanded','false');
+  await expect(page.locator('#livingLoopClose')).toBeFocused();
+  stable(before,await geometry(page));
+ }
+ await openPhrase();
+ await create.hover();await expect(panel).toBeVisible();await expect(create).toHaveAttribute('aria-expanded','false');
+ await page.keyboard.press('Escape');await expect(panel).toBeHidden();await expect(perform).toBeFocused();
+ await openPhrase();
+ await create.click();await expect(panel).toBeHidden();await expect(create).toHaveAttribute('aria-expanded','true');
+ await create.click();await openPhrase();
+ await action(page,'project').click();await expect(panel).toBeHidden();await expect(page.locator('#sessionExport')).toBeVisible();
+ await page.locator('#sessionClose').click();await openPhrase();
+ await action(page,'toggle').click();await expect(panel).toBeHidden();await expect(page.locator('body')).not.toHaveClass(/living-preview/);
+ await action(page,'toggle').click();stable(before,await geometry(page));
+ expect(await allocated(page)).toBe(initial);expect(errors).toEqual([]);
 });
