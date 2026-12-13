@@ -162,7 +162,7 @@ test('experimental phrase slots capture stereo, play, interlock and stop safely'
  await slot.click();await expect(slot).toHaveAttribute('data-state','ready');
  await slot.click();await expect(slot).toHaveAttribute('data-state','playing');
  const audio=await page.evaluate(()=>{
-  const src=window.__phraseTestSource,b=src.buffer,n=Math.floor(src.loopEnd*b.sampleRate);
+  const src=window.__phraseTestSource,b=src.buffer,n=Math.round(src.loopEnd*b.sampleRate);
   let peak=0;for(let ch=0;ch<b.numberOfChannels;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)peak=Math.max(peak,Math.abs(d[i]));}
   return {loop:src.loop,channels:b.numberOfChannels,frames:n,capacity:b.length,rate:b.sampleRate,peak,first:b.getChannelData(0)[0],last:b.getChannelData(0)[n-1]};
  });
