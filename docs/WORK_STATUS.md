@@ -32,3 +32,6 @@ b3d2f35 covers quota and resume. See docs/REVIEW.md for the complete original TE
 
 ## Short audition
 Review gate bb1f237. Chromium played five voices and recorded a 15.787 s stereo WAV including activation, high character and deactivation. 0 reported underruns, 0 clipped samples. The downsampled mono preview had conspicuous flutter with high character. No confirmed isolated click. Five voices loaded from the v6.190 export. See docs/AUDITION.md. Rechecked four upstream heads and issue through 7662308454. Main still 328a080.
+
+## Handoff
+bd39d81 records the audition and legacy check. Posted and read back [the issue 1 update](https://github.com/sudgra/constil8t0r/issues/1#issuecomment-7662612910). Branch commits remain local. See ../DEVELOPMENT_CHECKPOINT.md for bundle restore and exact next steps. Earlier next-action notes above record the sequence of work and are superseded by that checkpoint.
