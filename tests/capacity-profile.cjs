@@ -42,7 +42,7 @@ async function sample(page,ms){
    const page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    try{
-    await page.goto(url);await page.locator('#constilBegin').click();await page.waitForSelector('body.constil-started');
+    await page.goto(url);await page.locator('#constilBegin').click();await page.waitForSelector('body.constil-started',{state:'attached'});
     await page.waitForFunction(()=>state.running&&state.fx.ready);
     // Remove only the startup formation in this fresh benchmark context.
     await page.evaluate(()=>{const release=state.release;state.release=.25;releaseAll();state.release=release;});
