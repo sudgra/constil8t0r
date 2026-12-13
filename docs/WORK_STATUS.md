@@ -6,3 +6,8 @@ Baseline 328a080 passed validate-html.py (51 scripts). Playwright Chromium over 
 
 ## Recovery and imports
 Harness c463c86. Reused upstream 37c698c as 4d04c68. Chromium passed periodic recovery and export/load. Validation now precedes both file and recovery restore. Use explicit portable parameter lists, keep clocks and nodes out of snapshots, and retain the original graph until candidate construction succeeds. Chromium passed null groups, twelve invalid variants, forced failure on oscillator four with identity and storage preserved, and preset round trip. Final direct parameter refresh and hold-time correction need the full suite. Next test rejected resume, missing capabilities and long captures.
+
+## Audio and recording
+Import checkpoint f8dc198. Removed Android gate, require stereo Web Audio and surface retry on setup/resume failure. Desktop opt-in only for 128. Encode stereo PCM during capture with at most 288 MB of retained sample payload plus Blob/browser overhead. No full-size float merges. At 48 kHz this retains the 25 minute limit. Long takes and native devices still need review.
+
+Cross-engine imports and recovery passed. Chromium revealed a statechange race after a rejected resume. Ignore notifications until that context has successfully unlocked. Retest with real worklet and forced fallback, profile dense scenes.

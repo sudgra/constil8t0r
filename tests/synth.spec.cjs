@@ -80,3 +80,42 @@ test('invalid nested data and a failed audio allocation preserve the original os
   await expect(page.locator('#sessionMessage')).toContainText('test allocation failure');
   expect(await page.evaluate(k=>window.original.every((v,i)=>!v.dead&&v===state.voices[i])&&localStorage.getItem(k)===window.raw,key)).toBe(true);
 });
+test('failed graph and rejected unlock can be retried',async({page})=>{
+  await page.addInitScript(()=>{
+    const C=window.AudioContext||window.webkitAudioContext;
+    for(const key of ['createGain','resume']){
+      const original=C.prototype[key];
+      C.prototype[key]=function(...args){
+        C.prototype[key]=original;
+        if(key==='resume')return Promise.reject(Error('test blocked resume'));
+        throw Error('test graph failure');
+      };
+    }
+  });
+  await page.goto('/');
+  const button=page.locator('#constilBegin');
+  await button.click();
+  await expect(page.locator('#audioNotice')).toContainText('setup failed');
+  expect(await page.evaluate(()=>state.audio===null)).toBe(true);
+  await button.click();
+  await expect(page.locator('#audioNotice')).toContainText('paused');
+  expect(await count(page)).toBe(0);
+  await button.click();
+  await page.waitForSelector('body.constil-started');
+  expect(await page.evaluate(()=>state.running&&state.audio.state==='running')).toBe(true);
+});
+test('record real stereo samples, stop and download WAV',async({page})=>{
+  await begin(page);
+  await page.waitForFunction(()=>state.fx.ready);
+  const rec=page.locator('.rec-button');
+  await rec.click();
+  await expect(rec).toContainText('STOP');
+  await page.waitForTimeout(1400);
+  const pending=page.waitForEvent('download');
+  await rec.click();
+  const wav=await fs.readFile(await (await pending).path());
+  expect(wav.toString('ascii',0,4)).toBe('RIFF');
+  expect(wav.readUInt32LE(40)).toBe(wav.length-44);
+  expect(wav.readUInt16LE(22)).toBe(2);
+  expect(wav.subarray(44).some(b=>b!==0)).toBe(true);
+});
