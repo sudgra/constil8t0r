@@ -2149,12 +2149,20 @@ initGranularAudio(a,fxReturn).catch(err=>{
 function setStatus(s){$('status').textContent=s;if($('nowChord'))updateWorkstation()}
 const pulseWaveCache=new WeakMap();
 function periodicPulse(a,width=.39){let cache=pulseWaveCache.get(a);if(!cache){cache=new Map();pulseWaveCache.set(a,cache)}const rounded=Math.round(clamp(width,.04,.96)*28)/28;if(cache.has(rounded))return cache.get(rounded);width=rounded;let real=new Float32Array(49),imag=new Float32Array(49);for(let n=1;n<49;n++){real[n]=2/(Math.PI*n)*Math.sin(Math.PI*n*width)*Math.cos(Math.PI*n*width);imag[n]=2/(Math.PI*n)*Math.sin(Math.PI*n*width)*Math.sin(Math.PI*n*width)}const wave=a.createPeriodicWave(real,imag,{disableNormalization:false});cache.set(rounded,wave);return wave}
+const additiveWaveCache=new WeakMap();
 function additiveWave(a,kind){
  // Small, intentionally band-limited additive palettes for ambient clusters.
+ // A PeriodicWave is immutable and belongs to its AudioContext. Reuse only
+ // these two fixed coefficient tables; never share waves across contexts.
+ let cache=additiveWaveCache.get(a);
+ if(!cache){cache=new Map();additiveWaveCache.set(a,cache);}
+ if(cache.has(kind))return cache.get(kind);
  const real=new Float32Array(33),imag=new Float32Array(33);
  if(kind==='softsaw'){for(let n=1;n<33;n++)imag[n]=Math.pow(.68,n-1)/n;}
  else if(kind==='organ'){for(const [n,g] of [[1,1],[2,.52],[3,.23],[4,.20],[6,.10],[8,.06]])imag[n]=g;}
- return a.createPeriodicWave(real,imag,{disableNormalization:false});
+ const wave=a.createPeriodicWave(real,imag,{disableNormalization:false});
+ if(kind==='softsaw'||kind==='organ')cache.set(kind,wave);
+ return wave;
 }
 // Shuffle-bag randomizer: each new voice in a cluster receives its own waveform,
 // cycling through all nine types before repeating. The manual selection is retained.
