@@ -52,7 +52,7 @@ async function capacity(page){
     await page.goto(url);await page.locator('#constilBegin').waitFor({state:'visible'});
     const before=await geometry(page);
     await click('#constilBegin');
-    await page.waitForSelector('body.constil-started');await page.locator('#livingFieldHUD').waitFor({state:'visible'});
+    await page.waitForSelector('body.constil-started',{state:'attached'});await page.locator('#livingFieldHUD').waitFor({state:'visible'});
     const after=await geometry(page);stable(before,after,'Entry');
     const nextId=await page.evaluate(()=>state.nextId);
     if(!c.touch){
