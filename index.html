@@ -8653,7 +8653,7 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
    source.onended=()=>{try{source.disconnect();gain.disconnect()}catch(_){}if(s.source===source){s.source=null;s.gain=null;refresh();}};
    source.start();gain.gain.setTargetAtTime(.35,a.currentTime,.01);
    s.source=source;s.gain=gain;announce('Playing slot '+(i+1)+'.');refresh();
-  }catch(err){try{source?.disconnect();gain?.disconnect()}catch(_){}announce('Phrase playback failed.');console.warn('Phrase playback',err);}
+  }catch(err){try{source?.stop()}catch(_){}try{source?.disconnect();gain?.disconnect()}catch(_){}announce('Phrase playback failed.');console.warn('Phrase playback',err);}
  }
  function activate(i){
   const a=state.audio,s=slots[i];if(capture?.index===i){finish();return;}if(s.source){stop(i);refresh();return;}
