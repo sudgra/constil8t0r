@@ -8301,6 +8301,7 @@ body.living-preview.constil-started:not(.constil-first-reveal) #livingFieldHUD{d
 #livingFieldHUD .living-x{bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;color:#a8c9c1}
 #livingFieldHUD .living-count{right:0;top:0;text-align:right;font-variant-numeric:tabular-nums}
 #livingFieldHUD .living-mode{left:0;top:25px;opacity:.82}
+#livingFieldHUD .living-mode:is([data-fit=partial],[data-fit=full]){color:#f1d3a1;opacity:1}
 #livingFieldHUD .living-status{left:50%;bottom:27px;transform:translateX(-50%);text-align:center;max-width:min(90%,420px);color:#e2d6b7}
 #livingFieldHUD .living-status[hidden]{display:none}
 body[data-instrument-style=monograph] #livingFieldHUD{color:#ddd;text-shadow:0 1px 4px #000}
@@ -8360,6 +8361,12 @@ body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;
   for(const v of voices){if(v.dead)continue;if(v.releaseAt)fading++;else live++;}
   return {allocated,live,fading,limit,remaining:Math.max(0,limit-allocated)};
  }
+ // Predict capacity without generating new random preview offsets or touching voices.
+ function placementCapacity(mode,remaining,clusterCount,constellationCount){
+  const wanted=mode==='constellation'?constellationCount:mode==='cluster'?Math.max(1,Number(clusterCount)||4):1;
+  const fits=Math.min(wanted,Math.max(0,remaining));
+  return {wanted,fits,fit:fits===0?'full':fits<wanted?'partial':'ready'};
+ }
  const hud=document.createElement('div');hud.id='livingFieldHUD';hud.setAttribute('aria-label','Playing field information');main.append(hud);
  function hudPart(cls){const el=document.createElement('span');el.className=cls;hud.append(el);return el;}
  const hy=hudPart('living-y'),hx=hudPart('living-x'),hc=hudPart('living-count'),hm=hudPart('living-mode'),hs=hudPart('living-status');
@@ -8378,8 +8385,17 @@ body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;
   write(hx,'← X · '+(xNames[state.xMapping]||'PAN')+' →');
   write(hy,'↑ Y · '+(yNames[state.yMapping]||'PITCH'));
   const tool=state.xyTool;
-  const modeName=state.spawnMode==='one'?'Solo':state.spawnMode==='cluster'?'Cluster':'Constellation';
-  write(hm,tool==='select'?'Select · drag to edit':tool==='delete'?'Delete · release a voice':'Spawn · '+modeName);
+  const shape=chosenConstellation();
+  const modeName=state.spawnMode==='one'?'Solo':state.spawnMode==='cluster'?'Cluster':shape.name;
+  if(tool==='spawn'){
+   const next=placementCapacity(state.spawnMode,c.remaining,document.getElementById('count').value,shape.points.length);
+   hm.dataset.fit=next.fit;hm.dataset.wanted=String(next.wanted);hm.dataset.fits=String(next.fits);
+   write(hm,'Spawn · '+modeName+' · '+(next.fit==='ready'?next.wanted+(next.wanted===1?' voice':' voices'):next.fits+'/'+next.wanted+' fit'));
+   hm.title=next.fit==='full'?'No free slots. Release tails continue to occupy slots until they end.':next.fit==='partial'?'Only '+next.fits+' of '+next.wanted+' voices fit. The preview and placement use the available slots.':'Next placement: '+next.wanted+' voices';
+  }else{
+   delete hm.dataset.fit;delete hm.dataset.wanted;delete hm.dataset.fits;hm.removeAttribute('title');
+   write(hm,tool==='select'?'Select · '+(state.selected.size?state.selected.size+' selected':'drag to edit'):tool==='delete'?'Delete · release a voice':'Spawn · '+modeName);
+  }
   const message=document.getElementById('status')?.textContent||'';
   if(message!==lastStatus){lastStatus=message;statusAt=performance.now();write(hs,message);}
   hs.hidden=!message||!statusAt||performance.now()-statusAt>3400;
