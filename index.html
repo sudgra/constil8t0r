@@ -8341,8 +8341,39 @@ body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;
  function button(key,label,handler){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.livingAction=key;b.addEventListener('click',handler);nav.append(b);buttons.set(key,b);return b;}
  const fine=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
  function later(){clearTimeout(leaveTimer);if(!pinned)leaveTimer=setTimeout(()=>{if(!pinned)choose(null)},650);}
+ // Keyboard/switch access enters existing controls, rather than duplicating them.
+ function drawerControls(key){
+  const found=new Set();
+  for(const root of document.querySelectorAll(targets[key])){
+   for(const el of root.querySelectorAll('button,input,select,textarea,a[href],[tabindex]')){
+    if(el.tabIndex<0||el.matches(':disabled')||el.closest('[hidden],[inert],[aria-hidden="true"]'))continue;
+    const rect=el.getBoundingClientRect(),style=getComputedStyle(el);
+    if(!rect.width||!rect.height||style.visibility!=='visible'||style.display==='none')continue;
+    if(rect.bottom<=0||rect.right<=0||rect.top>=innerHeight||rect.left>=innerWidth)continue;
+    found.add(el);
+   }
+  }
+  return [...found];
+ }
+ function enterDrawer(key){
+  choose(key,true);
+  // Layout is read after the CSS reveal. No timer or synthetic click/spawn.
+  const next=drawerControls(key)[0];
+  if(next)next.focus({preventScroll:true});
+  return !!next;
+ }
  for(const [key,label] of [['create','Create'],['harmony','Harmony'],['motion','Motion'],['sound','Sound'],['perform','Perform']]){
-  const b=button(key,label,()=>{if(open===key&&pinned)choose(null);else choose(key,true)});b.setAttribute('aria-expanded','false');b.title=label+' controls; click or tap to pin or close';
+  const b=button(key,label,e=>{if(open===key&&pinned)choose(null);else if(e.detail===0)enterDrawer(key);else choose(key,true)});
+  b.setAttribute('aria-expanded','false');
+  b.setAttribute('aria-keyshortcuts','ArrowDown');
+  b.title=label+' controls · click or tap to pin · Enter or Down to enter · Escape to close';
+  const ids=[];
+  for(const root of document.querySelectorAll(targets[key])){
+   if(!root.id){let id='livingDrawer-'+key+'-'+ids.length;while(document.getElementById(id))id+='x';root.id=id;}
+   ids.push(root.id);
+  }
+  if(ids.length)b.setAttribute('aria-controls',ids.join(' '));
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();e.stopPropagation();enterDrawer(key);}});
   b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fine()&&!pinned)choose(key)});b.addEventListener('pointerleave',later);
  }
  const releaseSource=document.querySelector('.xy-performance-bar [data-quick="all"]');
@@ -8368,6 +8399,7 @@ body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;
  document.addEventListener('pointerover',e=>{if(inDrawer(e.target))clearTimeout(leaveTimer)},true);
  document.addEventListener('pointerout',e=>{if(inDrawer(e.target)&&!inDrawer(e.relatedTarget)&&!(e.relatedTarget instanceof Node&&nav.contains(e.relatedTarget)))later()},true);
  document.addEventListener('pointerdown',e=>{if(inDrawer(e.target))choose(open,true)},true);
+ document.addEventListener('focusin',e=>{if(inDrawer(e.target)&&!pinned)choose(open,true)},true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open&&body.classList.contains('living-preview')&&!document.querySelector('.session-dialog:not([hidden]),.shortcut-help-overlay:not([hidden]),.guide148-tip:not([hidden]),#livingMixDialog[open]')){const b=buttons.get(open);choose(null);b?.focus();e.preventDefault();e.stopImmediatePropagation()}},true);
 
  // Read-only field feedback. Count allocations exactly as the allocator does.
