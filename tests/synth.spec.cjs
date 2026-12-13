@@ -282,3 +282,43 @@ test('recover explicitly, detect other tab changes, preserve protected storage',
   expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).name,storageKey)).toBe('Another performance');
   await other.close();
 });
+test('quota failure keeps the last save readable and allows a deliberate retry',async({page})=>{
+  await begin(page);
+  await save(page);
+  const old=await page.evaluate(key=>{
+    const set=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){
+      if(k===key)throw new DOMException('Full','QuotaExceededError');
+      return set.call(this,k,v);
+    };
+    window.restoreStorage=()=>Storage.prototype.setItem=set;
+    return localStorage.getItem(key);
+  },storageKey);
+  expect(old).toBeTruthy();
+  await page.locator('#sessionName').fill('Current take');
+  const download=page.waitForEvent('download');
+  await page.locator('#sessionExport').click();
+  expect(JSON.parse(await fs.readFile(await (await download).path(),'utf8')).name).toBe('Current take');
+  await page.locator('#sessionClose').click();
+  await page.locator('#sessionOpen').click();
+  await expect(page.locator('#sessionRecoveryHint')).toContainText('Autosave failed');
+  await expect(page.locator('#sessionRecover')).toBeEnabled();
+  await page.evaluate(()=>window.restoreStorage());
+  page.once('dialog',d=>d.dismiss());
+  await page.locator('#sessionResume').click();
+  expect(await page.evaluate(k=>localStorage.getItem(k),storageKey)).toBe(old);
+  page.once('dialog',d=>d.accept());
+  await page.locator('#sessionResume').click();
+  await expect(page.locator('#sessionRecoveryHint')).toContainText('Autosave active');
+  expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).name,storageKey)).toBe('Current take');
+});
+test('missing Web Audio leaves a readable error and no half-started voices',async({page})=>{
+  await page.addInitScript(()=>{
+    for(const name of ['AudioContext','webkitAudioContext'])Object.defineProperty(window,name,{value:undefined});
+  });
+  await page.goto('/');
+  await page.locator('#constilBegin').click();
+  await expect(page.locator('#audioNotice')).toContainText('Web Audio unavailable');
+  await expect(page.locator('#constilBegin')).toBeEnabled();
+  expect(await count(page)).toBe(0);
+});
