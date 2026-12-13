@@ -6971,7 +6971,7 @@ main:fullscreen .stage{margin-bottom:0!important}
  byId('sessionOpen').addEventListener('click',()=>{overlay.hidden=false;byId('sessionName').focus();checkRecovery()});
  byId('sessionClose').onclick=close;
  overlay.addEventListener('pointerdown',e=>{if(e.target===overlay)close()});
- document.addEventListener('keydown',e=>{if(!overlay.hidden&&e.key==='Escape'){e.preventDefault();close();return}if(e.repeat||!((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z')||e.target.closest?.('input,textarea,[contenteditable=true]'))return;e.preventDefault();e.stopImmediatePropagation();step(e.shiftKey?'redo':'undo')},true);
+ document.addEventListener('keydown',e=>{if(e.target.closest?.('#livingMixDialog'))return;if(!overlay.hidden&&e.key==='Escape'){e.preventDefault();close();return}if(e.repeat||!((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z')||e.target.closest?.('input,textarea,[contenteditable=true]'))return;e.preventDefault();e.stopImmediatePropagation();step(e.shiftKey?'redo':'undo')},true);
  byId('sessionExport').onclick=()=>{
   try{const p=serialize();const blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(p.name||'constil8tor').replace(/[^a-z0-9 _-]/gi,'').trim().replace(/ +/g,'_').slice(0,50)+'.constil8tor.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);persist();mark('Performance file saved · '+p.voices.length+' voices')}catch(e){mark('Save failed: '+e.message)}
  };
@@ -8407,7 +8407,7 @@ body[data-instrument-style=monograph] #livingFieldHUD span{background:#151515ba;
   if(tool==='spawn'){
    const next=placementCapacity(state.spawnMode,c.remaining,document.getElementById('count').value,shape.points.length);
    hm.dataset.fit=next.fit;hm.dataset.wanted=String(next.wanted);hm.dataset.fits=String(next.fits);
-   write(hm,'Spawn · '+modeName+' · '+(next.fit==='ready'?next.wanted+(next.wanted===1?' voice':' voices'):next.fits+'/'+next.wanted+' fit'));
+   write(hm,'Spawn · '+modeName+' · '+(next.fit==='ready'?next.wanted+(next.wanted===1?' voice':' voices'):next.fits+'/'+next.wanted+' fit')+(spawnMix.length?' · Mix '+spawnMix.length:''));
    hm.title=next.fit==='full'?'No free slots. Release tails continue to occupy slots until they end.':next.fit==='partial'?'Only '+next.fits+' of '+next.wanted+' voices fit. The preview and placement use the available slots.':'Next placement: '+next.wanted+' voices';
   }else{
    delete hm.dataset.fit;delete hm.dataset.wanted;delete hm.dataset.fits;hm.removeAttribute('title');
