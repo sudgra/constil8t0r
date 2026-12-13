@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.187</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.191 β</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -803,7 +803,7 @@ body{background:radial-gradient(ellipse at 57% -27%,#243b43 0%,#101924 44%,#0b11
 </style>
 <style id="v640-outer-nebula">
 /* Vast, invisible spatial wheel interaction surfaces in OUTER viewport margins. */
-@media (min-width:921px){
+@media (min-width:921px) and (pointer:fine){
  html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
  body{padding-bottom:0!important}
  main{height:100dvh;min-height:0!important;display:flex;flex-direction:column;padding-bottom:61px!important;position:relative;z-index:3;pointer-events:none}
@@ -1697,7 +1697,7 @@ body.constil-preflight #constilBootCurtain{visibility:visible!important}
 <span class="transportCountdown" id="transportCountdown">—</span>
 </div><div aria-label="Drag chord steps to reorder; click to edit" class="step-track step-editor" id="transportSteps"></div>
 <div class="strip-help"><span class="sequencer-subtle-hint">Drag steps to reorder</span><span id="motionOwner">Pitch: free drift</span></div>
-<div class="inline-step-editor" hidden="" id="inlineStepEditor"><label>Root <select id="editStepRoot"></select></label><label>Quality <select id="editStepQuality"></select></label><label>Length <input aria-label="Step length in beats; drag vertically or scroll to adjust" aria-valuemax="32" aria-valuemin="0.125" aria-valuenow="4" class="step-dial" id="editStepBeats" inputmode="none" readonly="" role="spinbutton" title="Drag up/down · scroll · arrow keys" type="text" value="4"/></label><label>Hold <input aria-label="Chord hold in beats; drag vertically or scroll to adjust" aria-valuemax="32" aria-valuemin="0" aria-valuenow="4" class="step-dial" id="editStepHold" inputmode="none" readonly="" role="spinbutton" title="Drag up/down · scroll · arrow keys" type="text" value="4"/></label><span class="step-time-readout" id="editStepTime">4 beats</span><button id="stepSave">Apply</button><button class="danger" id="stepRemove">Remove</button><button id="stepClose">×</button></div></div></div><div class="performance-grid"><div class="performance-rail left"><div class="rail-group"><div class="rail-title">01 · OSCILLATORS<label class="osc-random-toggle" title="Give each new voice its own random oscillator, including every voice in a cluster"><input aria-label="Random oscillator for new voices" id="randomOsc" type="checkbox" checked="checked"/> <span>✦ RANDOM</span></label></div><div aria-label="Choose oscillator for next voices" class="wave-console" role="group"><span class="label">NEW VOICES</span><button aria-pressed="true" data-main-wave="pulse" style="--wave-color:#4fffd3" type="button">▮ Pulse</button><button aria-pressed="false" data-main-wave="sawtooth" style="--wave-color:#ffac38" type="button">▰ Saw</button><button aria-pressed="false" data-main-wave="triangle" style="--wave-color:#b68bff" type="button">△ Triangle</button><button aria-pressed="false" data-main-wave="sine" style="--wave-color:#46b7ff" type="button">◯ Sine</button><button aria-pressed="false" data-main-wave="square" style="--wave-color:#ff728c" type="button">▣ Square</button><button aria-pressed="false" data-main-wave="softsaw" style="--wave-color:#e3db80" type="button">▱ Soft Saw</button><button aria-pressed="false" data-main-wave="organ" style="--wave-color:#8ed5ff" type="button">♮ Organ</button><button aria-pressed="false" data-main-wave="pwm" style="--wave-color:#72f36b" type="button">≋ PWM</button><button aria-pressed="false" data-main-wave="fm" style="--wave-color:#ef82f5" type="button">◈ FM</button><span class="hint">Click waveform · drag vertically for character (new voices)</span></div></div><div class="rail-group"><div class="rail-title">02 · SPAWN<small>Canvas click</small></div><div aria-label="Click to place voices" class="spawn-console" role="group"><span class="tiny">CLICK TO PLACE</span><button aria-pressed="false" id="clickOne" title="Click empty space to place one voice exactly" type="button">● One voice</button><button aria-pressed="false" id="clickCluster" title="Click to select Cluster. When active, drag up/down to adjust the voice count." type="button"><span class="cluster-count-fill" id="clusterCountFill"></span><span class="cluster-button-label">✦ Cluster <b id="clusterCountValue">5</b><span class="cluster-drag-arrow">↕</span></span></button><button type="button" id="clickConstellation" class="constellation-spawn-button active" aria-pressed="true" title="Place a connected constellation of voices">✧ Constellation <span id="constellationCurrent">Lyra</span> ▾</button><div class="constellation-shape-chooser" id="constellationChooser" hidden><span class="tiny">SHAPE · scroll over name to cycle</span><div class="constellation-shapes" id="constellationShapes"></div><label class="constellation-hold-row" for="constellationHold"><span>FORMATION HOLD</span><span class="constellation-hold-control"><input id="constellationHold" type="text" inputmode="none" readonly role="spinbutton" aria-label="Formation hold in seconds; scroll or drag from 1 to 30 then infinity" aria-valuemin="1" aria-valuemax="31" aria-valuenow="10" value="10 s" title="Scroll / drag: 1–30 s → ∞ · pencil to type"><button type="button" class="hold-edit-button" id="constellationHoldEdit" title="Type a hold duration in seconds (1–30), or infinity">✎</button></span></label><span class="tiny">Stars stay linked, then glide into gravity · individual edits work anytime.</span></div><span class="tiny" id="clickModeHelp">Place Lyra · connected stars move as one until edited</span><label class="spread-field" for="spawnSpread" id="spawnSpreadField"><span>SPREAD / EARLY DRIFT <output id="spawnSpreadReadout">35%</output></span><input id="spawnSpread" max="100" min="0" step="1" title="One voice: position variation and first seconds of drift; normal drift smoothly returns. Cluster: spacing. Constellation: formation scale." type="range" value="35"/></label><label class="spread-field spawn-attack" for="spawnAttack"><span>ATTACK <output id="spawnAttackReadout">10.00 s</output></span><input id="spawnAttack" max="12" min="0.01" step="0.01" title="Fade-in duration for newly spawned voices; existing voices keep their attack" type="range" value="10"/></label></div></div><div class="rail-group"><div class="rail-title">03 · GLOBAL GRAVITY<small>Harmonic pull</small></div><div aria-label="Live harmonic gravity controls" class="gravity-console" role="group"><span class="gravity-title">HARMONIC GRAVITY</span><button aria-pressed="true" class="gravity-enable" id="quickGravityToggle" title="Enable or disable gravity without losing the previous amount" type="button">◉ ON</button><div class="gravity-range"><div aria-label="Gravity amount" class="gravity-gauge" id="quickGravityGauge"><span id="quickGravityGaugeText">65%</span></div><input aria-label="Gravity strength" id="quickGravityAmount" max="100" min="0" title="Drag to change attraction strength" type="range" value="65"/></div><button id="quickAttract" title="Retarget active voices to the selected chord" type="button">↗ Attract to Chord</button><button id="quickRetune" title="Reset each free voice pitch center to nearest valid note in current chord">◎ Retune Centers</button><span class="gravity-hint">Gravity pulls toward chord notes · Retune Centers resets the underlying pitches</span></div></div><div class="rail-group rail-release"><div class="rail-title">RELEASE / VARIATION<small>Quick actions</small></div><div class="quick-release"><button id="release" title="Release selected voices · R">↘ Release Voice <kbd>R</kbd></button><button id="releaseCluster" title="Release clusters containing selected voices">✦ Release Cluster</button><button id="reshuffle" title="Reshuffle constellation · Q">⤨ Reshuffle <kbd>Q</kbd></button><button id="pitchScatter" title="Redistribute the selected voices across a wider register without changing the harmony or enabling gravity">↕ Scatter <kbd>P</kbd></button><button id="quickThinCluster" title="Randomly thin all clusters, removing about half the voices from each">◌ Thin Cluster</button><button class="danger release-everything" id="releaseAll" title="Fade out every voice with current release time">↘ Clear All</button></div><div class="selection-spread" id="selectionSpreadWrap"><div class="selection-spread-heading"><span>SPREAD SELECTED</span><output id="selectionSpreadValue">100%</output></div><input aria-label="Tighten or widen selected pitch formation" id="selectionSpread" max="200" min="0" step="1" title="Below 100% brings selected notes closer in pitch; above 100% widens the notes without moving pan positions" type="range" value="100"/><div class="selection-spread-tip">Select voices, then drag to tighten ↔ widen</div></div><label class="release-field" for="quickReleaseTime"><span>RELEASE TIME <output id="quickReleaseReadout">12.0 s</output></span><input aria-label="Voice release time in seconds" id="quickReleaseTime" max="30" min="0.2" step="0.1" type="range" value="12"/></label></div><div class="rail-group rail-perform"><div class="rail-title">LIVE KEYBOARD</div><button aria-pressed="false" id="quickKeyboard" title="Toggle computer keyboard chord performance" type="button">⌨ Enable keys</button><div aria-label="Keyboard voice scope" class="keyboard-scope" role="group"><button aria-pressed="true" data-kb-scope="all" type="button">ALL VOICES</button><button aria-pressed="false" data-kb-scope="selected" type="button">SELECTED</button></div><div class="tiny scope-hint" id="scopeHint">Keyboard plays all active voices</div><div aria-label="Live keyboard performance input" class="live-input-modes" role="group"><div class="live-input-heading">PERFORMANCE INPUT</div><div class="live-input-row input-three"><button aria-pressed="true" data-quick-input="chord" type="button">◈ Chords</button><button aria-pressed="false" data-quick-input="single" type="button">● Notes</button><button aria-pressed="false" data-quick-input="adsr" title="Play temporary ADSR synth notes above the constellation" type="button">⌁ ADSR</button></div><div class="live-input-row" data-quick-note-actions="" hidden=""><button aria-pressed="true" data-quick-action="reuse" type="button">Retune existing</button><button aria-pressed="false" data-quick-action="spawn" type="button">Spawn new</button></div><div class="live-adsr-quick" hidden="" id="liveAdsrQuick">
+<div class="inline-step-editor" hidden="" id="inlineStepEditor"><label>Root <select id="editStepRoot"></select></label><label>Quality <select id="editStepQuality"></select></label><label>Length <input aria-label="Step length in beats; drag vertically or scroll to adjust" aria-valuemax="32" aria-valuemin="0.125" aria-valuenow="4" class="step-dial" id="editStepBeats" inputmode="none" readonly="" role="spinbutton" title="Drag up/down · scroll · arrow keys" type="text" value="4"/></label><label>Hold <input aria-label="Chord hold in beats; drag vertically or scroll to adjust" aria-valuemax="32" aria-valuemin="0" aria-valuenow="4" class="step-dial" id="editStepHold" inputmode="none" readonly="" role="spinbutton" title="Drag up/down · scroll · arrow keys" type="text" value="4"/></label><span class="step-time-readout" id="editStepTime">4 beats</span><label title="Changes are heard the next time this step plays"><input type="checkbox" checked id="stepInstant"/> Instant edits</label><button id="stepSave" hidden>Apply</button><button class="danger" id="stepRemove">Remove</button><button id="stepClose" aria-label="Close step editor">×</button></div></div></div><div class="performance-grid"><div class="performance-rail left"><div class="rail-group"><div class="rail-title">01 · OSCILLATORS<label class="osc-random-toggle" title="Give each new voice its own random oscillator, including every voice in a cluster"><input aria-label="Random oscillator for new voices" id="randomOsc" type="checkbox" checked="checked"/> <span>✦ RANDOM</span></label></div><div aria-label="Choose oscillator for next voices" class="wave-console" role="group"><span class="label">NEW VOICES</span><button aria-pressed="true" data-main-wave="pulse" style="--wave-color:#4fffd3" type="button">▮ Pulse</button><button aria-pressed="false" data-main-wave="sawtooth" style="--wave-color:#ffac38" type="button">▰ Saw</button><button aria-pressed="false" data-main-wave="triangle" style="--wave-color:#b68bff" type="button">△ Triangle</button><button aria-pressed="false" data-main-wave="sine" style="--wave-color:#46b7ff" type="button">◯ Sine</button><button aria-pressed="false" data-main-wave="square" style="--wave-color:#ff728c" type="button">▣ Square</button><button aria-pressed="false" data-main-wave="softsaw" style="--wave-color:#e3db80" type="button">▱ Soft Saw</button><button aria-pressed="false" data-main-wave="organ" style="--wave-color:#8ed5ff" type="button">♮ Organ</button><button aria-pressed="false" data-main-wave="pwm" style="--wave-color:#72f36b" type="button">≋ PWM</button><button aria-pressed="false" data-main-wave="fm" style="--wave-color:#ef82f5" type="button">◈ FM</button><span class="hint">Click waveform · drag vertically for character (new voices)</span></div></div><div class="rail-group"><div class="rail-title">02 · SPAWN<small>Canvas click</small></div><div aria-label="Click to place voices" class="spawn-console" role="group"><span class="tiny">CLICK TO PLACE</span><button aria-pressed="false" id="clickOne" title="Click empty space to place one voice exactly" type="button">● One voice</button><button aria-pressed="false" id="clickCluster" title="Click to select Cluster. When active, drag up/down to adjust the voice count." type="button"><span class="cluster-count-fill" id="clusterCountFill"></span><span class="cluster-button-label">✦ Cluster <b id="clusterCountValue">5</b><span class="cluster-drag-arrow">↕</span></span></button><button type="button" id="clickConstellation" class="constellation-spawn-button active" aria-pressed="true" title="Place a connected constellation of voices">✧ Constellation <span id="constellationCurrent">Lyra</span> ▾</button><div class="constellation-shape-chooser" id="constellationChooser" hidden><span class="tiny">SHAPE · scroll over name to cycle</span><div class="constellation-shapes" id="constellationShapes"></div><label class="constellation-hold-row" for="constellationHold"><span>FORMATION HOLD</span><span class="constellation-hold-control"><input id="constellationHold" type="text" inputmode="none" readonly role="spinbutton" aria-label="Formation hold in seconds; scroll or drag from 1 to 30 then infinity" aria-valuemin="1" aria-valuemax="31" aria-valuenow="10" value="10 s" title="Scroll / drag: 1–30 s → ∞ · pencil to type"><button type="button" class="hold-edit-button" id="constellationHoldEdit" title="Type a hold duration in seconds (1–30), or infinity">✎</button></span></label><span class="tiny">Stars stay linked, then glide into gravity · individual edits work anytime.</span></div><span class="tiny" id="clickModeHelp">Place Lyra · connected stars move as one until edited</span><label class="spread-field" for="spawnSpread" id="spawnSpreadField"><span>SPREAD / EARLY DRIFT <output id="spawnSpreadReadout">35%</output></span><input id="spawnSpread" max="100" min="0" step="1" title="One voice: position variation and first seconds of drift; normal drift smoothly returns. Cluster: spacing. Constellation: formation scale." type="range" value="35"/></label><label class="spread-field spawn-attack" for="spawnAttack"><span>ATTACK <output id="spawnAttackReadout">10.00 s</output></span><input id="spawnAttack" max="12" min="0.01" step="0.01" title="Fade-in duration for newly spawned voices; existing voices keep their attack" type="range" value="10"/></label></div></div><div class="rail-group"><div class="rail-title">03 · GLOBAL GRAVITY<small>Harmonic pull</small></div><div aria-label="Live harmonic gravity controls" class="gravity-console" role="group"><span class="gravity-title">HARMONIC GRAVITY</span><button aria-pressed="true" class="gravity-enable" id="quickGravityToggle" title="Enable or disable gravity without losing the previous amount" type="button">◉ ON</button><div class="gravity-range"><div aria-label="Gravity amount" class="gravity-gauge" id="quickGravityGauge"><span id="quickGravityGaugeText">65%</span></div><input aria-label="Gravity strength" id="quickGravityAmount" max="100" min="0" title="Drag to change attraction strength" type="range" value="65"/></div><button id="quickAttract" title="Retarget active voices to the selected chord" type="button">↗ Attract to Chord</button><button id="quickRetune" title="Reset each free voice pitch center to nearest valid note in current chord">◎ Retune Centers</button><span class="gravity-hint">Gravity pulls toward chord notes · Retune Centers resets the underlying pitches</span></div></div><div class="rail-group rail-release"><div class="rail-title">RELEASE / VARIATION<small>Quick actions</small></div><div class="quick-release"><button id="release" title="Release selected voices · R">↘ Release Voice <kbd>R</kbd></button><button id="releaseCluster" title="Release clusters containing selected voices">✦ Release Cluster</button><button id="reshuffle" title="Reshuffle constellation · Q">⤨ Reshuffle <kbd>Q</kbd></button><button id="pitchScatter" title="Redistribute the selected voices across a wider register without changing the harmony or enabling gravity">↕ Scatter <kbd>P</kbd></button><button id="quickThinCluster" title="Randomly thin all clusters, removing about half the voices from each">◌ Thin Cluster</button><button class="danger release-everything" id="releaseAll" title="Fade out every voice with current release time">↘ Clear All</button></div><div class="selection-spread" id="selectionSpreadWrap"><div class="selection-spread-heading"><span>SPREAD SELECTED</span><output id="selectionSpreadValue">100%</output></div><input aria-label="Tighten or widen selected pitch formation" id="selectionSpread" max="200" min="0" step="1" title="Below 100% brings selected notes closer in pitch; above 100% widens the notes without moving pan positions" type="range" value="100"/><div class="selection-spread-tip">Select voices, then drag to tighten ↔ widen</div></div><label class="release-field" for="quickReleaseTime"><span>RELEASE TIME <output id="quickReleaseReadout">12.0 s</output></span><input aria-label="Voice release time in seconds" id="quickReleaseTime" max="30" min="0.2" step="0.1" type="range" value="12"/></label></div><div class="rail-group rail-perform"><div class="rail-title">LIVE KEYBOARD</div><button aria-pressed="false" id="quickKeyboard" title="Toggle computer keyboard chord performance" type="button">⌨ Enable keys</button><div aria-label="Keyboard voice scope" class="keyboard-scope" role="group"><button aria-pressed="true" data-kb-scope="all" type="button">ALL VOICES</button><button aria-pressed="false" data-kb-scope="selected" type="button">SELECTED</button></div><div class="tiny scope-hint" id="scopeHint">Keyboard plays all active voices</div><div aria-label="Live keyboard performance input" class="live-input-modes" role="group"><div class="live-input-heading">PERFORMANCE INPUT</div><div class="live-input-row input-three"><button aria-pressed="true" data-quick-input="chord" type="button">◈ Chords</button><button aria-pressed="false" data-quick-input="single" type="button">● Notes</button><button aria-pressed="false" data-quick-input="adsr" title="Play temporary ADSR synth notes above the constellation" type="button">⌁ ADSR</button></div><div class="live-input-row" data-quick-note-actions="" hidden=""><button aria-pressed="true" data-quick-action="reuse" type="button">Retune existing</button><button aria-pressed="false" data-quick-action="spawn" type="button">Spawn new</button></div><div class="live-adsr-quick" hidden="" id="liveAdsrQuick">
 <div class="live-input-row"><button aria-pressed="true" data-adsr-voices="notes" type="button">● Notes</button><button aria-pressed="false" data-adsr-voices="chord" type="button">◈ Chord shape</button></div>
 <div aria-label="Drag ADSR envelope handles to edit attack, decay, sustain and release" class="adsr-sculpture" id="adsrSculpture"><div class="adsr-sculpture-top"><span>ENVELOPE <b class="adsr-sculpture-sub">↔ DRAG</b></span><span class="adsr-sculpture-time" id="adsrQuickTime">A .15 · R 2.5s</span></div><svg aria-label="Interactive attack decay sustain release shape" id="adsrShape" preserveaspectratio="none" role="img" viewbox="0 0 320 116"><path class="adsr-grid" d="M8 16H312 M8 54H312 M8 96H312"></path><path class="adsr-fill" id="adsrShapeFill"></path><path class="adsr-curve" id="adsrShapeLine"></path><g id="adsrHandles"></g><text class="adsr-svg-label" x="8" y="112">START</text><text class="adsr-svg-label" x="285" y="112">END</text></svg><div aria-live="off" class="adsr-sculpture-values" id="adsrShapeValues">A 0.15s · D 0.65s · S 80% · R 2.5s</div></div>
 </div><div class="tiny live-input-tip" id="liveInputHelp">Chords: transpose or reharmonize the chosen voices.</div></div><div class="live-chord-shift"><label for="mainChordGlide">CHORD SHIFT</label><input aria-label="Chord change speed and duration: shorter left, slower right" id="mainChordGlide" max="500" min="0" step="1" title="Drag left for fast chord changes, right for slow glides" type="range" value="98"/><output for="mainChordGlide" id="mainChordGlideO">0.98 s</output></div><div class="chord-bloom"><label for="mainChordBloom">CHORD BLOOM</label><input id="mainChordBloom" max="100" min="0" step="1" title="0 = pure pitch transition. Higher = gentler, longer volume and low-pass fade-in on chord changes." type="range" value="87"/><output id="mainChordBloomO">87%</output></div><div class="chord-bloom-hint">Softens pitch jumps · opens volume + filter</div><div aria-label="Keyboard harmonic playing mode" class="quick-harmony-modes" role="group"><button data-quick-harmony="shape" title="Transpose captured note intervals; hold to tune, release to drift" type="button">SHAPE · DRIFT</button><button data-quick-harmony="smart" title="Smart diatonic or fixed-quality chords" type="button">SMART · TUNED</button></div><details class="minor-help"><summary>Keyboard tips</summary><div class="mini-caption">A–K play · Z/X octaves · Chords follow current harmony · ADSR overlays temporary voices.</div></details></div></div><div class="stage-center"><div aria-label="Selected voice quick edit" class="voice-mini-edit" hidden="" id="voiceMiniEdit"><header><strong id="voiceMiniTitle">VOICE EDIT</strong><span class="voice-mini-actions"><button aria-label="Minimize or expand voice editor" id="voiceMiniMinimize" title="Minimize / Expand" type="button">−</button><button id="voiceMiniClose" title="Clear voice selection" type="button">×</button></span></header><label for="voiceMiniMotion">MOVEMENT <span id="voiceMiniMotionValue">100%</span></label><input id="voiceMiniMotion" max="200" min="0" step="1" type="range" value="100"/><div id="voiceMiniSpreadWrap" hidden><label for="voiceMiniSpread">SPREAD <span id="voiceMiniSpreadValue">100%</span></label><input id="voiceMiniSpread" type="range" min="0" max="200" step="1" value="100" aria-label="Spread selected voices" title="Tighten or widen the pitch intervals of 3 or more selected voices · 100% = original spacing"></div><label for="voiceMiniGravity">GRAVITY <span id="voiceMiniGravityValue">100%</span></label><input id="voiceMiniGravity" max="200" min="0" step="1" title="Local gravity pull, multiplied by global gravity (100% = global, 0% = free, 200% = double pull)" type="range" value="100"/><label for="voiceMiniLevel">LEVEL <span id="voiceMiniLevelValue">100%</span></label><input id="voiceMiniLevel" max="200" min="0" step="1" type="range" value="100"/><label for="voiceMiniSend">FX SEND <span id="voiceMiniSendValue">50%</span></label><input id="voiceMiniSend" max="100" min="0" step="1" type="range" value="50"/><p class="voice-mini-note" title="Local Gravity multiplies Global Gravity. FX Send controls shimmer and grain.">Gravity × global · FX shimmer / grain</p></div><div aria-label="Mobile performance controls" class="mobile-performance">
@@ -1786,6 +1786,9 @@ const state={visualChordAt:-5000,chordLife:.18,audio:null,master:null,voices:[],
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)); const midiHz=m=>440*Math.pow(2,(m-69)/12); const hzMidi=f=>69+12*Math.log2(f/440);
 const midiName=m=>NOTES[((Math.round(m)%12)+12)%12]+(Math.floor(Math.round(m)/12)-1);
 const minMidi=36,maxMidi=96;
+function readPreference(key){
+ try{return localStorage.getItem(key)}catch(_){return null}
+}
 state.polyphony={enabled:true,gain:1};
 
 function midiY(m){return 25+(maxMidi-m)/(maxMidi-minMidi)*(sky.height-50)}
@@ -2166,6 +2169,22 @@ function chooseSpawnWave(){
  return waveBag.pop();
 }
 function supportsHighPolyphony(){return matchMedia('(pointer:fine) and (min-width:951px)').matches}
+let checkedUnderrunsAt=0,previousUnderruns=0;
+function monitorAudio(t){
+ if(t-checkedUnderrunsAt<1000||!state.audio)return;
+ checkedUnderrunsAt=t;
+ const count=state.audio.playbackStats?.underrunEvents;
+ if(!Number.isFinite(count))return;
+ const warning=$('dropoutNotice');
+ if(state.voices.length<=64){warning?.remove();state.warnedForLoad=false}
+ else if(count>previousUnderruns&&!warning&&!state.warnedForLoad){
+  state.warnedForLoad=true;
+  const b=document.createElement('button');b.id='dropoutNotice';b.type='button';
+  b.textContent='Audio dropouts detected · Release some voices  ×';
+  b.onclick=()=>b.remove();(document.fullscreenElement||document.body).append(b);
+ }
+ previousUnderruns=count;
+}
 function activeVoiceLimit(){
  if(matchMedia('(pointer:coarse) and (max-width: 950px) and (max-height: 950px)').matches)return 24;
  return window.__experimental128&&supportsHighPolyphony()?128:64;
@@ -2437,6 +2456,12 @@ const constellationTemplates=[
  {name:'Pisces',points:[[.12,.32],[.24,.16],[.40,.31],[.28,.51],[.60,.56],[.79,.35],[.93,.53],[.83,.78],[.66,.75]],edges:[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6],[6,7],[7,8],[8,5]]},
  {name:'Draco',points:[[.12,.18],[.29,.10],[.39,.26],[.26,.42],[.43,.60],[.65,.53],[.78,.71],[.89,.57],[.84,.85],[.62,.88]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]]}
 ]
+// Append seasonal formations so indices in existing projects remain stable.
+constellationTemplates.push(
+ {name:'Christmas Tree',points:[[.50,.03],[.30,.32],[.41,.32],[.20,.57],[.34,.57],[.09,.82],[.43,.82],[.43,.96],[.57,.96],[.57,.82],[.91,.82],[.66,.57],[.80,.57],[.59,.32],[.70,.32]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,0],[6,9],[2,13],[4,11]]},
+ {name:'Reindeer',points:[[.07,.42],[.22,.55],[.54,.55],[.68,.29],[.85,.29],[.94,.39],[.76,.44],[.65,.72],[.80,.92],[.54,.70],[.37,.70],[.19,.94],[.25,.67],[.55,.14],[.53,.03],[.68,.08],[.84,.06]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[7,9],[9,10],[10,11],[10,12],[12,1],[3,13],[13,14],[13,15],[4,16]]},
+ {name:'3D Present',points:[[.12,.34],[.49,.18],[.88,.34],[.51,.52],[.12,.75],[.51,.95],[.88,.75],[.30,.43],[.30,.84],[.70,.43],[.70,.85],[.49,.35],[.32,.08],[.67,.08]],edges:[[0,1],[1,2],[2,3],[3,0],[0,4],[4,5],[5,6],[6,2],[3,5],[7,8],[9,10],[7,11],[9,11],[11,12],[12,1],[1,13],[13,11]]}
+);
 const constellationGroups=new Map();const morphGroupByCluster=new Map();let constellationIndex=4;
 function chosenConstellation(){return constellationTemplates[constellationIndex]}
 function shapeSvg(shape){
@@ -2449,7 +2474,7 @@ function chooseConstellationShape(index){
  document.querySelectorAll('[data-constellation-index]').forEach(b=>b.classList.toggle('active',Number(b.dataset.constellationIndex)===constellationIndex));
 }
 function renderConstellationPicker(node){if(!node)return;node.replaceChildren();const fragment=document.createDocumentFragment();constellationTemplates.forEach((shape,i)=>{const b=document.createElement('button');b.type='button';b.dataset.constellationIndex=i;b.innerHTML=shapeSvg(shape)+'<span>'+shape.name+'</span>';b.title='Place '+shape.name+' · '+shape.points.length+' stars';b.addEventListener('click',()=>{chooseConstellationShape(i);setSpawnMode('constellation')});fragment.append(b)});node.append(fragment);chooseConstellationShape(constellationIndex)}
-let spawnPreview={p:null,angle:0,scale:1,alpha:0,gesture:null,cluster:null,readyAt:0,offset:null};
+let spawnPreview={p:null,angle:0,scale:1,alpha:0,gesture:null,cluster:null,solo:null,readyAt:0,offset:null};
 function previewReady(){return document.body.classList.contains('constil-started')&&!document.body.classList.contains('constil-first-reveal')}
 function previewOffsets(mode){
  const spread=state.spawnSpread, a=spawnPreview.angle, scale=spawnPreview.scale, c=Math.cos(a),sn=Math.sin(a);
@@ -2459,31 +2484,43 @@ function previewOffsets(mode){
  const n=Math.max(1,Number($('count').value)||4);
  if(!spawnPreview.cluster||spawnPreview.cluster.length!==n)spawnPreview.cluster=Array.from({length:n},(_,i)=>[Math.random(),Math.random()]);
  points=spawnPreview.cluster.map(([r,q],i)=>[(i%2===0?1:-1)*(.18+.82*r)*spread*.46,(n===1?0:(i-(n-1)/2)/Math.max(1,(n-1)/2))*(.15+spread*12)+(q-.5)*spread*2.7]);
- }else return [[0,0]];
+ }else{
+  const seed=spawnPreview.solo??=[Math.random()-.5,Math.random()-.5];
+  return [[seed[0]*spread*.30,seed[1]*spread*3.1]];
+ }
  const px=Math.max(1,sky.width-60)/2,py=Math.max(1,sky.height-50)/60;
  return points.map(([pan,midi])=>[(pan*px*c+midi*py*sn)*scale/px,(midi*py*c-pan*px*sn)*scale/py]);
+}
+function placementPoints(p,mode){
+ const count=Math.max(0,activeVoiceLimit()-state.voices.length);
+ return previewOffsets(mode).slice(0,count).map(([dx,dy])=>({
+  pan:clamp(xPan(p.x)+dx,-1,1),pitch:clamp(yMidi(p.y)+dy,minMidi,maxMidi)
+ }));
 }
 function drawSpawnPreview(t,dt){
  const ready=previewReady();if(!ready)spawnPreview.readyAt=0;else if(!spawnPreview.readyAt)spawnPreview.readyAt=t;
  const p=spawnPreview.p,mode=state.spawnMode;
- const show=ready&&t-spawnPreview.readyAt>700&&p&&state.xyTool==='spawn'&&!state.drag&&!state.marquee&&!hit(p);
- spawnPreview.alpha+=(Number(!!show)-spawnPreview.alpha)*(1-Math.exp(-dt*5));
+ const show=ready&&t-spawnPreview.readyAt>150&&p&&state.xyTool==='spawn'&&!state.drag&&!state.marquee&&!hit(p);
+ spawnPreview.alpha+=(Number(!!show)-spawnPreview.alpha)*(1-Math.exp(-dt*9));
  if(!p||spawnPreview.alpha<.005)return;
- const pts=previewOffsets(mode).map(([pan,midi],i)=>[panX(clamp(xPan(p.x)+pan,-1,1))+Math.sin(t*.0015+i*2)*1.5,midiY(clamp(yMidi(p.y)+midi,minMidi,maxMidi))+Math.cos(t*.0012+i*2)*1.5]);
+ const pts=placementPoints(p,mode).map(({pan,pitch})=>[panX(pan),midiY(pitch)]);
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,wave=still?0:Math.sin(t*.0018);
  cx.save();cx.globalAlpha=spawnPreview.alpha*.65;cx.strokeStyle='#a5d9cd';cx.fillStyle='#c1e9df';cx.lineWidth=1;
  if(mode==='constellation')for(const [a,b] of chosenConstellation().edges){if(!pts[a]||!pts[b])continue;cx.beginPath();cx.moveTo(...pts[a]);cx.lineTo(...pts[b]);cx.stroke()}
- for(const [x,y] of pts){cx.beginPath();cx.arc(x,y,3,0,Math.PI*2);cx.fill();cx.beginPath();cx.arc(x,y,8+Math.sin(t*.002)*1.5,0,Math.PI*2);cx.stroke()}
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches, wave=still?0:Math.sin(t*.0018);cx.globalAlpha=spawnPreview.alpha*(.55+.19*wave);cx.font='10px system-ui';cx.fillText(mode==='one'?'SOLO':mode==='cluster'?'CLUSTER':'CONSTELLATION',clamp(p.x+12,8,sky.width-105),clamp(p.y-16+wave*3,15,sky.height-8));cx.restore();
+ for(const [x,y] of pts){cx.beginPath();cx.arc(x,y,3,0,Math.PI*2);cx.fill();cx.beginPath();cx.arc(x,y,8+wave*1.5,0,Math.PI*2);cx.stroke()}
+ const name=mode==='one'?'Solo':mode==='cluster'?'Cluster':chosenConstellation().name;
+ const text=pts.length?name+' · '+pts.length:'Voice limit';
+ cx.globalAlpha=spawnPreview.alpha*(.84+.10*wave);cx.font='500 12px system-ui';
+ cx.fillText(text,clamp(p.x+12,8,sky.width-cx.measureText(text).width-8),clamp(p.y-16+wave*2,15,sky.height-8));
+ cx.restore();
 }
 function spawnConstellation(p){
  const template=chosenConstellation();const centerPitch=yMidi(p.y),centerPan=xPan(p.x),group=state.nextId;
- const spread=state.spawnSpread;const pitchRange=4.5+spread*10,panRange=.13+spread*.42;
+ const points=placementPoints(p,'constellation');
+ if(!points.length){window.__voiceLimitNotice166?.(activeVoiceLimit());return}
  const holdSeconds=formationHoldSeconds;
  const created=[];constellationGroups.set(group,{kind:'constellation',name:template.name,ids:[],edges:template.edges.map(pair=>pair.slice()),created:performance.now(),centerMidi:centerPitch,centerPan:centerPan,holdSeconds,releaseSeconds:4,phase:Math.random()*6.283});
- for(const [panOffset,pitchOffset] of previewOffsets('constellation')){
-  // Shape offsets are anchored at the click; ordinary pitch gravity and audio FX still apply.
-  const midi=clamp(centerPitch+pitchOffset,minMidi,maxMidi);
-  const pan=clamp(centerPan+panOffset,-1,1);
+ for(const {pan,pitch:midi} of points){
   const v=voice(midi,pan,group);
   if(v){v.constellationId=group;v.constellationNode=created.length;v.constellationLinked=true;v.constellationAnchorMidi=midi;v.constellationAnchorPan=pan;v.driftDepth=.24;v.driftSpeed=.65;created.push(v);constellationGroups.get(group).ids.push(v.id)}
  }
@@ -2498,19 +2535,13 @@ $('clickConstellation').addEventListener('click',()=>{if(state.spawnMode==='cons
 $('clickConstellation').addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();chooseConstellationShape(constellationIndex+(e.deltaY>0?1:-1));setSpawnMode('constellation')},{passive:false});
 function spawnAtPoint(p, single=false){
  if(!single&&state.spawnMode==='constellation'){spawnConstellation(p);return;}
- const centerPitch=yMidi(p.y),centerPan=xPan(p.x),cluster=!single&&state.spawnMode==='cluster';
- const count=cluster?Math.max(1,Number($('count').value)||4):1;
+ const cluster=!single&&state.spawnMode==='cluster',spread=state.spawnSpread;
+ const points=placementPoints(p,cluster?'cluster':'one');
+ if(!points.length){window.__voiceLimitNotice166?.(activeVoiceLimit());return}
  const group=state.nextId,created=[];
  if(cluster)constellationGroups.set(group,{kind:'cluster',ids:[],edges:[]});
- const spread=state.spawnSpread, offsets=cluster?previewOffsets('cluster'):null;
- for(let i=0;i<count;i++){
-   const fraction=count===1?0:(i-(count-1)/2)/Math.max(1,(count-1)/2);
-   // Spread affects placement only. Do not change driftDepth or localGravity:
-   // after the initial click, every voice remains free to drift and respond to harmony.
-   const pitchOffset=cluster?fraction*(.15+spread*12)+(Math.random()-.5)*spread*2.7:(Math.random()-.5)*spread*3.1;
-   const panOffset=cluster?((i%2===0?1:-1)*(.18+.82*Math.random())*spread*.46):(Math.random()-.5)*spread*.30;
-   const pitch=clamp(centerPitch+(offsets?offsets[i][1]:pitchOffset),minMidi,maxMidi);
-   const pan=clamp(centerPan+(offsets?offsets[i][0]:panOffset),-1,1);
+ spawnPreview.cluster=null;spawnPreview.solo=null;
+ for(const {pitch,pan} of points){
    const v=voice(pitch,pan,group);
    if(v){if(!cluster){v.spawnInitialSpread=spread;v.spawnPrecisionAt=performance.now();}created.push(v);if(cluster)constellationGroups.get(group).ids.push(v.id)}
  }
@@ -2639,7 +2670,7 @@ formationHoldDial.addEventListener('type-formation-hold',e=>{const raw=String(e.
 
 setFormationHold(10);
 setSpawnMode('constellation'); // Startup mode: preserve default constellation formation.
-$('constellationChooser').hidden=false; // Ready to choose another shape immediately at startup.
+$('constellationChooser').hidden=true; // Open on demand from the named shape control.
 function updateClusterCountUI(){
  const count=Number($('count').value)||5;
  const button=$('clickCluster');
@@ -2772,16 +2803,25 @@ function resizeConstellation(){
  state.voices.forEach(v=>v.trail=[]);state.ripples=[];
  sky.width=w;sky.height=h;
 }
-if(typeof ResizeObserver!=='undefined'){new ResizeObserver(resizeConstellation).observe(sky.parentElement)}
+if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>requestAnimationFrame(resizeConstellation)).observe(sky.parentElement)}
 window.addEventListener('resize',resizeConstellation);requestAnimationFrame(resizeConstellation);
 function canvasPt(e){const r=sky.getBoundingClientRect();return {x:(e.clientX-r.left)*sky.width/r.width,y:(e.clientY-r.top)*sky.height/r.height}}
 function hit(p){let best=null,dist=22;for(const v of state.voices){if(v.dead||v.releaseAt)continue;const d=Math.hypot(panX(v.pan)-p.x,midiY(v.midi)-p.y);if(d<dist){best=v;dist=d}}return best}
-sky.addEventListener('pointerleave',()=>{if(!spawnPreview.gesture)spawnPreview.p=null});
-sky.addEventListener('pointerup',e=>{const q=spawnPreview.gesture;if(!q||q.id!==e.pointerId)return;spawnPreview.gesture=null;if(performance.now()-q.start<220&&Math.hypot(canvasPt(e).x-q.p.x,canvasPt(e).y-q.p.y)<9&&state.xyTool==='spawn'){spawnAtPoint(q.p);spawnPreview.cluster=null;}const end=canvasPt(e);if(performance.now()-q.start>=220){spawnPreview.offset={x:q.p.x-end.x,y:q.p.y-end.y};spawnPreview.p=q.p;}else{spawnPreview.offset=null;spawnPreview.p=end;}});
-sky.addEventListener('pointercancel',()=>{spawnPreview.gesture=null;spawnPreview.p=null});
-sky.addEventListener('wheel',e=>{if(!previewReady()||state.xyTool!=='spawn'||state.spawnMode==='one'||e.ctrlKey||e.metaKey)return;e.preventDefault();spawnPreview.angle+=clamp(e.deltaY*(e.deltaMode===1?16:1),-100,100)*.003;spawnPreview.p=canvasPt(e);},{passive:false});
+sky.addEventListener('pointerleave',()=>{if(!spawnPreview.gesture){spawnPreview.offset=null;spawnPreview.p=null}});
+sky.addEventListener('pointerup',e=>{
+ const q=spawnPreview.gesture;
+ if(!q||q.id!==e.pointerId)return;
+ spawnPreview.gesture=null;
+ const end=canvasPt(e),held=performance.now()-q.start>=220;
+ if(!held&&!q.moved&&Math.hypot(end.x-q.down.x,end.y-q.down.y)<9&&state.xyTool==='spawn'&&state.spawnMode===q.mode)spawnAtPoint(q.p);
+ spawnPreview.offset=held?{x:q.p.x-end.x,y:q.p.y-end.y,last:end}:null;
+ spawnPreview.p=held?q.p:e.pointerType==='touch'?null:end;
+});
+sky.addEventListener('pointercancel',()=>{spawnPreview.gesture=null;spawnPreview.p=null;spawnPreview.offset=null});
+sky.addEventListener('wheel',e=>{if(!previewReady()||state.xyTool!=='spawn'||state.spawnMode==='one'||e.ctrlKey||e.metaKey)return;e.preventDefault();spawnPreview.offset=null;spawnPreview.angle+=clamp(e.deltaY*(e.deltaMode===1?16:1),-100,100)*.003;spawnPreview.p=canvasPt(e);},{passive:false});
 state.xyTool='spawn';
 function setXYTool(tool){
+ if(tool!=='spawn'){spawnPreview.gesture=null;spawnPreview.p=null;spawnPreview.offset=null}
  state.xyTool=tool;
  document.querySelectorAll('[data-xy-tool]').forEach(b=>{const active=b.dataset.xyTool===tool;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
  sky.style.cursor=tool==='delete'?'crosshair':tool==='select'?'crosshair':'default';
@@ -2878,6 +2918,7 @@ function finishPinchPointer(e){if(e.pointerType!=='touch')return;touchPoints.del
 sky.addEventListener('pointerup',finishPinchPointer,true);
 sky.addEventListener('pointercancel',finishPinchPointer,true);
 sky.addEventListener('pointerdown',e=>{
+  if(!previewReady()||e.button!==0||!e.isPrimary&&state.xyTool==='spawn')return;
   const p=canvasPt(e);sky.setPointerCapture(e.pointerId);
   const h=hit(p),selecting=state.xyTool==='select';
   if((e.metaKey||e.ctrlKey)||(e.shiftKey&&!h)||(selecting&&!h)){
@@ -2890,12 +2931,35 @@ sky.addEventListener('pointerdown',e=>{
   }
   if(h){if(e.shiftKey){if(state.selected.has(h.id))state.selected.delete(h.id);else state.selected.add(h.id)}else if(!state.selected.has(h.id)){state.selected.clear();state.selected.add(h.id)}
     state.drag=e.shiftKey?null:{id:h.id,last:p,ptr:e.pointerId,group:[...state.selected]};
-  }else if(!selecting){if(e.pointerType==='mouse'&&previewReady()&&state.spawnMode!=='one'){spawnPreview.gesture={id:e.pointerId,p,start:performance.now(),scale:spawnPreview.scale};spawnPreview.p=p;}else spawnAtPoint(p);state.drag=null}
+  }else if(!selecting){
+   // Resize and placement are mutually exclusive, including on touch and pen.
+   const anchor=spawnPreview.offset&&spawnPreview.p&&e.pointerType==='mouse'?spawnPreview.p:p;
+   spawnPreview.offset=null;spawnPreview.p=anchor;
+   spawnPreview.gesture={id:e.pointerId,mode:state.spawnMode,down:p,p:anchor,start:performance.now(),scale:spawnPreview.scale};
+   state.drag=null;
+  }
   updateCount()
 });
 sky.addEventListener('pointermove',e=>{
  const p=canvasPt(e);
- if(e.pointerType==='mouse'){const q=spawnPreview.gesture;if(q&&q.id===e.pointerId){if(performance.now()-q.start>220){spawnPreview.scale=clamp(q.scale+(q.p.y-p.y+p.x-q.p.x)/120,.35,2.4);}return;}if(spawnPreview.offset){spawnPreview.offset.x*=.86;spawnPreview.offset.y*=.86;spawnPreview.p={x:p.x+spawnPreview.offset.x,y:p.y+spawnPreview.offset.y};}else spawnPreview.p=p;}
+ const q=spawnPreview.gesture;
+ if(q&&q.id===e.pointerId){
+  const dx=p.x-q.down.x,dy=p.y-q.down.y;
+  if(Math.hypot(dx,dy)>8)q.moved=true;
+  if(q.mode!=='one'&&performance.now()-q.start>=220)spawnPreview.scale=clamp(q.scale+(dx-dy)/120,.35,2.4);
+  return;
+ }
+ if(e.pointerType!=='touch'){
+  const offset=spawnPreview.offset;
+  if(offset){
+   // Mouse events at unchanged coordinates must not shift a held preview.
+   const distance=Math.hypot(p.x-offset.last.x,p.y-offset.last.y);
+   const decay=Math.exp(-distance/65);
+   offset.x*=decay;offset.y*=decay;offset.last=p;
+   spawnPreview.p={x:p.x+offset.x,y:p.y+offset.y};
+   if(Math.hypot(offset.x,offset.y)<.2)spawnPreview.offset=null;
+  }else spawnPreview.p=p;
+ }
  if(state.marquee&&state.marquee.ptr===e.pointerId){state.marquee.end=p;return}
  if(!state.drag||state.drag.ptr!==e.pointerId)return;
  const old=state.drag.last,dx=xPan(p.x)-xPan(old.x),dy=yMidi(p.y)-yMidi(old.y);
@@ -3270,6 +3334,7 @@ function draw(t){
  state.lastVisualFrame=t;
  const dt=state.lastTime?Math.min(.08,(t-state.lastTime)/1000):.016;state.lastTime=t;
  advanceScene(t,dt);
+ monitorAudio(t);
  paintScene(t,dt);
 }
 requestAnimationFrame(draw);
@@ -3506,13 +3571,15 @@ const WAVE_COLORS={pulse:'#4fffd3',sawtooth:'#ffac38',triangle:'#b68bff',sine:'#
 const QUALITY_NAMES={minor:'Minor',major:'Major',penta:'Pentatonic',fifths:'Fifths',maj7:'Major 7',min7:'Minor 7',sus2:'Sus2',sus4:'Sus4',dim:'Diminished'};
 for(let m=0;m<12;m++){const o=document.createElement('option');o.value=String(m);o.textContent=NOTES[m];$('editStepRoot').append(o)}
 for(const key of Object.keys(QUALITY_NAMES)){const o=document.createElement('option');o.value=key;o.textContent=QUALITY_NAMES[key];$('editStepQuality').append(o)}
-$('stepSave').onclick=()=>{const i=state.transport.editor;if(i<0||i>=state.keyboard.sequence.length)return;
- const old=state.keyboard.sequence[i],beats=clamp(Number($('editStepBeats').value)||state.transport.beats,.125,32),heldBeats=clamp(Number($('editStepHold').value),0,beats);
- const root=Number($('editStepRoot').value),quality=$('editStepQuality').value;
- const harmonicChanged=root!==(old.root??state.root)||quality!==(old.quality??state.quality);
- state.keyboard.sequence[i]={...old,beats,heldBeats,...(harmonicChanged?{root,quality,mode:'smart',keyOrigin:undefined}:{})};$('inlineStepEditor').hidden=true;
- updateKeyboardStatus();setStatus('Step '+(i+1)+' updated'+(state.keyboard.playing?' · live; chord change at next trigger':''));
+const instant=$('stepInstant');
+instant.checked=readPreference('constil.stepInstant')!=='0';
+$('stepSave').hidden=instant.checked;
+instant.onchange=()=>{
+ $('stepSave').hidden=instant.checked;
+ try{localStorage.setItem('constil.stepInstant',instant.checked?'1':'0')}catch(_){/* session only */}
+ if(instant.checked)applyLiveStepEdit();
 };
+$('stepSave').onclick=()=>{applyLiveStepEdit();$('inlineStepEditor').hidden=true;updateKeyboardStatus()};
 function updateStepDurationReadout(){const beats=Number($('editStepBeats').value)||0,hold=Number($('editStepHold').value)||0,bpm=state.transport.bpm; $('editStepTime').textContent=(beats*60/bpm).toFixed(2)+'s total · '+(Math.min(hold,beats)*60/bpm).toFixed(2)+'s held';}
 for(const id of ['editStepBeats','editStepHold'])$(id).addEventListener('input',updateStepDurationReadout);
 // Live step edits update the sequence without restarting transport.
@@ -3530,7 +3597,7 @@ function applyLiveStepEdit(){
  updateSequenceUI();updateStepDurationReadout();
 }
 for(const id of ['editStepBeats','editStepHold','editStepRoot','editStepQuality']){
- $(id).addEventListener(id.startsWith('editStep')&&['editStepRoot','editStepQuality'].includes(id)?'change':'input',applyLiveStepEdit);
+ $(id).addEventListener(id.startsWith('editStep')&&['editStepRoot','editStepQuality'].includes(id)?'change':'input',()=>{if(instant.checked)applyLiveStepEdit()});
 }
 
 $('stepRemove').onclick=()=>{const i=state.transport.editor;if(i>=0){state.keyboard.sequence.splice(i,1);if(state.keyboard.playing)stopSequence();}
@@ -3551,7 +3618,7 @@ function updateWorkstation(){
  document.querySelectorAll('#waveButtons button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===$('wave').value)));
  document.querySelectorAll('#qualityButtons button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===state.quality)));
  document.querySelectorAll('#mapButtons button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===state.xMapping)));
- $('xAxisLegend').textContent='X = '+MAP_LABELS[state.xMapping]+' · Y = PITCH'+(state.yMapping==='pitch'?'':' + '+state.yMapping.toUpperCase());
+ $('xAxisLegend').textContent='↔ '+MAP_LABELS[state.xMapping]+'   ·   ↕ PITCH'+(state.yMapping==='pitch'?'':' + '+state.yMapping.toUpperCase());
  $('mainX').textContent='X · '+state.xMapping.toUpperCase();$('mainY').textContent='Y · '+state.yMapping.toUpperCase();
  $('mappingHelp').textContent=mapMapHelp[state.xMapping];
  let root=state.root,quality=state.quality;
@@ -4495,7 +4562,7 @@ window.addEventListener('keydown',e=>{
  e.preventDefault();e.stopImmediatePropagation();shortcutTargets[action]?.();
 },true);
 // Intro runs once per page load; no sound or interaction is gated.
-requestAnimationFrame(()=>document.body.classList.add('intro-ready'));
+
 const shapePhysicalKeys=new Map();
 window.addEventListener('keydown',e=>{
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='a'&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLTextAreaElement)&&!(e.target instanceof HTMLSelectElement)){e.preventDefault();state.selected.clear();state.voices.filter(v=>!v.dead&&!v.releaseAt).forEach(v=>state.selected.add(v.id));updateCount();return;}
@@ -4523,8 +4590,7 @@ window.addEventListener('blur',()=>{shapePhysicalKeys.clear();for(const key of [
 // v6.33 · viewport-aware XY size + Select-mode double-click / double-tap deployment.
 (function(){
  const toggle=document.getElementById('xySizeToggle');
- let compact=true;
- // Start in normal size on every new session.
+ let compact=readPreference('constil8t0r-xy-size')!=='full';
  const paint=()=>{document.body.classList.toggle('compact-view',compact);toggle.textContent=compact?'⤢ XL':'⤡ Normal';toggle.title=compact?'Make the XY field extra large':'Return XY field to normal size';toggle.setAttribute('aria-pressed',String(!compact));requestAnimationFrame(()=>{if(typeof resizeConstellation==='function')resizeConstellation();});};
  toggle.addEventListener('click',()=>{compact=!compact;try{localStorage.setItem('constil8t0r-xy-size',compact?'compact':'full');}catch(_){}paint();});
  paint();
@@ -4967,7 +5033,7 @@ window.addEventListener('blur',()=>{shapePhysicalKeys.clear();for(const key of [
   const stopDrag=e=>{if(dragStart&&e.pointerId===dragStart.id){dragStart=null;if(panel.hasPointerCapture(e.pointerId))panel.releasePointerCapture(e.pointerId)}};
   panel.addEventListener('pointerup',stopDrag);panel.addEventListener('pointercancel',stopDrag);
   panel.addEventListener('scroll',()=>{const previous=wheelFX[side].last;wheelFX[side].last=panel.scrollTop;lightScroll(side,panel.scrollTop-previous);sync()},{passive:true});window.addEventListener('resize',sync);
-  if(typeof ResizeObserver!=='undefined')new ResizeObserver(sync).observe(panel);
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>requestAnimationFrame(sync)).observe(panel);
   requestAnimationFrame(sync);
  }
  // Proxy original controls: all behavior stays in the original event handlers.
@@ -5123,6 +5189,7 @@ window.addEventListener('blur',()=>{shapePhysicalKeys.clear();for(const key of [
   const button=document.createElement('button');button.type='button';button.textContent=glyph;button.title=label;button.setAttribute('aria-label',label);button.dataset.quick=id;
   if(id==='all')button.classList.add('xy-danger');
   button.onclick=()=>{
+   if(['one','cluster','constellation'].includes(id))setXYTool('spawn');
    if(id==='one'||id==='cluster'){
     const picker=$('xySpawnPicker');
     if(picker){
@@ -6046,7 +6113,7 @@ input[type="range"]:hover, select:hover, .fx-fader:hover{outline:1px solid rgba(
  // Keep the bottom of the inspector exactly at the XY canvas edge as the hint strip resizes.
  const updateHint=()=>{if(stage&&overhint)stage.style.setProperty('--xy-overhint-height',`${Math.ceil(overhint.getBoundingClientRect().height)}px`);};
  updateHint();
- if(overhint&&'ResizeObserver' in window)new ResizeObserver(updateHint).observe(overhint);
+ if(overhint&&'ResizeObserver' in window)new ResizeObserver(()=>requestAnimationFrame(updateHint)).observe(overhint);
  window.addEventListener('resize',updateHint,{passive:true});
  // Leave a user-dragged inspector where they put it; the default position is bottom-aligned.
  const full=document.getElementById('xyFullscreenToggle');
@@ -6365,8 +6432,8 @@ main:fullscreen .stage{margin-bottom:0!important}
 .session-tools button:hover:not(:disabled){background:#28564f;border-color:#96d6c2}.session-tools button:disabled{opacity:.30;cursor:default}
 .session-tools .session-open{border-color:#82bfae;color:#effff5;font-weight:700;letter-spacing:.025em}
 .session-tools .session-hint{color:#86b0ab;font-size:10px;letter-spacing:.035em}
-.session-dialog[hidden]{display:none!important}.session-dialog{position:fixed;inset:0;z-index:250;display:grid;place-items:center;background:rgba(2,10,16,.68);backdrop-filter:blur(8px);padding:16px}
-.session-card{width:min(420px,calc(100vw - 32px));border-radius:15px;border:1px solid #6faca2;background:#102732;color:#e8fff5;box-shadow:0 20px 70px #000b;padding:19px;display:grid;gap:12px}
+.session-dialog[hidden]{display:none!important}.session-dialog{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:rgba(2,10,16,.68);backdrop-filter:blur(8px);padding:16px}
+.session-card{max-height:calc(100dvh - 32px);overflow:auto;width:min(420px,calc(100vw - 32px));border-radius:15px;border:1px solid #6faca2;background:#102732;color:#e8fff5;box-shadow:0 20px 70px #000b;padding:19px;display:grid;gap:12px}
 .session-card h2{margin:0;font-size:18px;letter-spacing:.04em}.session-card p{margin:0;font-size:12px;line-height:1.55;color:#a6c7c2}
 .session-card input[type=text]{min-width:0;width:100%;padding:10px;background:#0b202b;color:#effff3;border:1px solid #4d7975;border-radius:8px;font-size:13px}
 .session-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.session-card button{min-height:36px;border-radius:8px;padding:8px;background:#24453f;color:#e9fff4;border:1px solid #538d80;cursor:pointer}.session-card button:hover{background:#356158}
@@ -6431,7 +6498,7 @@ main:fullscreen .stage{margin-bottom:0!important}
  const numeric=(x,backup=0)=>Number.isFinite(Number(x))?Number(x):backup;
  const vFields=['id','group','midi','base','pan','basePan','target','wave','character','driftDepth','localGravity','driftSpeed','driftPath','level','tone','width','shimmer','grain','phase','phase2','spd','pitchMode','positionMode','constellationId','constellationNode','constellationLinked','constellationAnchorMidi','constellationAnchorPan','spawnInitialSpread','attackDuration','singleNoteKey','morphGroup'];
  const groupFields=['kind','name','ids','edges','centerMidi','centerPan','holdSeconds','releaseSeconds','phase'];
- const uiIgnore=new Set(['audioInputDevice','sessionFile','sessionName','editStepBeats','editStepHold','editStepRoot','editStepQuality','mainPlay','stepSeconds','morphEnabled','morphMixSlider','morphFxSlider']);
+ const uiIgnore=new Set(['stepInstant','audioInputDevice','sessionFile','sessionName','editStepBeats','editStepHold','editStepRoot','editStepQuality','mainPlay','stepSeconds','morphEnabled','morphMixSlider','morphFxSlider']);
  // Only user-controlled, portable parameters cross the project boundary.
  // Keep audio nodes, timer handles and frame clocks out of files and undo.
  const sceneKeys='gravity motion wander bright volume release edgeEchoOn edgeEchoAmount root quality nextId spawnMode spawnSpread xMapping yMapping xDepth yDepth chordLife freeze'.split(' ');
@@ -6757,7 +6824,7 @@ main:fullscreen .stage{margin-bottom:0!important}
    Object.assign(state.keyboard,clone(pick(project.keyboard,keyboardKeys)));
    Object.assign(state.transport,{bpm:numeric(project.transport?.bpm,90),beats:numeric(project.transport?.beats,4),selected:-1,stepStarted:0,nextAt:0,editor:-1});
    Object.assign(oscCharacters,pick(project.oscCharacters||{},SPAWN_WAVES));
-   if(typeof constellationIndex==='number'&&Number.isInteger(project.constellationIndex))constellationIndex=project.constellationIndex;
+   if(typeof constellationIndex==='number'&&Number.isInteger(project.constellationIndex))chooseConstellationShape(project.constellationIndex);
    if(Number.isFinite(project.formationSeconds))setFormationHold(project.formationSeconds);
    // Only restore controls that are also exported by this build.
    for(const [id,val] of Object.entries(project.ui||{})){
@@ -6819,7 +6886,7 @@ main:fullscreen .stage{margin-bottom:0!important}
    }
    applyParameters(before.state);Object.assign(state.keyboard,keyboard);Object.assign(state.transport,transport);
    Object.assign(oscCharacters,before.oscCharacters);Object.assign(actionShortcuts,before.mappings);
-   constellationIndex=before.constellationIndex;setFormationHold(before.formationSeconds);
+   chooseConstellationShape(before.constellationIndex);setFormationHold(before.formationSeconds);
    for(const [id,value] of Object.entries(before.ui)){
     const el=byId(id);if(el)el[el.type==='checkbox'?'checked':'value']=value;
    }
@@ -7280,7 +7347,8 @@ body.beta-focus .stage-footer .foot-tip{display:none}
  const canvas=document.querySelector('.canvaswrap');const tools=document.querySelector('.xy-performance-bar');if(!canvas||!tools)return;
  const toggle=document.createElement('button');toggle.id='betaFocusToggle';toggle.type='button';toggle.textContent='Focus';toggle.title='Simplified performance view · click for full controls';
  const full=document.getElementById('xyFullscreenToggle'); if(full?.parentElement)full.parentElement.insertBefore(toggle,full);else tools.append(toggle);
- let focus=matchMedia('(max-width: 650px)').matches;
+ const savedFocus=readPreference('constil8tor-beta-focus');
+ let focus=savedFocus==='1'||(savedFocus!=='0'&&matchMedia('(max-width: 650px)').matches);
  function sync(){document.body.classList.toggle('beta-focus',focus);toggle.textContent=focus?'Studio':'Focus';toggle.setAttribute('aria-pressed',String(focus));requestAnimationFrame(()=>{if(typeof resizeConstellation==='function')resizeConstellation()})}
  toggle.addEventListener('click',()=>{focus=!focus;try{localStorage.setItem('constil8tor-beta-focus',focus?'1':'0')}catch(_){}sync()});
  sync();
@@ -7409,7 +7477,7 @@ body.beta-focus .stage-footer .foot-tip{display:none}
 #constilViewDock{position:fixed;right:12px;top:116px;display:flex;align-items:center;gap:3px;padding:4px;
   background:rgba(13,28,36,.92);border:1px solid rgba(112,164,159,.38);border-radius:11px;
   box-shadow:0 6px 19px rgba(0,0,0,.24);z-index:600;max-width:calc(100vw - 24px)}
-#constilViewDock button{width:auto;min-width:0;padding:5px 8px!important;white-space:nowrap;font-size:10px!important;
+#constilViewDock button{width:auto;min-width:0;padding:5px 8px!important;white-space:nowrap;font-size:12px!important;
   line-height:1.25;color:#b8dcd4;background:transparent;border:1px solid transparent;border-radius:6px;min-height:26px}
 #constilViewDock button:hover,#constilViewDock button[aria-pressed="true"]{border-color:rgba(122,208,184,.5);background:#29483f;color:#e5fff5}
 @media(max-width:540px){#constilViewDock{top:88px;right:5px;padding:2px;gap:0}#constilViewDock button{font-size:9px!important;padding:5px!important}}
@@ -7417,26 +7485,31 @@ body.beta-focus .stage-footer .foot-tip{display:none}
 <script id="v130-unified-view-dock">
 (()=>{
  const dock=document.createElement('nav');dock.id='constilViewDock';dock.setAttribute('aria-label','View options');
- const viewHistory=[];window.__constilViewHistory=viewHistory;
+ const refreshers=[],viewHistory=[];window.__constilViewHistory=viewHistory;
  const buttons=[['betaFocusToggle','Focus','Focus or Studio'],['xySizeToggle','XL','Normal or XL XY size'],['xyFullscreenToggle','Full','Browser fullscreen'],['visualQuiet','Visual','Visual detail']];
  for(const [id,label,tip] of buttons){const original=document.getElementById(id);if(!original)continue;
+  if(id==='xyFullscreenToggle'&&!document.fullscreenEnabled)continue;
   const b=document.createElement('button');b.type='button';b.textContent=label;b.title=tip;b.dataset.viewId=id;
   b.addEventListener('click',async()=>{if(id!=='xyFullscreenToggle'){if(id==='betaFocusToggle'||id==='xySizeToggle')viewHistory.push({id,value:document.body.classList.contains(id==='betaFocusToggle'?'beta-focus':'compact-view')});original.click();return}try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('main').requestFullscreen();}catch(err){const status=document.getElementById('status');if(status)status.textContent='Fullscreen unavailable in this browser';}});dock.append(b);
   const refresh=()=>{if(id==='betaFocusToggle'){b.textContent=document.body.classList.contains('beta-focus')?'Studio':'Focus';b.setAttribute('aria-pressed',String(document.body.classList.contains('beta-focus')))}
    if(id==='xySizeToggle'){b.textContent=document.body.classList.contains('compact-view')?'Expand':'Esc';b.setAttribute('aria-pressed',String(!document.body.classList.contains('compact-view')))}
    if(id==='xyFullscreenToggle'){b.textContent=document.fullscreenElement?'Esc':'Full';b.setAttribute('aria-pressed',String(!!document.fullscreenElement))}
-   if(id==='visualQuiet'){b.setAttribute('aria-pressed',original.getAttribute('aria-pressed')||'false')}};
-  b.addEventListener('click',()=>requestAnimationFrame(refresh));
+   if(id==='visualQuiet'){b.textContent='Detail '+(original.getAttribute('aria-pressed')==='true'?'on':'off');b.setAttribute('aria-pressed',original.getAttribute('aria-pressed')||'false')}};
+  refreshers.push(refresh);b.addEventListener('click',()=>requestAnimationFrame(refresh));
   if(id==='xyFullscreenToggle')document.addEventListener('fullscreenchange',refresh);
   refresh();
  }
  const utility=document.querySelector('.constil-audio-utility');(utility||document.body).append(dock);updateXYToolLegends();
- document.addEventListener('fullscreenchange',()=>{(document.fullscreenElement||document.body).append(utility||dock);});
+ document.addEventListener('fullscreenchange',()=>{
+  const host=document.fullscreenElement||document.body;
+  host.append(utility||dock);
+  for(const el of document.querySelectorAll('.session-dialog,.constil-recorder,.guide148-tip,.shortcut-help-overlay'))host.append(el);
+ });
  window.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented||e.target.closest?.('input:not([type=range]):not([type=checkbox]),textarea,[contenteditable="true"]'))return;if(document.querySelector('.session-dialog:not([hidden]),.shortcut-help-overlay:not([hidden])'))return;if(document.fullscreenElement){e.preventDefault();document.exitFullscreen().catch(()=>{});return}const prior=viewHistory.pop();if(prior){const current=document.body.classList.contains(prior.id==='betaFocusToggle'?'beta-focus':'compact-view');if(current!==prior.value){e.preventDefault();document.getElementById(prior.id)?.click()}}else if(!document.body.classList.contains('compact-view')){e.preventDefault();document.getElementById('xySizeToggle')?.click()}},false);
  // Maintain state even when a view mode is changed through a keyboard shortcut.
- const observer=new MutationObserver(()=>{for(const b of dock.querySelectorAll('button')){};
-  const f=dock.querySelector('[data-view-id="betaFocusToggle"]'),xl=dock.querySelector('[data-view-id="xySizeToggle"]');if(f)f.textContent=document.body.classList.contains('beta-focus')?'Studio':'Focus';
-  if(xl)xl.textContent=document.body.classList.contains('compact-view')?'Expand':'Esc';});
+ const observer=new MutationObserver(()=>{
+  for(const refresh of refreshers)refresh();
+ });
  observer.observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
 </script>
@@ -7462,7 +7535,7 @@ body.beta-focus .stage-footer .foot-tip{display:none}
   window.addEventListener('resize',()=>{if(!el.style.left)return;el.style.left=Math.max(0,Math.min(parseFloat(el.style.left),innerWidth-el.offsetWidth))+'px';el.style.top=Math.max(0,Math.min(parseFloat(el.style.top),innerHeight-el.offsetHeight))+'px'});
  }
  const dock=document.getElementById('constilViewDock'),recorder=document.querySelector('.constil-recorder');movable(document.querySelector('.constil-audio-utility'));movable(recorder);
- document.addEventListener('fullscreenchange',()=>{(document.fullscreenElement||document.body).append(recorder)});
+
  // The shortcut map is authoritative for both the tooltip and keyboard handler.
  const quickActions={keys:'keys',morph:'morph',one:'one',cluster:'cluster',constellation:'constellation',thin:'thin',gravity:'gravity',harmony:'harmony',envelope:'envelope',input:'input',fx:'fx',help:'help',freeze:'freeze',select:'select',release:'release',all:'releaseAll'};
  window.__constilQuickShortcut=id=>{const key=actionShortcuts[quickActions[id]];return key?key==='space'?'Space':key.replace('alt+','Alt + ').replace(/([a-z])$/,x=>x.toUpperCase()):''};
@@ -7481,6 +7554,19 @@ body.beta-focus .stage-footer .foot-tip{display:none}
 .constil-audio-utility #consoleAudio.audio-running{min-width:16px;width:16px;height:24px;padding:0;border:0;background:transparent;font-size:0}
 .constil-audio-utility #consoleAudio.audio-running::after{content:'';display:block;width:6px;height:6px;margin:auto;border-radius:50%;background:#7ce6c5;box-shadow:0 0 7px #65e8c590}
 #xyExpandReturn{display:none!important}
+/* Studio already exposes Select, FX and Help. Keep these
+   shortcuts in Focus, where the rails are tucked away. */
+@media(pointer:fine) and (min-width:921px){
+ body:not(.beta-focus) .xy-performance-bar :is([data-quick=select],[data-quick=fx],[data-quick=help]){display:none}
+ body:not(.beta-focus) .xy-performance-bar{bottom:36px;gap:3px}
+ body.constil-started .stage-center .canvaswrap>.session-tools button{min-width:30px;min-height:30px}
+}
+
+@media(pointer:fine) and (min-width:921px) and (max-width:1399px){
+ body.constil-started .desktop-dock{max-width:calc(100vw - 640px)!important;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}
+ body.constil-started .desktop-dock button{flex-shrink:0}
+}
+#dropoutNotice{position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:1200;color:#ffdfaa;background:#21262a;font:13px system-ui;padding:9px 14px;border:1px solid #977d53}
 #launchMessage{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s linear .7s}
 #launchMessage.hidden{display:grid!important;opacity:0;visibility:hidden;pointer-events:none}
 #launchMessage .launchinner strong{font-size:clamp(20px,2.4vw,27px);font-weight:550;letter-spacing:.015em;color:#d5eee3}
@@ -7538,7 +7624,7 @@ body.beta-focus .stage-center .xy-tools{max-width:calc(100% - 112px)!important}
 (()=>{
  const launch=document.getElementById('launchMessage'),field=document.getElementById('sky'),body=document.body;
  if(!launch||!field)return;
- body.classList.remove('constil-cinematic','intro-ready');body.classList.add('constil-await-begin');
+ body.append(launch);body.classList.add('constil-await-begin');
  const inner=launch.querySelector('.launchinner');inner.innerHTML='<button type="button" class="constil-intro-start" id="constilBegin">Click here to begin</button><button type="button" id="constilTutorial">Tutorial</button><span id="audioNotice" role="status"></span>';
  const button=document.getElementById('constilBegin'),tutorial=document.getElementById('constilTutorial');let phase=0,tutorialRequested=false; tutorial.addEventListener('click',()=>{tutorialRequested=true;button.click();});
  const atmosphere=document.createElement('canvas');atmosphere.className='intro-atmosphere142';atmosphere.setAttribute('aria-hidden','true');launch.prepend(atmosphere);
@@ -7549,7 +7635,7 @@ body.beta-focus .stage-center .xy-tools{max-width:calc(100% - 112px)!important}
  for(let j=0;j<68;j++){const v=(j-33.5)/34;ink.beginPath();for(let i=0;i<=150;i++){const u=i/150*2-1;const envelope=Math.exp(-u*u*2.4);const wave=Math.sin(u*5.2+v*3.1+time)*.10+Math.sin(u*9-v*2.4-time*.7)*.035;const x=w*.5+u*w*.47+px*scale*.11*envelope;const y=h*.5+scale*(v*.27+wave*envelope+py*.13*envelope+u*.10);if(i===0)ink.moveTo(x,y);else ink.lineTo(x,y);}ink.strokeStyle=j%11===0?'rgba(196,174,128,.34)':'rgba(169,185,191,.19)';ink.stroke();}
  }
  launch.addEventListener('pointermove',move,{passive:true});frame=requestAnimationFrame(optical);
- 
+
 
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const wait=(fn,ms)=>setTimeout(fn,reduced?0:ms);
@@ -7559,8 +7645,8 @@ body.beta-focus .stage-center .xy-tools{max-width:calc(100% - 112px)!important}
   function dismiss(e){if(!e.target.closest('[data-quick="all"],#releaseAll'))return;target.classList.remove('release-pulse147');document.removeEventListener('click',dismiss,true);}
   document.addEventListener('click',dismiss,true);
  }
- function finish(){body.classList.remove('constil-first-reveal','constil-voices-emerging');body.classList.add('constil-started');atmosphere.remove();launch.removeEventListener('pointermove',move);phase=3;showReleaseGuide147();if(tutorialRequested)window.__constilStartTutorial?.();else window.__constilAutoExpand162?.();}
- function reveal(){body.classList.remove('constil-await-cluster');body.classList.add('constil-first-reveal');wait(finish,3000);}
+ function finish(){body.classList.remove('constil-first-reveal','constil-voices-emerging');body.classList.add('constil-started');atmosphere.remove();launch.removeEventListener('pointermove',move);phase=3;showReleaseGuide147();if(tutorialRequested)window.__constilStartTutorial?.();}
+ function reveal(){body.classList.remove('constil-await-cluster');body.classList.add('constil-first-reveal');wait(finish,900);}
  button.addEventListener('click',async e=>{
   e.preventDefault();e.stopPropagation();if(phase!==0||button.disabled)return;
   button.disabled=tutorial.disabled=true;
@@ -7570,7 +7656,7 @@ body.beta-focus .stage-center .xy-tools{max-width:calc(100% - 112px)!important}
   }
   phase=1;cancelAnimationFrame(frame);button.disabled=true;tutorial.disabled=true;body.classList.add('constil-button-leaving');
   wait(()=>{launch.classList.add('hidden');launch.style.setProperty('display','none','important');body.classList.replace('constil-await-begin','constil-await-cluster');body.classList.remove('constil-button-leaving');
-   wait(()=>{try{state.introBirth=performance.now();setXYTool('spawn');spawnConstellation({x:field.width*.5,y:field.height*.5});setXYTool('spawn');}catch(err){console.error('Intro constellation',err);}finally{phase=2;requestAnimationFrame(()=>requestAnimationFrame(()=>{body.classList.add('constil-voices-emerging');wait(reveal,2500);}));}},350);
+   wait(()=>{try{state.introBirth=performance.now();setXYTool('spawn');spawnConstellation({x:field.width*.5,y:field.height*.5});setXYTool('spawn');}catch(err){console.error('Intro constellation',err);}finally{phase=2;requestAnimationFrame(()=>requestAnimationFrame(()=>{body.classList.add('constil-voices-emerging');wait(reveal,600);}));}},350);
   },450);
  });
 })();
@@ -7602,9 +7688,9 @@ body[data-instrument-style=monograph] .stage,body[data-instrument-style=monograp
 @media(prefers-reduced-motion:reduce){body.constil-cinematic .stage,body.constil-cinematic .desktop-dock,body.constil-cinematic .constil-audio-utility,#launchMessage .constil-intro-start{animation:none!important;opacity:1!important}}
 </style>
 <script id="v6135-refinement-controller">
-(()=>{const dock=document.getElementById('constilViewDock');if(!dock)return;const b=document.createElement('button');b.type='button';b.textContent='Style';b.setAttribute('aria-expanded','false');const menu=document.createElement('div');menu.id='constilStyleMenu';menu.hidden=true;dock.append(b,menu);const styles=['Observatory','Monograph'];function apply(name){document.body.dataset.instrumentStyle=name.toLowerCase();for(const el of menu.children)el.setAttribute('aria-pressed',String(el.textContent===name));try{localStorage.setItem('constil-style',name)}catch(e){}}for(const name of styles){const el=document.createElement('button');el.type='button';el.textContent=name;el.onclick=()=>{apply(name);menu.hidden=true;b.setAttribute('aria-expanded','false')};menu.append(el)}b.onclick=()=>{menu.hidden=!menu.hidden;b.setAttribute('aria-expanded',String(!menu.hidden))};document.addEventListener('pointerdown',e=>{if(!dock.contains(e.target)){menu.hidden=true;b.setAttribute('aria-expanded','false')}});apply('Observatory');
+(()=>{const dock=document.getElementById('constilViewDock');if(!dock)return;const b=document.createElement('button');b.type='button';b.textContent='Style';b.setAttribute('aria-expanded','false');const menu=document.createElement('div');menu.id='constilStyleMenu';menu.hidden=true;dock.append(b,menu);const detail=dock.querySelector('[data-view-id=visualQuiet]');const styles=['Observatory','Monograph'];function apply(name){document.body.dataset.instrumentStyle=name.toLowerCase();for(const el of menu.children)el.setAttribute('aria-pressed',String(el.textContent===name));try{localStorage.setItem('constil-style',name)}catch(e){}}for(const name of styles){const el=document.createElement('button');el.type='button';el.textContent=name;el.onclick=()=>{apply(name);menu.hidden=true;b.setAttribute('aria-expanded','false')};menu.append(el)}if(detail)menu.append(detail);b.onclick=()=>{menu.hidden=!menu.hidden;b.setAttribute('aria-expanded',String(!menu.hidden))};document.addEventListener('pointerdown',e=>{if(!dock.contains(e.target)){menu.hidden=true;b.setAttribute('aria-expanded','false')}});apply(styles.find(name=>name===readPreference('constil-style'))||styles[0]);
 let previous='';new MutationObserver(()=>{const key=['beta-focus','compact-view'].map(x=>document.body.classList.contains(x)).join();if(key===previous)return;previous=key;if(document.body.classList.contains('constil-started')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){for(const el of document.querySelectorAll('.stage-center,.performance-rail,.stagehead,.harmony-disclosure'))if(el.getClientRects().length)el.animate([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'});}requestAnimationFrame(resizeConstellation)}).observe(document.body,{attributes:true,attributeFilter:['class']});
-setTimeout(()=>{document.body.classList.remove('constil-cinematic','intro-ready')},5500);
+
 })();
 </script>
 <style id="v6136-polish">
@@ -7633,7 +7719,7 @@ body.constil-await-begin #launchMessage{position:fixed!important;inset:0!importa
 body.constil-await-begin #launchMessage .constil-intro-start{animation:v135fade 1.6s .2s both!important;transform:none!important;transition:opacity .45s ease,background .2s ease!important}
 body.constil-button-leaving #launchMessage .constil-intro-start{animation:none!important;opacity:0!important;pointer-events:none!important}
 body.constil-await-cluster #sky{animation:none!important}
-body.constil-first-reveal :is(main>header,.stagehead,.harmony-disclosure,.performance-rail,.stage-footer,.desktop-dock,.constil-audio-utility,.constil-recorder,.controls,.floating-keyboard,.keyboard-popover,.xy-performance-bar,.xy-tools,.session-tools,.voice-mini-edit,.morph-panel,.xy-harmony-mini,.xy-harmony-launcher,.spatial-wheel,.outer-nebula,.overhint,.gravity-wheel,.footer){animation:firstPanel136 2.4s ease-in-out both!important}
+body.constil-first-reveal :is(main>header,.stagehead,.harmony-disclosure,.performance-rail,.stage-footer,.desktop-dock,.constil-audio-utility,.constil-recorder,.controls,.floating-keyboard,.keyboard-popover,.xy-performance-bar,.xy-tools,.session-tools,.voice-mini-edit,.morph-panel,.xy-harmony-mini,.xy-harmony-launcher,.spatial-wheel,.outer-nebula,.overhint,.gravity-wheel,.footer){animation:firstPanel136 .9s ease-in-out both!important}
 body.constil-first-reveal .desktop-dock{transform:translateX(-50%)!important}
 @media(prefers-reduced-motion:reduce){body.constil-await-begin #launchMessage .constil-intro-start,body.constil-await-cluster #sky,body.constil-first-reveal *{animation:none!important}}
 </style>
@@ -7661,7 +7747,7 @@ body.constil-first-reveal :is(.stage,.performance-grid,.stage-center,.canvaswrap
 </style>
 <style id="v6140-synchronized-reveal">
 body.constil-await-begin .voice-mini-edit,body.constil-await-cluster .voice-mini-edit{visibility:hidden!important;opacity:0!important;pointer-events:none!important;animation:none!important}
-body.constil-first-reveal.constil-voices-emerging .stagehead{animation:firstPanel136 2.4s ease-in-out both!important}
+body.constil-first-reveal.constil-voices-emerging .stagehead{animation:firstPanel136 .9s ease-in-out both!important}
 @media(prefers-reduced-motion:reduce){body.constil-first-reveal.constil-voices-emerging .stagehead,body.constil-await-cluster.constil-voices-emerging .voice-mini-edit:not([hidden]){animation:none!important}}
 </style>
 <style id="v6141-atmosphere">
@@ -7700,7 +7786,7 @@ body.constil-await-begin #launchMessage .constil-intro-start:hover{background:#2
 const next=()=>new Promise(resolve=>requestAnimationFrame(resolve));
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function reveal(){if(started)return;started=true;
-try{if(document.fonts)await Promise.race([document.fonts.ready,delay(800)]);await next();await next();body.classList.remove('constil-preflight');await next();await next();await delay(650);}finally{body.classList.remove('constil-preflight');curtain.classList.add('is-ready');setTimeout(()=>curtain.remove(),1400);}}
+try{if(document.fonts)await Promise.race([document.fonts.ready,delay(800)]);await next();await next();body.classList.remove('constil-preflight');await next();}finally{body.classList.remove('constil-preflight');curtain.classList.add('is-ready');setTimeout(()=>curtain.remove(),1400);}}
 if(document.readyState==='complete')reveal();else window.addEventListener('load',reveal,{once:true});
 setTimeout(reveal,2500);
 })();
@@ -7711,14 +7797,23 @@ setTimeout(reveal,2500);
 </style><style id="v6148-guide-style">
 body #voiceMiniEdit.voice-mini-edit{background:rgba(27,34,40,.75)!important;backdrop-filter:blur(1px)!important;box-shadow:0 6px 18px #0002!important}
 body[data-instrument-style=monograph] #voiceMiniEdit.voice-mini-edit{background:rgba(16,16,16,.75)!important}
-body.constil-first-reveal #voiceMiniEdit:not([hidden]){animation:firstPanel136 2.4s ease-in-out both!important;visibility:visible!important}
-.guide148-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0 16px}.guide148-grid button{text-align:left;padding:10px;background:#1b2228;border:1px solid #39434a;border-radius:4px;color:#e1e4e3;white-space:normal}.guide148-grid strong,.guide148-grid small{display:block}.guide148-grid small{font-size:10px;color:#a9b9bf;margin-top:4px;line-height:1.4}.guide148-tip{position:fixed;z-index:10000;max-width:min(280px,calc(100vw - 24px));padding:12px;background:#14191e;border:1px solid #a9c5bb;border-radius:4px;color:#e1e4e3;font:12px/1.5 system-ui;box-shadow:0 8px 24px #0007}.guide148-tip button{display:block;margin-top:8px}.guide148-target{outline:2px solid #c4ae80!important;outline-offset:3px!important}.shortcut-help-dialog{background:#14191e!important;border-color:#39434a!important;border-radius:5px!important}.guide148-tip[hidden]{display:none!important}
+body.constil-first-reveal #voiceMiniEdit:not([hidden]){animation:firstPanel136 .9s ease-in-out both!important;visibility:visible!important}
+.guide148-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0 16px}.guide148-grid button{text-align:left;padding:10px;background:#1b2228;border:1px solid #39434a;border-radius:4px;color:#e1e4e3;white-space:normal}.guide148-grid strong,.guide148-grid small{display:block}.guide148-grid small{font-size:10px;color:#a9b9bf;margin-top:4px;line-height:1.4}.guide148-tip{position:fixed;z-index:10000;max-height:calc(100dvh - 24px);overflow:auto;max-width:min(280px,calc(100vw - 24px));padding:12px;background:#14191e;border:1px solid #a9c5bb;border-radius:4px;color:#e1e4e3;font:12px/1.5 system-ui;box-shadow:0 8px 24px #0007}.guide148-tip button{display:block;margin-top:8px}.guide148-target{outline:2px solid #c4ae80!important;outline-offset:3px!important}.shortcut-help-dialog{background:#14191e!important;border-color:#39434a!important;border-radius:5px!important}.guide148-tip[hidden]{display:none!important}
 @media(max-width:480px){.guide148-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){body.constil-first-reveal #voiceMiniEdit:not([hidden]){animation:none!important}}
 </style><script id="v6148-guide">(()=>{
 const help=document.querySelector('.shortcut-help-overlay');if(!help)return;const grid=document.createElement('div');grid.className='guide148-grid';const tip=document.createElement('aside');tip.className='guide148-tip';tip.hidden=true;tip.setAttribute('role','status');document.body.append(tip);let target=null;
 const visible=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
-const find=q=>Array.from(document.querySelectorAll(q)).find(visible);
+const find=q=>{
+ const match=Array.from(document.querySelectorAll(q)).find(visible);
+ if(match)return match;
+ const action=q.match(/data-quick="([^"]+)"/)?.[1];
+ if(!action)return null;
+ const alternative=document.querySelector('#mobile159 [data-action="'+action+'"]');
+ if(visible(alternative))return alternative;
+ if(action==='select')return document.querySelector('[data-xy-tool="select"]');
+ return null;
+};
 const dock=name=>Array.from(document.querySelectorAll('.desktop-dock button')).find(e=>visible(e)&&e.textContent.trim()===name);
 const topics=[
 ['Clear All','Click Clear All to fade out the introductory constellation and start with an empty field. Alt + R does the same.','[data-quick="all"]'],
@@ -7757,11 +7852,23 @@ const topics=[
 ['View','Switch between Focus, Expand and normal studio views. Hold Shift + Space for a clear field.','#constilViewDock']
 ];
 function clear(){target?.classList.remove('guide148-target');target=null;tip.hidden=true;}
-function place(){if(!target||!visible(target))return;const r=target.getBoundingClientRect();const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+(r.width-w)/2))+'px';tip.style.top=Math.max(12,Math.min(innerHeight-h-12,r.bottom+h+12<innerHeight?r.bottom+10:r.top-h-10))+'px';}
+function place(){
+ if(!target||!visible(target))return;
+ const r=target.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,gap=12;
+ const x=r.left+(r.width-w)/2,y=r.top+(r.height-h)/2;
+ const candidates=[[x,r.bottom+gap],[x,r.top-h-gap],[r.right+gap,y],[r.left-w-gap,y],[gap,gap],[innerWidth-w-gap,innerHeight-h-gap]];
+ let best=Infinity;
+ for(const [a,b] of candidates){
+  const left=Math.max(gap,Math.min(innerWidth-w-gap,a)),top=Math.max(gap,Math.min(innerHeight-h-gap,b));
+  const overlap=Math.max(0,Math.min(left+w,r.right)-Math.max(left,r.left))*Math.max(0,Math.min(top+h,r.bottom)-Math.max(top,r.top));
+  if(overlap<best){best=overlap;tip.style.left=left+'px';tip.style.top=top+'px'}
+  if(!best)break;
+ }
+}
 let opened=null,active=false,initialOpen=new Set();
 function closeOwned(){if(opened&&opened.getAttribute('aria-pressed')==='true'&&!initialOpen.has(opened))opened.click();opened=null;}
 function exitTour(toHelp=false){clear();closeOwned();active=false;help.hidden=!toHelp;document.querySelector('.release-pulse147')?.classList.remove('release-pulse147');}
-function show(topic){if(!active){active=true;initialOpen=new Set([...document.querySelectorAll('.desktop-dock button[aria-pressed=true]')]);}clear();help.hidden=true;const index=topics.indexOf(topic);help.dispatchEvent(new CustomEvent('guide153-page',{detail:index<15?0:index<24?1:2}));const trigger=topic[3]?dock(topic[3]):null;if(opened!==trigger)closeOwned();if(trigger&&trigger.getAttribute('aria-pressed')!=='true'){trigger.click();opened=trigger;}let el=find(topic[2])||trigger;if(el){target=el;target.classList.add('guide148-target');target.scrollIntoView({block:'nearest',inline:'nearest'});}tip.replaceChildren();const count=document.createElement('div');count.className='guide152-count';count.textContent=`${index+1} / ${topics.length} · ${topic[0]}`;const text=document.createElement('div');text.textContent=topic[1];const actions=document.createElement('div');actions.className='guide152-actions';function btn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;}const exit=btn('Exit',()=>exitTour());const back=btn('‹',()=>show(topics[index-1]));back.disabled=index===0;back.setAttribute('aria-label','Previous tip');const next=btn(index===topics.length-1?'Finish':'Next tip →',()=>{if(index===topics.length-1){exitTour();return;}show(topics[index+1]);});actions.append(exit,back,next);tip.append(count,text,actions);tip.hidden=false;if(target)place();else{tip.style.left='12px';tip.style.top='12px';}}
+function show(topic){if(!active){active=true;initialOpen=new Set([...document.querySelectorAll('.desktop-dock button[aria-pressed=true]')]);}clear();help.hidden=true;const index=topics.indexOf(topic);help.dispatchEvent(new CustomEvent('guide153-page',{detail:index<15?0:index<24?1:2}));const trigger=topic[3]?dock(topic[3]):null;if(opened!==trigger)closeOwned();if(trigger&&trigger.getAttribute('aria-pressed')!=='true'){trigger.click();opened=trigger;}let el=find(topic[2])||trigger;if(el){target=el;target.classList.add('guide148-target');target.scrollIntoView({block:'nearest',inline:'nearest'});}tip.replaceChildren();const count=document.createElement('div');count.className='guide152-count';count.textContent=`${index+1} / ${topics.length} · ${topic[0]}`;const text=document.createElement('div');text.textContent=topic[1];const actions=document.createElement('div');actions.className='guide152-actions';function btn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;}const exit=btn('Exit',()=>exitTour());const back=btn('‹',()=>show(topics[index-1]));back.disabled=index===0;back.setAttribute('aria-label','Previous tip');const next=btn(index===topics.length-1?'Finish':'Next tip →',()=>{if(index===topics.length-1){exitTour();return;}show(topics[index+1]);});actions.append(exit,back,next);tip.append(count,text,actions);tip.hidden=false;if(target){place();requestAnimationFrame(place)}else{tip.style.left='12px';tip.style.top='12px';}}
 window.__constilStartTutorial=()=>show(topics[0]);
 for(const topic of topics){const b=document.createElement('button');b.type='button';const title=document.createElement('strong');title.textContent=topic[0];const sub=document.createElement('small');sub.textContent=topic[1];b.append(title,sub);b.onclick=()=>show(topic);grid.append(b);}help.querySelector('header').after(grid);window.addEventListener('resize',place);window.addEventListener('scroll',place,true);document.addEventListener('keydown',e=>{if(tip.hidden)return;if(e.key==='Escape'){exitTour();e.preventDefault();e.stopImmediatePropagation();return;}if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]')){e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;const buttons=tip.querySelectorAll('.guide152-actions button');const button=e.key==='ArrowLeft'?buttons[1]:buttons[2];if(button&&!button.disabled)button.click();}},true);document.addEventListener('pointerdown',e=>{if(!tip.hidden&&!tip.contains(e.target)){/* Keep the guide available during exploration. */}},true);document.getElementById('consoleHelp')?.addEventListener('click',()=>{if(active)exitTour(true)});
 })();</script><style id="v6149-context-voices">
@@ -7792,14 +7899,14 @@ body.overview149 :is(.controls>.panel,.voice-mini-edit,.floating-keyboard,.keybo
  const grid=document.querySelector('.guide148-grid');if(grid){const note=document.createElement('p');note.textContent='Hold Shift + Space for a clear view of the XY field. Release to restore panels. Space alone still freezes motion.';note.style.cssText='font-size:11px;line-height:1.5;grid-column:1/-1;color:inherit';grid.append(note);}
 })();</script><style id="v6150-help">.guide150-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0}.guide150-nav span{font-size:11px;letter-spacing:.08em}.guide148-grid button small{display:none}.guide148-grid button{min-height:42px}.guide148-tip{max-width:min(250px,calc(100vw - 24px))}.guide150-reference[hidden]{display:none!important}</style>
 <script id="v6150-help-script">(()=>{const help=document.querySelector('.shortcut-help-overlay'),grid=help?.querySelector('.guide148-grid');if(!grid)return;const buttons=[...grid.querySelectorAll('button')],nav=document.createElement('div');nav.className='guide150-nav';const prev=document.createElement('button'),next=document.createElement('button'),label=document.createElement('span');prev.type=next.type='button';prev.textContent='←';next.textContent='→';prev.setAttribute('aria-label','Previous help page');next.setAttribute('aria-label','Next help page');nav.append(prev,label,next);grid.before(nav);let page=0;const reference=[...help.querySelectorAll('.help-keyboard,.help-shortcuts,.help-open-mapping,.help-quiet')];function render(){label.textContent=['01 / 03 · Create & Explore','02 / 03 · Harmony & Movement','03 / 03 · Shape & Perform'][page];buttons.forEach((b,i)=>b.hidden=page===0?i>=15:page===1?(i<15||i>=24):i<24);reference.forEach(e=>{e.classList.add('guide150-reference');e.hidden=page!==2});prev.disabled=page===0;next.disabled=page===2;}prev.onclick=()=>{page=Math.max(0,page-1);render()};next.onclick=()=>{page=Math.min(2,page+1);render()};help.addEventListener("guide153-page",e=>{page=e.detail;render()});render();})();</script><style id="v6152-guide">.guide152-count{font-size:10px;letter-spacing:.08em;color:#a9c5bb;margin-bottom:6px}.guide152-actions{display:flex;justify-content:space-between;gap:8px}.guide152-actions button:last-child{border-color:#a9c5bb;color:#e1e4e3}</style><style id="v6153-guide">.guide148-grid button[hidden]{display:none!important}.guide148-grid button{min-height:36px;padding:8px}.guide150-nav span{text-align:center}</style><style id="v6154-tutorial">#launchMessage .launchinner{display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important}#constilTutorial{font:500 11px system-ui;letter-spacing:.12em;background:#14191ecc;color:#a9c5bb;border:1px solid #53615e;border-radius:4px;padding:8px 18px;cursor:pointer;animation:v135fade 1.6s .4s both}body.constil-button-leaving #constilTutorial{opacity:0!important;pointer-events:none;animation:none!important}.guide152-actions{flex-wrap:wrap}</style><style id="v6159-mobile">
-@media (pointer:coarse) and (max-width:950px) and (max-height:950px){
+@media (pointer:coarse){
 html,body{overflow-x:hidden!important;overflow-y:auto!important;height:auto!important;overscroll-behavior-y:contain}body{padding:0 0 calc(12px + env(safe-area-inset-bottom))!important}main{width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;padding:8px!important;display:block!important}body .performance-grid{display:block!important;grid-template-columns:1fr!important}body .performance-rail,body .spatial-wheel,body .outer-nebula{display:none!important}body .stage,body .stage-center{width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important}body .stage-center>.canvaswrap{width:100%!important;height:clamp(230px,48vh,540px)!important;height:clamp(230px,48dvh,540px)!important;min-height:0!important;flex:none!important;overflow:hidden!important}#sky{touch-action:none!important;width:100%!important;height:100%!important}body .xy-performance-bar,body .xy-tools,body .session-tools{display:none!important}body .mobile-performance{display:none!important}body .desktop-dock{display:none!important}body .constil-audio-utility{position:relative!important;inset:auto!important;transform:none!important;max-width:100%!important;flex-wrap:wrap!important}body .constil-recorder{display:none!important}body .stage-footer{max-width:100%!important;flex-wrap:wrap!important}body .controls>.panel:not(.is-hidden){position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:100%!important;max-height:none!important;margin:8px 0!important}body .controls>.panel .panel-body{max-height:55vh!important;overflow:auto!important}body #voiceMiniEdit:not([hidden]),body .keyboard-popover:not([hidden]),body .proximity-panel:not([hidden]),body .xy-harmony-mini:not([hidden]){max-width:calc(100% - 12px)!important;max-height:45vh!important;overflow:auto!important}body .guide148-tip{max-width:calc(100vw - 24px)!important}body input,body select{font-size:16px!important}body #launchMessage{left:5%!important;right:5%!important;width:auto!important;transform:translateY(-50%)!important}body #launchMessage button{min-height:44px!important}#mobile159{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:8px 0;color:#dce5e1}#mobile159 button{min-height:44px;min-width:0;padding:5px 2px;font:500 12px system-ui;background:#1b2228;color:inherit;border:1px solid #53615e;border-radius:5px;touch-action:manipulation}#mobile159 button[aria-pressed=true]{background:#365b52}#mobile159 button[data-action=all]{color:#ffb8b8}#mobile159 .mobile159-note{grid-column:1/-1;font:11px system-ui;color:#a9c5bb}body:not(.constil-started) #mobile159{display:none!important}body .brand-header{max-width:100%!important}body .brand-lockup{max-width:100%!important}body .brand-lockup svg{max-width:100%!important}body .stagehead{flex-wrap:wrap!important}body .harmony-disclosure{max-width:100%!important}body .guide148-tip{z-index:9999!important}
 }
 #mobile159[hidden]{display:none!important}
 </style><script id="v6159-mobile-controller">
-(()=>{const mq=matchMedia('(pointer:coarse) and (max-width:950px) and (max-height:950px)');const wrap=document.querySelector('.stage-center>.canvaswrap');if(!wrap)return;const bar=document.createElement('nav');bar.id='mobile159';bar.hidden=true;bar.setAttribute('aria-label','Touch instrument controls');wrap.after(bar);const actions=[['One','one'],['Cluster','cluster'],['Shape','constellation'],['Select','select'],['Clear All','all'],['Freeze','freeze'],['Gravity','gravity'],['Harmony','harmony'],['Tone','tone'],['Envelope','envelope'],['FX','fx'],['Help','help']];const find=k=>document.querySelector('.xy-performance-bar [data-quick="'+k+'"]')||[...document.querySelectorAll('.desktop-dock button')].find(b=>b.textContent.trim().toLowerCase()===k);for(const [label,k] of actions){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.action=k;b.onclick=()=>{const t=find(k);if(t){t.click();sync();}else if(k==='select'){setXYTool('select');sync();}};bar.append(b);}const note=document.createElement('div');note.className='mobile159-note';note.textContent='Tap to create · Select and drag to move · 24 voice limit';bar.append(note);function sync(){bar.hidden=!mq.matches;for(const b of bar.querySelectorAll('button')){const t=find(b.dataset.action);if(t?.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',t.getAttribute('aria-pressed'));else b.removeAttribute('aria-pressed');}}if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);document.addEventListener('click',()=>{if(mq.matches)requestAnimationFrame(sync)});window.addEventListener('resize',()=>{if(mq.matches)requestAnimationFrame(resizeConstellation)});sync();})();
+(()=>{const mq=matchMedia('(pointer:coarse)');const wrap=document.querySelector('.stage-center>.canvaswrap');if(!wrap)return;const bar=document.createElement('nav');bar.id='mobile159';bar.hidden=true;bar.setAttribute('aria-label','Touch instrument controls');wrap.after(bar);const actions=[['One','one'],['Cluster','cluster'],['Shape','constellation'],['Select','select'],['Clear All','all'],['Freeze','freeze'],['Gravity','gravity'],['Harmony','harmony'],['Tone','tone'],['Envelope','envelope'],['FX','fx'],['Help','help']];const find=k=>document.querySelector('.xy-performance-bar [data-quick="'+k+'"]')||[...document.querySelectorAll('.desktop-dock button')].find(b=>b.textContent.trim().toLowerCase()===k);for(const [label,k] of actions){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.action=k;b.onclick=()=>{const t=find(k);if(t){t.click();sync();}else if(k==='select'){setXYTool('select');sync();}};bar.append(b);}const note=document.createElement('div');note.className='mobile159-note';note.textContent='Tap to place · Hold and drag to resize · '+activeVoiceLimit()+' voice limit';bar.append(note);function sync(){bar.hidden=!mq.matches;for(const b of bar.querySelectorAll('button')){const t=find(b.dataset.action);if(t?.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',t.getAttribute('aria-pressed'));else b.removeAttribute('aria-pressed');}}if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);document.addEventListener('click',()=>{if(mq.matches)requestAnimationFrame(sync)});window.addEventListener('resize',()=>{if(mq.matches)requestAnimationFrame(resizeConstellation)});sync();})();
 </script><style id="v6160-mobile-intro-guard">
-@media (pointer:coarse) and (max-width:950px) and (max-height:950px){
+@media (pointer:coarse){
 body:not(.constil-started) :is(.mobile-performance,.mobile-top-actions,.mobile-bloom-title,.mobile-bloom-track,.stage-footer,.constil-audio-utility,.desktop-dock,.controls,.harmony-disclosure,.xy-performance-bar,.xy-tools,.session-tools,.floating-keyboard,.keyboard-popover,.voice-mini-edit,.morph-panel,#mobile159,#filterSweepControls){visibility:hidden!important;opacity:0!important;pointer-events:none!important;animation:none!important}
 body:not(.constil-started) #launchMessage{inset:0!important;transform:none!important;width:100%!important;height:100%!important;z-index:10000!important}
 body.constil-await-begin #launchMessage{display:grid!important;place-items:center!important;visibility:visible!important;pointer-events:auto!important}
@@ -7831,8 +7938,6 @@ body.expand162-transition .stage-center{transition:opacity .7s ease!important}
  body.classList.add('orion163-ready');
  if(menu){const settings=document.createElement('div');settings.id='orion162-settings';const toggle=document.createElement('button');toggle.type='button';toggle.textContent='Atmosphere: On';toggle.setAttribute('aria-pressed','true');toggle.onclick=e=>{e.stopPropagation();enabled=!enabled;toggle.textContent='Atmosphere: '+(enabled?'On':'Off');toggle.setAttribute('aria-pressed',String(enabled));sync();};settings.append(toggle);const high=document.createElement('button');high.type='button';const syncHigh=()=>{high.textContent='Experimental 128 voices: '+(window.__experimental128?'On':'Off');high.setAttribute('aria-pressed',String(!!window.__experimental128));};high.title='Desktop only. Higher CPU load; may cause audio dropouts. Resets on reload.';high.onclick=()=>{if(!window.__experimental128&&!window.confirm('Enable experimental 128 voices? This may cause audio dropouts or high CPU load.'))return;window.__experimental128=!window.__experimental128;syncHigh();};syncHigh();if(supportsHighPolyphony())settings.append(high);menu.append(settings);}
  new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['class']});sync();
- let manual=false;dock?.addEventListener('click',e=>{if(e.target.closest('[data-view-id]'))manual=true;});
- window.__constilAutoExpand162=()=>{setTimeout(()=>{if(manual||!matchMedia('(min-width:1280px) and (min-height:760px) and (pointer:fine)').matches||body.classList.contains('beta-focus')||!body.classList.contains('compact-view'))return;const b=dock?.querySelector('[data-view-id="xySizeToggle"]');if(!b)return;const hint=document.createElement('button');hint.id='expand163Hint';hint.type='button';hint.textContent='Expand your workspace · Alt + 2';hint.onclick=()=>{b.click();dismiss()};dock.append(hint);b.classList.add('expand163-pulse');function dismiss(){hint.remove();b.classList.remove('expand163-pulse');}b.addEventListener('click',dismiss,{once:true});setTimeout(dismiss,18000);},1800);};
 })();
 </script><style id="v6163-refinement">
 #orion163{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:#14191e;opacity:1;isolation:isolate}
@@ -7932,7 +8037,7 @@ body[data-instrument-style=monograph] .gravity-wheel::before,body[data-instrumen
 .gravity-wheel:focus-visible .gravity-track{background:#bce9db!important}
 .build174{position:absolute;right:0;bottom:-3px;font:italic 600 9px system-ui;letter-spacing:.13em;color:currentColor;opacity:.55;pointer-events:none;white-space:nowrap}
 body:not(.constil-started) .feedback174,body:not(.constil-started) .build174{visibility:hidden}
-</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','144.5');v.setAttribute('text-anchor','end');v.textContent='v6.190';logo.append(v);const ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('class','descriptor188');g.setAttribute('transform','translate(286 141)');g.innerHTML='<path class="descriptorPlate188" d="M-153 -8 H161 L153 8 H-161 Z"/><g class="descriptorMist188"><ellipse cx="0" cy="0" rx="142" ry="5" fill="currentColor"/></g><text text-anchor="middle" y="3.5">SPATIAL HARMONIC SYNTHESIZER</text>';const planet=logo.querySelector('.tag-planet-orbit');logo.insertBefore(g,planet&&planet.parentNode===logo?planet:v);if(planet)planet.parentNode.appendChild(planet)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing&ouid=101243892499568740133','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
+</style><script id="v6174-polish-js">(()=>{const logo=document.querySelector('.brand-lockup svg.graffiti-mark');if(logo){const v=document.createElementNS('http://www.w3.org/2000/svg','text');v.setAttribute('class','build180');v.setAttribute('x','576');v.setAttribute('y','144.5');v.setAttribute('text-anchor','end');v.textContent=document.title.split(' ').at(1)+'  BETA';logo.append(v);const ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('class','descriptor188');g.setAttribute('transform','translate(312 141)');g.innerHTML='<path class="descriptorPlate188" d="M-153 -8 H161 L153 8 H-161 Z"/><g class="descriptorMist188"><ellipse cx="0" cy="0" rx="142" ry="5" fill="currentColor"/></g><text text-anchor="middle" y="3.5">SPATIAL HARMONIC SYNTHESIZER</text>';const planet=logo.querySelector('.tag-planet-orbit');logo.insertBefore(g,planet&&planet.parentNode===logo?planet:v);if(planet)planet.parentNode.appendChild(planet)}const dock=document.querySelector('.desktop-dock');const mobile=document.getElementById('mobile159');for(const target of [dock,mobile]){if(!target)continue;const a=document.createElement('button');a.type='button';a.className='feedback174';a.textContent='Feedback';a.title='Open beta feedback form';a.onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSdsO7Ag3eIg9PAsgFixvCwRBKn8L1Xqhluwq1Jis0yfV6nVMA/viewform?usp=sharing','_blank','noopener,noreferrer');target.insertBefore(a,target.querySelector('.mobile159-note'))}})();</script><style id="v6175-quiet">.quiet175-source{display:none!important}.quiet175-tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10001;max-width:min(460px,90vw);padding:7px 12px;background:#171e23;color:#c5d4d7;border-radius:5px;font:11px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .16s;box-shadow:0 2px 12px #0005}.quiet175-tip.visible{opacity:1}</style>
 <script id="v6175-quiet-script">(()=>{
 const tip=document.createElement('div');tip.className='quiet175-tip';tip.setAttribute('role','tooltip');document.body.append(tip);let timer,owner;
 function hide(){clearTimeout(timer);tip.classList.remove('visible');owner=null}
@@ -7986,8 +8091,8 @@ body.constil-first-reveal .gravity-wheel{animation:gravityReveal179 2.4s ease-in
 @keyframes gravityReveal179{from{opacity:0}to{opacity:.95}}
 @media(prefers-reduced-motion:reduce){.gravity-wheel .gravity-fill::before,body.constil-first-reveal .gravity-wheel{animation:none!important}body #orion163,body .canvaswrap::before,body .canvaswrap::after{transition:none!important}}
 </style>
-<style id="v6180-version">.brand-lockup svg .build180{font:italic 600 8px system-ui,sans-serif;letter-spacing:1px;fill:currentColor;opacity:.72;pointer-events:none}body:not(.constil-started) .build180{visibility:hidden}</style><style id="v6181-touch-layout">
-@media (pointer:coarse) and (max-width:950px){
+<style id="v6180-version">.brand-lockup svg .build180{font:italic 600 8px system-ui,sans-serif;letter-spacing:1px;fill:currentColor;opacity:.72;pointer-events:none}</style><style id="v6181-touch-layout">
+@media (pointer:coarse){
 html,body{overflow-x:hidden!important;max-width:100%;height:auto!important;min-height:100%;}
 body main,body .stage,body .stage-center,body .performance-grid{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;height:auto!important;min-height:0!important;}
 body .performance-grid{display:block!important;padding:5px!important;}
@@ -8001,7 +8106,20 @@ body .gravity-wheel .gravity-fill::before{inset:-4px -8px -4px -48px!important;o
 body .stage-center .xy-tools,body .stage-center .xy-performance-bar,body .stage-center .session-tools,body .performance-rail,body .spatial-wheel,body .desktop-dock,body #constilViewDock,body #expand163Hint{display:none!important;}
 body #mobile159{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;width:100%!important;box-sizing:border-box!important;padding:4px 0!important;}
 body #mobile159 button{min-height:44px!important;min-width:0!important;font-size:12px!important;white-space:normal!important;overflow-wrap:normal!important;}
-body #mobile159 .mobile159-note{display:none!important;}
+body #mobile159 .mobile159-note{display:block;text-align:center;padding:5px}
+body #mobile159 .session-tools{display:flex!important;position:static!important;grid-column:1/-1;margin:0;padding:0;background:none;border:0}
+body #mobile159 .session-tools button{min-width:52px!important;flex:1}
+body #mobile159 .session-hint{display:none}
+body .constil-drag-grip{display:none}
+body.constil-started .constil-recorder{display:flex!important;position:relative!important;inset:auto!important;margin:6px auto;width:fit-content}
+body.constil-started .constil-audio-utility{width:fit-content;margin:6px auto}
+body.constil-started #constilViewDock{display:flex!important}
+body #constilViewDock>button[data-view-id=betaFocusToggle],body #constilViewDock>button[data-view-id=xySizeToggle]{display:none}
+body #constilViewDock button,body .constil-recorder button{min-height:44px;font-size:13px!important}
+@media(min-width:700px){
+ body #mobile159{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+ body.constil-started .stage-center>.canvaswrap{flex:none!important;height:clamp(240px,53dvh,640px)!important;min-height:clamp(240px,53dvh,640px)!important;max-height:none!important}
+}
 body .brand-header{min-height:0!important;height:auto!important;padding:4px!important;overflow:hidden!important;}
 body .brand-lockup svg{width:100%!important;max-height:90px!important;}
 body .harmony-summary{flex-wrap:wrap!important;gap:4px!important;}
@@ -8013,14 +8131,20 @@ body .constil-audio-utility{max-width:100%!important;flex-wrap:wrap!important;}
 body:not(.constil-started) #mobile159{display:none!important;}
 }
 </style><script id="v6181-touch-controller">(()=>{
-const mq=matchMedia('(pointer:coarse) and (max-width:950px)');const wrap=document.querySelector('.stage-center>.canvaswrap'),wheel=document.querySelector('.gravity-wheel'),bar=document.getElementById('mobile159');if(!wrap||!wheel||!bar)return;const parent=wheel.parentNode,next=wheel.nextSibling;
-function layout(){if(mq.matches){if(wheel.parentNode!==wrap)wrap.append(wheel);bar.hidden=false;}else{if(wheel.parentNode!==parent)parent.insertBefore(wheel,next&&next.parentNode===parent?next:null);bar.hidden=true;}requestAnimationFrame(()=>resizeConstellation());}
+const mq=matchMedia('(pointer:coarse)');const wrap=document.querySelector('.stage-center>.canvaswrap'),wheel=document.querySelector('.gravity-wheel'),bar=document.getElementById('mobile159');if(!wrap||!wheel||!bar)return;const parent=wheel.parentNode,next=wheel.nextSibling;
+const session=document.querySelector('.session-tools');
+function layout(){
+ if(session){
+  if(mq.matches)bar.append(session);else wrap.append(session);
+  document.getElementById('sessionOpen').textContent=mq.matches?'Project':'💾';
+ }
+ if(mq.matches){if(wheel.parentNode!==wrap)wrap.append(wheel);bar.hidden=false;}else{if(wheel.parentNode!==parent)parent.insertBefore(wheel,next&&next.parentNode===parent?next:null);bar.hidden=true;}requestAnimationFrame(()=>resizeConstellation());}
 const add=(label,key,fn)=>{if(bar.querySelector('[data-action="'+key+'"]'))return;const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.action=key;b.onclick=fn;bar.insertBefore(b,bar.querySelector('.mobile159-note'));};
 add('Release','release',()=>document.querySelector('.xy-performance-bar [data-quick="release"]')?.click());add('Keyboard','keys',()=>document.querySelector('.xy-performance-bar [data-quick="keys"]')?.click());add('Spawn','spawn',()=>setXYTool('spawn'));add('Delete','delete',()=>setXYTool('delete'));
 const tone=bar.querySelector('[data-action="tone"]');if(tone)tone.onclick=()=>{const b=[...document.querySelectorAll('.desktop-dock button')].find(x=>/^(tone|oscillators|sound)$/i.test(x.textContent.trim()));if(b)b.click();else document.querySelector('.performance-rail.left .rail-group')?.scrollIntoView();};
 if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(layout);layout();
 })();</script><style id="v6182-mobile-controls">
-@media (pointer:coarse) and (max-width:950px){
+@media (pointer:coarse){
  body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
  body input:not([readonly]):not([type=range]):not([type=checkbox]):not([type=button]),body textarea,body [contenteditable=true]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
  #mobile159 .feedback174,#mobile159 [data-action=delete],#mobile159 [data-action=spawn]{display:none!important}
@@ -8028,7 +8152,7 @@ if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(
  #panel-fx .mobile-fx-group .rail-title{margin-bottom:8px}
 }
 </style><script id="v6182-mobile-controls-script">(()=>{
- const mq=matchMedia('(pointer:coarse) and (max-width:950px)');
+ const mq=matchMedia('(pointer:coarse)');
  const bar=document.getElementById('mobile159'),body=document.querySelector('#panel-fx .panel-body');
  const groups=[document.querySelector('.performance-rail.right .fx-console')?.closest('.rail-group'),document.querySelector('.performance-rail.right .master-performance')].filter(Boolean);
  if(!bar||!body||groups.length!==2)return;
@@ -8053,8 +8177,21 @@ html.constil-windows .gravity-wheel .gravity-fill::before{filter:none!important}
 html.constil-windows #orion163 .orion163-layer{animation:none!important;will-change:auto!important}
 </style><style id="v6188-descriptor">
 .brand-lockup svg .build180{font-size:10px!important}
-.descriptor188{pointer-events:none;color:#91c9b9;opacity:0;transition:opacity 1.8s ease}
-body.constil-started:not(.constil-first-reveal) .descriptor188{opacity:1}
+/* Keep the wordmark optically centred above the entry action. */
+body.constil-await-begin main>.layout{opacity:0;pointer-events:none}
+body.constil-await-begin main>.brand-header{position:fixed;inset:clamp(8px,16vh,200px) 0 auto;z-index:90;pointer-events:none}
+body.constil-await-begin .brand-lockup{transform:none!important;padding:0!important}
+body.constil-await-begin #launchMessage{padding-top:12vh;box-sizing:border-box}
+body.constil-await-begin #launchMessage .launchinner{gap:12px}
+@media(max-height:600px){
+ body.constil-await-begin main>.brand-header{top:3vh;min-height:0!important;padding:0!important}
+ body.constil-await-begin .brand-lockup svg{max-height:28vh!important}
+}
+body.constil-started main>.brand-header{min-height:0!important;padding:4px 0!important}
+body.constil-started .brand-lockup{transform:none!important;padding:0!important}
+body.constil-started main>.brand-header .brand-lockup svg.graffiti-mark{max-height:clamp(52px,10vh,96px)!important;width:auto!important;max-width:100%!important}
+.descriptor188{pointer-events:none;color:#91c9b9;opacity:1}
+
 .descriptor188 .descriptorPlate188{fill:#233a36;stroke:#80a99e;stroke-opacity:.18;stroke-width:.5}
 .descriptor188 text{font:italic 650 10px system-ui,sans-serif;letter-spacing:1.15px;fill:#d2e6df;stroke:none}
 .descriptorMist188{opacity:.12;filter:blur(2px);transform-box:fill-box;transform-origin:center;animation:descriptorMist188 7s ease-in-out infinite alternate}

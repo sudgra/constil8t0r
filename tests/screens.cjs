@@ -18,11 +18,11 @@ fs.mkdirSync(out,{recursive:true});
     await page.setViewportSize({width,height});
     await page.goto('http://127.0.0.1:5517/');
     const shot=stage=>page.screenshot({path:out+'/'+name+width+'-'+stage+'.png',scale:'css'});
-    await page.waitForTimeout(300);
+    await page.waitForSelector('#constilBootCurtain',{state:'hidden'});
     await shot('intro');
     await page.locator('#constilBegin').click({timeout:5000});
     await page.waitForSelector('body.constil-started',{timeout:6500});
-    await page.waitForTimeout(650);
+    await page.waitForTimeout(950);
     await shot('play');
     const info=await page.evaluate(()=>{
      const visible=e=>e&&e.offsetWidth&&getComputedStyle(e).visibility!=='hidden';

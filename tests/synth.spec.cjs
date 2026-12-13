@@ -17,7 +17,7 @@ async function save(page){
   await page.locator('#sessionExport').click();
   return JSON.parse(await fs.readFile(await (await download).path(),'utf8'));
 }
-let errors;
+let errors=[];
 test.beforeEach(({page})=>{
   errors=[];
   page.on('pageerror',err=>errors.push(err.message));
@@ -137,4 +137,148 @@ test('worklet denial uses fallback and simulation advances independently of pain
       return state.morphPresence>before;
     }finally{paintScene=paint}
   })).toBe(true);
+});
+test('rotate and resize without placement, click once, undo, redo',async({page})=>{
+  await begin(page);
+  const n=await count(page);
+  const r=await page.locator('#sky').boundingBox();
+  const x=Math.round(r.x+r.width*.28),y=Math.round(r.y+r.height*.54);
+  await page.mouse.move(x,y);
+  await page.mouse.wheel(0,90);
+  await page.waitForFunction(()=>spawnPreview.angle!==0);
+  await page.mouse.down();
+  await page.waitForTimeout(260);
+  await page.mouse.move(x+18,y-25,{steps:4});
+  await page.mouse.up();
+  expect(await count(page)).toBe(n);
+  expect(await page.evaluate(()=>spawnPreview.scale)).toBeGreaterThan(1);
+  const points=await page.evaluate(()=>placementPoints(spawnPreview.p,state.spawnMode));
+  await page.mouse.click(x+18,y-25);
+  expect(await count(page)).toBe(n+points.length);
+  const actual=await page.evaluate(n=>state.voices.slice(n).map(v=>({pan:v.constellationAnchorPan,pitch:v.constellationAnchorMidi})),n);
+  expect(actual).toEqual(points);
+  await page.locator('#sessionUndo').click();
+  await expect.poll(()=>count(page)).toBe(n);
+  await page.locator('#sessionRedo').click();
+  await expect.poll(()=>count(page)).toBe(n+points.length);
+});
+test('view preferences survive reload, escape restores a previous view',async({page})=>{
+  await begin(page);
+  const view=page.locator('[data-view-id=betaFocusToggle]'),size=page.locator('[data-view-id=xySizeToggle]');
+  await view.click();
+  await size.click();
+  await page.keyboard.press('Escape');
+  await expect(size).toHaveAttribute('aria-pressed','false');
+  await size.click();
+  await page.locator('#constilViewDock').getByText('Style',{exact:true}).click();
+  await page.getByText('Monograph',{exact:true}).click();
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-instrument-style','monograph');
+  await expect(view).toHaveAttribute('aria-pressed','true');
+  await expect(size).toHaveAttribute('aria-pressed','true');
+});
+test('seasonal formations use valid edges, preserve Lyra, and fit in a file',async({page})=>{
+  await begin(page);
+  const shapes=await page.evaluate(()=>{
+    const list=constellationTemplates.slice(-3);
+    const names=[chosenConstellation().name];
+    for(const shape of list){
+      if(!shape.edges.every(pair=>pair.every(i=>shape.points[i])))throw Error('Missing star');
+      chooseConstellationShape(constellationTemplates.indexOf(shape));
+      spawnAtPoint({x:sky.width*.5,y:sky.height*.5});
+      names.push(chosenConstellation().name);
+    }
+    return names;
+  });
+  expect(shapes).toEqual(['Lyra','Christmas Tree','Reindeer','3D Present']);
+  const scene=await save(page);
+  expect(scene.voices.length).toBe(51);
+  await load(page,scene);
+  await expect(page.locator('.session-dialog')).toBeHidden();
+  expect(await count(page)).toBe(51);
+});
+test('manual edits wait for Apply and instant edits target the chosen step',async({page})=>{
+  await begin(page);
+  const result=await page.evaluate(()=>{
+    const el=id=>document.getElementById(id);
+    el('loadPreset').click();
+    openStepEditor(1);
+    const seq=state.keyboard.sequence,old=seq[1].root;
+    el('stepInstant').click();
+    const set=value=>{el('editStepRoot').value=value;el('editStepRoot').dispatchEvent(new Event('change'))};
+    set(5);
+    const untouched=seq[1].root===old;
+    el('stepSave').click();
+    const saved=seq[1].root;
+    openStepEditor(1);
+    el('stepInstant').click();set(7);
+    return [untouched,saved,seq[1].root,seq[0].root];
+  });
+  expect(result).toEqual([true,5,7,0]);
+});
+test('touch placement, project controls and orientation changes',async({browser,browserName})=>{
+  const context=await browser.newContext({hasTouch:true,viewport:{width:810,height:1080},reducedMotion:'reduce',
+    ...(browserName==='chromium'?{userAgent:'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36'}:{})});
+  const p=await context.newPage();
+  p.on('pageerror',err=>errors.push(err.message));
+  try{
+    await begin(p);
+    for(const [width,height] of [[810,1080],[1080,810],[390,844],[844,390]]){
+      await p.setViewportSize({width,height});
+      await expect.poll(async()=> (await p.locator('#sky').boundingBox()).height).toBeGreaterThan(220);
+      await expect(p.locator('#sessionOpen')).toBeVisible();
+      expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    }
+    await p.setViewportSize({width:390,height:844});
+    const n=await count(p);
+    await p.locator('#sky').tap({position:{x:70,y:140}});
+    await expect.poll(()=>count(p)).toBeGreaterThan(n);
+    await p.locator('#sessionOpen').tap();
+    await expect(p.locator('#sessionExport')).toBeVisible();
+    await p.locator('#sessionClose').tap();
+  }finally{await context.close()}
+});
+test('tutorial keeps initial target clear and walks the first steps',async({page})=>{
+  await page.goto('/');
+  await page.locator('#constilTutorial').click();
+  const tip=page.locator('.guide148-tip');
+  await expect(tip).toBeVisible();
+  for(let i=0;i<5;i++){
+    const [target,box]=await Promise.all([page.locator('.guide148-target').boundingBox(),tip.boundingBox()]);
+    const overlap=Math.max(0,Math.min(target.x+target.width,box.x+box.width)-Math.max(target.x,box.x))*
+      Math.max(0,Math.min(target.y+target.height,box.y+box.height)-Math.max(target.y,box.y));
+    expect(overlap).toBe(0);
+    await tip.getByText('Next tip',{exact:false}).click();
+  }
+  await page.keyboard.press('Escape');
+  await expect(tip).toBeHidden();
+});
+test('native fullscreen on supporting engines returns from dock',async({page})=>{
+  await begin(page);
+  const full=page.locator('[data-view-id=xyFullscreenToggle]');
+  if(!await page.evaluate(()=>document.fullscreenEnabled)){
+    await expect(full).toHaveCount(0);return;
+  }
+  await full.click();
+  await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(true);
+  await full.click();
+  await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(false);
+});
+test('recover explicitly, detect other tab changes, preserve protected storage',async({page,context})=>{
+  await begin(page);
+  const scene=await save(page);
+  await page.reload();
+  await page.locator('#constilBegin').click();
+  await page.waitForSelector('body.constil-started');
+  await page.locator('#sessionOpen').click();
+  await page.locator('#sessionRecover').click();
+  await expect(page.locator('.session-dialog')).toBeHidden();
+  expect(await count(page)).toBe(scene.voices.length);
+  const other=await context.newPage();
+  await other.goto('/');
+  await other.evaluate(({key,scene})=>localStorage.setItem(key,JSON.stringify({...scene,name:'Another performance'})),{key:storageKey,scene});
+  await expect(page.locator('#sessionOpen')).toHaveClass(/recovery-pending/);
+  await save(page);
+  expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).name,storageKey)).toBe('Another performance');
+  await other.close();
 });
