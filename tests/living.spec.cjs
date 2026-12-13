@@ -199,3 +199,27 @@ test('experimental phrase slots capture stereo, play, interlock and stop safely'
  stable(before,await geometry(page));
  expect(errors).toEqual([]);
 });
+
+test('fixed additive waves reuse context-local tables without changing offline samples',async({page})=>{
+ await page.goto('/');
+ const result=await page.evaluate(async()=>{
+  async function render(kind,cached){
+   const a=new OfflineAudioContext(1,4096,44100);
+   const real=new Float32Array(33),imag=new Float32Array(33);
+   if(kind==='softsaw'){for(let n=1;n<33;n++)imag[n]=Math.pow(.68,n-1)/n;}
+   else{for(const [n,g] of [[1,1],[2,.52],[3,.23],[4,.20],[6,.10],[8,.06]])imag[n]=g;}
+   const wave=cached?additiveWave(a,kind):a.createPeriodicWave(real,imag,{disableNormalization:false});
+   const reuse=!cached||additiveWave(a,kind)===wave;
+   const osc=a.createOscillator();osc.frequency.value=220;osc.setPeriodicWave(wave);osc.connect(a.destination);osc.start(0);
+   return {reuse,data:(await a.startRendering()).getChannelData(0),wave};
+  }
+  const rows=[];
+  for(const kind of ['softsaw','organ']){
+   const a=await render(kind,false),b=await render(kind,true),c=await render(kind,true);
+   let max=0,peak=0;for(let i=0;i<a.data.length;i++){max=Math.max(max,Math.abs(a.data[i]-b.data[i]));peak=Math.max(peak,Math.abs(b.data[i]));}
+   rows.push({kind,max,peak,reuse:b.reuse&&c.reuse,separate:b.wave!==c.wave});
+  }
+  return rows;
+ });
+ for(const row of result){expect(row.reuse).toBe(true);expect(row.separate).toBe(true);expect(row.peak).toBeGreaterThan(0);expect(row.max).toBeLessThan(1e-6);}
+});
