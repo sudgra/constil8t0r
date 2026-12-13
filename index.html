@@ -2445,7 +2445,7 @@ function releaseSelectedClusters(){
  chosen.forEach(releaseVoice);state.selected.clear();updateCount();
  setStatus('Released '+groups.size+' cluster'+(groups.size!==1?'s':'')+' · '+chosen.length+' voices');
 }
-function releaseAll(){state.voices.forEach(releaseVoice);state.selected.clear();updateCount();updateKeyboardStatus()}
+function releaseAll(){window.__livingLoopStopAll?.();state.voices.forEach(releaseVoice);state.selected.clear();updateCount();updateKeyboardStatus()}
 function updateCount(){$('voiceCount').textContent=state.voices.length+' voices';const selectionEl=$('xySelectionStatus'),moodEl=$('gravityMood');if(selectionEl&&moodEl){const selected=state.selected.size>0;selectionEl.hidden=!selected;moodEl.hidden=selected;if(selected)selectionEl.textContent=state.selected.size+' selected · drag or release';}if($('voiceInspector'))updateWorkstation()}
 function spawnCluster(){startAudio();const total=Number($('count').value);const center=60+Math.random()*12,px=(Math.random()-.5)*.8,group=state.nextId;for(let i=0;i<total;i++){voice(clamp(center+(Math.random()-.5)*17,minMidi,maxMidi),clamp(px+(Math.random()-.5)*.65,-1,1),group)}if(state.keyboard.enabled)captureShape(false);setStatus('Cluster spawned · '+total+' voices')}
 // The mouse click sets the precise cluster centre; the individual voices
@@ -8519,6 +8519,157 @@ body[data-instrument-style=monograph] #livingMixDialog{background:#222;color:#ee
  window.__livingMixRefresh=refresh;
  wave.addEventListener('change',()=>setSpawnMix([]));random.addEventListener('change',()=>setSpawnMix([]));
  dialog.addEventListener('keydown',e=>e.stopPropagation());
+ refresh();
+})();
+</script>
+
+<style id="living-phrase-p8">
+#livingLoopLaunch,#livingLoopTouch{min-height:44px;font:inherit;white-space:normal}
+#livingLoopPanel{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:605;box-sizing:border-box;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:14px;border:1px solid #536e70;border-radius:12px;background:#18242df8;color:#d9e8e4;font:14px/1.45 system-ui,sans-serif;box-shadow:0 12px 36px #0008}
+body.living-preview #livingLoopPanel{top:calc(var(--living-header) + 8px);max-height:calc(100dvh - var(--living-header) - var(--living-bottom) - 16px)}
+#livingLoopPanel[hidden]{display:none!important}
+#livingLoopPanel header,#livingLoopPanel .loop-slot{display:flex;align-items:center;gap:6px;justify-content:space-between}
+#livingLoopPanel header strong{font-size:15px}
+#livingLoopPanel p{margin:8px 0;color:inherit;font-size:12px}
+#livingLoopPanel button{min-height:44px;min-width:44px;font:inherit;color:inherit;white-space:normal;padding:5px 8px}
+#livingLoopPanel .loop-slot{padding:5px 0;border-top:1px solid #536e7055}
+#livingLoopPanel .loop-slot span{flex:1;font-size:12px;font-variant-numeric:tabular-nums}
+#livingLoopPanel button[data-state=recording]{color:#ffb6b0;border-color:#bc7974}
+#livingLoopPanel button[data-state=playing]{color:#a7e7d2;border-color:#78ab9d}
+#livingLoopPanel label{display:flex;align-items:center;gap:8px;min-height:44px}
+#livingLoopPanel input[type=checkbox]{width:20px;height:20px}
+#livingLoopPanel button:focus-visible{outline:2px solid #d2e7dc;outline-offset:2px}
+body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:#eee;border-color:#666}
+</style>
+<script id="living-phrase-controller-p8">
+(()=>{
+ 'use strict';
+ // Experimental, page-only free-time stereo phrases. No persistent schema,
+ // overdub, clock sync or graph nodes until explicitly recording/playing.
+ const recorder=document.querySelector('.constil-recorder'),mobile=document.getElementById('mobile159');
+ if(!recorder)return;
+ const slots=Array.from({length:4},()=>({buffer:null,frames:0,source:null,gain:null}));
+ let capture=null,busyUntil=0,observed=null;
+ function frameLimit(rate){return Math.min(Math.floor(rate*12),576000)}
+ function fadeEdges(buffer,frames,rate){
+  const n=Math.min(Math.floor(rate*.008),Math.floor(frames/2));
+  for(let ch=0;ch<buffer.numberOfChannels;ch++){
+   const data=buffer.getChannelData(ch);
+   for(let i=0;i<n;i++){const a=i/Math.max(1,n-1);data[i]*=a;data[frames-1-i]*=a;}
+  }
+ }
+ const panel=document.createElement('section');panel.id='livingLoopPanel';panel.hidden=true;panel.setAttribute('aria-label','Experimental phrase loops');
+ const header=document.createElement('header'),title=document.createElement('strong');title.textContent='Phrase loops · experiment';header.append(title);panel.append(header);
+ function makeButton(text,fn,parent){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',fn);parent.append(b);return b;}
+ const close=makeButton('Close',()=>hide(true),header);close.id='livingLoopClose';
+ const description=document.createElement('p');description.textContent='Record the stereo instrument mix for up to 12 seconds (shorter at high sample rates). Stop recording, then play. Free-time, no overdub or tempo sync. Slots stay on this page only; not saved in projects or undo.';panel.append(description);
+ const rows=slots.map((_,i)=>{
+  const row=document.createElement('div');row.className='loop-slot';row.dataset.slot=String(i+1);
+  const label=document.createElement('span');row.append(label);
+  const action=makeButton('Record',()=>activate(i),row);action.id='livingLoopSlot'+(i+1);
+  const clear=makeButton('Clear',()=>{if(slots[i].source||capture?.index===i)return;slots[i].buffer=null;slots[i].frames=0;announce('Slot '+(i+1)+' cleared.');refresh()},row);clear.id='livingLoopClear'+(i+1);
+  panel.append(row);return {label,action,clear};
+ });
+ const shortcuts=document.createElement('label'),keys=document.createElement('input');keys.type='checkbox';keys.id='livingLoopKeys';shortcuts.append(keys,document.createTextNode('Enable 1–4 shortcuts (unassigned keys only)'));panel.append(shortcuts);
+ makeButton('Stop all loops',()=>{stopAll();announce('Loops stopped. Saved slots retained.');},panel).id='livingLoopStop';
+ const status=document.createElement('p');status.id='livingLoopStatus';status.setAttribute('role','status');status.textContent='Ready. Record while other loops are stopped.';panel.append(status);document.body.append(panel);
+ const launchers=[];
+ function launcher(id,parent){const b=makeButton('Phrase loops',()=>{if(panel.hidden){panel.hidden=false;close.focus({preventScroll:true});}else hide(false);refresh()},parent);b.id=id;b.setAttribute('aria-controls',panel.id);launchers.push(b);return b;}
+ launcher('livingLoopLaunch',recorder);
+ if(mobile)launcher('livingLoopTouch',mobile);
+ function hide(focus){panel.hidden=true;refresh();if(focus){const b=launchers.find(x=>x.getClientRects().length&&getComputedStyle(x).visibility==='visible');b?.focus({preventScroll:true});}}
+ function announce(text){status.textContent=text;}
+ function refresh(){
+  const playing=slots.filter(x=>x.source).length;
+  rows.forEach(({label,action,clear},i)=>{
+   const s=slots[i],rec=capture?.index===i,mode=rec?'recording':s.source?'playing':s.buffer?'ready':'empty';
+   action.dataset.state=mode;action.textContent=rec?'Finish':s.source?'Stop':s.buffer?'Play':'Record';
+   action.setAttribute('aria-label','Slot '+(i+1)+' '+action.textContent);
+   action.disabled=!!capture&&!rec||(!s.buffer&&!rec&&playing>0);
+   clear.disabled=!s.buffer||!!s.source||rec;
+   label.textContent=(i+1)+' · '+(rec?'Recording':s.buffer?(s.frames/s.buffer.sampleRate).toFixed(1)+' s':'Empty');
+  });
+  const active=capture?'REC '+(capture.index+1):playing?playing+' playing':'';
+  for(const b of launchers){b.textContent=active?'Loops · '+active:'Phrase loops';b.setAttribute('aria-expanded',String(!panel.hidden));}
+  const perform=document.querySelector('#livingNav [data-living-action=perform]');
+  if(perform){perform.textContent=active?'Perform · '+active:'Perform';perform.dataset.loopActive=String(!!active);}
+ }
+ function disconnectCapture(item){
+  item.processor.onaudioprocess=null;
+  try{item.output.disconnect(item.processor)}catch(_){}
+  try{item.processor.disconnect();item.mute.disconnect()}catch(_){}
+ }
+ function finish(keep=true){
+  if(!capture)return;const item=capture;capture=null;disconnectCapture(item);
+  if(keep&&item.frames>=Math.ceil(item.ctx.sampleRate*.25)){
+   fadeEdges(item.buffer,item.frames,item.ctx.sampleRate);
+   Object.assign(slots[item.index],{buffer:item.buffer,frames:item.frames});
+   announce('Slot '+(item.index+1)+' ready. Press Play to loop.');
+  }else announce(keep?'Phrase too short; record at least 0.25 s.':'Recording cancelled.');
+  refresh();
+ }
+ function stop(i){
+  const s=slots[i];if(!s.source)return;
+  const src=s.source,gain=s.gain,a=src.context,now=a.currentTime;
+  s.source=null;s.gain=null;busyUntil=Math.max(busyUntil,now+.03);
+  try{gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(0,now,.005);src.stop(now+.03)}catch(_){try{src.disconnect();gain.disconnect()}catch(__){}}
+ }
+ function stopAll(){if(capture)finish(false);for(let i=0;i<slots.length;i++)stop(i);refresh();}
+ window.__livingLoopStopAll=stopAll;
+ function watch(a){
+  if(observed===a)return;
+  if(observed)observed.removeEventListener('statechange',interrupted);
+  observed=a;busyUntil=0;a.addEventListener('statechange',interrupted);
+ }
+ function interrupted(){if(observed?.state!=='running'){stopAll();announce('Audio interrupted; loops stopped. Resume audio to play again.');}}
+ function record(i,a){
+  if(capture||slots.some(s=>s.source)||a.currentTime<busyUntil){announce('Stop other loops before recording.');return;}
+  if(!a.createScriptProcessor){announce('Phrase capture is not supported in this browser.');return;}
+  const output=state.performance?.filterEndGain;if(!output){announce('Audio output not ready.');return;}
+  let item=null;
+  try{
+   const max=frameLimit(a.sampleRate),buffer=a.createBuffer(2,max,a.sampleRate),processor=a.createScriptProcessor(1024,2,2),mute=a.createGain();mute.gain.value=0;
+   item={index:i,ctx:a,output,buffer,processor,mute,frames:0,max};
+   capture=item;
+   processor.onaudioprocess=e=>{
+    if(capture!==item)return;
+    const b=e.inputBuffer,n=Math.min(item.max-item.frames,b.length);
+    for(let ch=0;ch<2;ch++)item.buffer.getChannelData(ch).set(b.getChannelData(Math.min(ch,b.numberOfChannels-1)).subarray(0,n),item.frames);
+    item.frames+=n;if(item.frames>=item.max)finish();
+   };
+   output.connect(processor);processor.connect(mute);mute.connect(a.destination);
+   announce('Recording slot '+(i+1)+' · close this panel to play the field.');refresh();
+  }catch(err){if(item)disconnectCapture(item);capture=null;announce('Phrase capture failed.');refresh();console.warn('Phrase capture',err);}
+ }
+ function play(i,a){
+  if(capture){announce('Finish recording before playback.');return;}
+  const s=slots[i];let source=null,gain=null;
+  try{
+   source=a.createBufferSource();gain=a.createGain();source.buffer=s.buffer;source.loop=true;source.loopEnd=s.frames/s.buffer.sampleRate;
+   // Re-enter the existing master and safety compressor. Deliberately
+   // conservative level; master/filter/effects colour playback again.
+   gain.gain.value=0;source.connect(gain);gain.connect(state.master);
+   source.onended=()=>{try{source.disconnect();gain.disconnect()}catch(_){}if(s.source===source){s.source=null;s.gain=null;refresh();}};
+   source.start();gain.gain.setTargetAtTime(.35,a.currentTime,.01);
+   s.source=source;s.gain=gain;announce('Playing slot '+(i+1)+'.');refresh();
+  }catch(err){try{source?.disconnect();gain?.disconnect()}catch(_){}announce('Phrase playback failed.');console.warn('Phrase playback',err);}
+ }
+ function activate(i){
+  const a=state.audio,s=slots[i];if(capture?.index===i){finish();return;}if(s.source){stop(i);refresh();return;}
+  if(!a||a.state!=='running'||!state.running){announce('Start or resume instrument audio first.');return;}
+  watch(a);if(s.buffer)play(i,a);else record(i,a);
+ }
+ // Shortcuts are opt-in, do not claim customized keys, modal input or typing.
+ window.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||!document.body.classList.contains('constil-started'))return;
+  if(e.key==='Escape'&&!panel.hidden&&!document.querySelector('dialog[open],.session-dialog:not([hidden]),.shortcut-help-overlay:not([hidden]),.guide148-tip:not([hidden])')){hide(true);e.preventDefault();e.stopImmediatePropagation();return;}
+  if(!keys.checked||e.repeat||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['1','2','3','4'].includes(e.key))return;
+  if(e.target.closest?.('input,textarea,select,button,[contenteditable=true]')||document.querySelector('dialog[open],.session-dialog:not([hidden]),.shortcut-help-overlay:not([hidden]),.guide148-tip:not([hidden])'))return;
+  if(Object.values(actionShortcuts).includes(e.key)||(state.keyboard.enabled&&reservedKeys.has(e.key)))return;
+  e.preventDefault();e.stopImmediatePropagation();activate(Number(e.key)-1);
+ },true);
+ // Switching drawers hides the controls, never stops an intentional phrase.
+ new MutationObserver(()=>{if(document.body.classList.contains('living-preview')&&document.body.dataset.livingOpen!=='perform'&&!panel.hidden)hide(false)}).observe(document.body,{attributes:true,attributeFilter:['data-living-open','class']});
  refresh();
 })();
 </script>
