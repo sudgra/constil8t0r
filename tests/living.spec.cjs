@@ -15,17 +15,30 @@ function stable(a,b){
  }
 }
 async function begin(p){
- await p.goto('/');
+ const response=await p.goto('/');
+ expect(response?.status(),'Standalone entry HTTP status').toBe(200);
  await expect(p.locator('#constilBegin')).toBeVisible();
  const before=await geometry(p);
- await p.locator('#constilBegin').click();
- await expect(p.locator('body')).toHaveClass(/constil-started/,{timeout:15000});
+ const warnings=[];
+ const capture=msg=>{if(['warning','error'].includes(msg.type()))warnings.push(msg.text())};
+ p.on('console',capture);
+ try{
+  await p.locator('#constilBegin').click();
+  await expect(p.locator('body')).toHaveClass(/constil-started/,{timeout:15000});
+ }catch(err){
+  const startup=await p.evaluate(()=>({notice:document.querySelector('#audioNotice')?.textContent,begin:document.querySelector('#constilBegin')?.textContent,disabled:document.querySelector('#constilBegin')?.disabled,body:document.body.className,audio:typeof state==='undefined'?null:state.audio?.state,running:typeof state==='undefined'?null:state.running}));
+  console.log('Living startup diagnostic',JSON.stringify({startup,warnings}));
+  throw err;
+ }finally{p.off('console',capture)}
  await expect(p.locator('#livingFieldHUD')).toBeVisible();
  await expect.poll(()=>allocated(p)).toBeGreaterThan(0);
  stable(before,await geometry(p));
  return before;
 }
 test('Living entry, contextual controls, real spawn, and Studio return',async({page})=>{
+ // Five hover/pin/close sequences plus real spawn and two view transitions.
+ // Keep individual locator assertions unchanged; allow the full scenario more time.
+ test.setTimeout(60000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const before=await begin(page),initial=await allocated(page);
  for(const key of ['create','harmony','motion','sound','perform']){
