@@ -130,3 +130,59 @@ test('Living keyboard drawer entry, focus and return without spawning',async({pa
  expect(await allocated(page)).toBe(initial);
  expect(errors).toEqual([]);
 });
+
+
+test('experimental phrase slots capture stereo, play, interlock and stop safely',async({page,browserName})=>{
+ test.skip(browserName!=='chromium','Initial audio capture diagnostic on Chromium; native Safari and Firefox phrase capture remain unverified');
+ test.setTimeout(60000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const before=await begin(page),initial=await allocated(page);
+ await action(page,'perform').click();
+ await page.locator('#livingLoopLaunch').click();
+ const panel=page.locator('#livingLoopPanel'),slot=page.locator('#livingLoopSlot1');
+ await expect(panel).toBeVisible();
+ stable(before,await geometry(page));
+ // Observe the actual AudioBufferSource created for playback, not a fake graph.
+ await page.evaluate(()=>{
+  const a=state.audio,original=a.createBufferSource.bind(a);
+  a.createBufferSource=()=>{const node=original();window.__phraseTestSource=node;return node;};
+ });
+ await slot.click();await expect(slot).toHaveAttribute('data-state','recording');
+ await expect(page.locator('#livingLoopSlot2')).toBeDisabled();
+ await expect(action(page,'perform')).toHaveAttribute('data-loop-active','true');
+ await page.locator('#livingLoopClose').click();
+ await expect(panel).toBeHidden();
+ await expect(action(page,'perform')).toHaveAttribute('aria-label',/REC 1/);
+ // Audio-clock wait rather than assuming real-time playback on CI.
+ const started=await page.evaluate(()=>state.audio.currentTime);
+ await expect.poll(()=>page.evaluate(()=>state.audio.currentTime),{timeout:25000}).toBeGreaterThan(started+1);
+ // The capture processor may lag the audio clock; allow its own frame count.
+ await page.locator('#livingLoopLaunch').click();
+ await expect.poll(()=>panel.locator('[data-slot="1"] span').textContent(),{timeout:10000}).toMatch(/REC [1-9]|REC 0\.[5-9]/);
+ await slot.click();await expect(slot).toHaveAttribute('data-state','ready');
+ await slot.click();await expect(slot).toHaveAttribute('data-state','playing');
+ const audio=await page.evaluate(()=>{
+  const src=window.__phraseTestSource,b=src.buffer,n=Math.floor(src.loopEnd*b.sampleRate);
+  let peak=0;for(let ch=0;ch<b.numberOfChannels;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)peak=Math.max(peak,Math.abs(d[i]));}
+  return {loop:src.loop,channels:b.numberOfChannels,frames:n,capacity:b.length,rate:b.sampleRate,peak,first:b.getChannelData(0)[0],last:b.getChannelData(0)[n-1]};
+ });
+ console.log('PHRASE_CI',JSON.stringify(audio));
+ expect(audio.loop).toBe(true);expect(audio.channels).toBe(2);expect(audio.frames).toBeGreaterThanOrEqual(audio.rate*.25);
+ expect(audio.capacity).toBeLessThanOrEqual(576000);expect(audio.peak).toBeGreaterThan(0);expect(audio.first).toBe(0);expect(audio.last).toBe(0);
+ await expect(page.locator('#livingLoopSlot2')).toBeDisabled();
+ await expect(page.locator('#livingLoopClear1')).toBeDisabled();
+ expect(await allocated(page)).toBe(initial);
+ await action(page,'release').click();
+ await expect(slot).toHaveAttribute('data-state','ready');
+ await expect(action(page,'perform')).toHaveAttribute('data-loop-active','false');
+ await expect.poll(()=>page.evaluate(()=>state.voices.filter(v=>!v.dead&&!v.releaseAt).length)).toBe(0);
+ await page.locator('#livingLoopKeys').check();
+ await page.locator('#livingLoopClose').click();
+ await page.keyboard.press('1');await expect(slot).toHaveAttribute('data-state','playing');
+ await page.keyboard.press('1');await expect(slot).toHaveAttribute('data-state','ready');
+ await page.locator('#livingLoopLaunch').click();
+ await page.locator('#livingLoopClear1').click();
+ await expect(slot).toHaveAttribute('data-state','empty');
+ stable(before,await geometry(page));
+ expect(errors).toEqual([]);
+});
