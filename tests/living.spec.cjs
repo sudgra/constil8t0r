@@ -139,7 +139,8 @@ test('experimental phrase slots capture stereo, play, interlock and stop safely'
  const before=await begin(page),initial=await allocated(page);
  await action(page,'perform').click();
  await page.locator('#livingLoopLaunch').click();
- const panel=page.locator('#livingLoopPanel'),slot=page.locator('#livingLoopSlot1');
+ const panel=page.locator('#livingLoopPanel'),slot=page.locator('#livingLoopSlot1'),wav=page.locator('#livingLoopWav1');
+ await expect(wav).toBeDisabled();
  await expect(panel).toBeVisible();
  stable(before,await geometry(page));
  // Observe the actual AudioBufferSource created for playback, not a fake graph.
@@ -148,6 +149,7 @@ test('experimental phrase slots capture stereo, play, interlock and stop safely'
   a.createBufferSource=()=>{const node=original();window.__phraseTestSource=node;return node;};
  });
  await slot.click();await expect(slot).toHaveAttribute('data-state','recording');
+ await expect(wav).toBeDisabled();
  await expect(page.locator('#livingLoopSlot2')).toBeDisabled();
  await expect(action(page,'perform')).toHaveAttribute('data-loop-active','true');
  await page.locator('#livingLoopClose').click();
@@ -160,7 +162,14 @@ test('experimental phrase slots capture stereo, play, interlock and stop safely'
  await page.locator('#livingLoopLaunch').click();
  await expect.poll(()=>panel.locator('[data-slot="1"] span').textContent(),{timeout:10000}).toMatch(/REC [1-9]|REC 0\.[5-9]/);
  await slot.click();await expect(slot).toHaveAttribute('data-state','ready');
- await slot.click();await expect(slot).toHaveAttribute('data-state','playing');
+ await expect(wav).toBeEnabled();
+ const downloadPromise=page.waitForEvent('download');await wav.click();const download=await downloadPromise;
+ expect(download.suggestedFilename()).toMatch(/^constil8tor-phrase-1-\d+\.wav$/);
+ const pcm=await fs.readFile(await download.path());
+ expect(pcm.toString('ascii',0,4)).toBe('RIFF');expect(pcm.toString('ascii',8,12)).toBe('WAVE');expect(pcm.toString('ascii',36,40)).toBe('data');
+ expect(pcm.readUInt16LE(20)).toBe(1);expect(pcm.readUInt16LE(22)).toBe(2);expect(pcm.readUInt16LE(34)).toBe(16);
+ expect(pcm.readUInt32LE(4)).toBe(pcm.length-8);expect(pcm.readUInt32LE(40)).toBe(pcm.length-44);
+ await slot.click();await expect(slot).toHaveAttribute('data-state','playing');await expect(wav).toBeDisabled();
  const audio=await page.evaluate(()=>{
   const src=window.__phraseTestSource,b=src.buffer,n=Math.round(src.loopEnd*b.sampleRate);
   let peak=0;for(let ch=0;ch<b.numberOfChannels;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)peak=Math.max(peak,Math.abs(d[i]));}
@@ -169,6 +178,9 @@ test('experimental phrase slots capture stereo, play, interlock and stop safely'
  console.log('PHRASE_CI',JSON.stringify(audio));
  expect(audio.loop).toBe(true);expect(audio.channels).toBe(2);expect(audio.frames).toBeGreaterThanOrEqual(audio.rate*.25);
  expect(audio.capacity).toBeLessThanOrEqual(576000);expect(audio.peak).toBeGreaterThan(0);expect(audio.first).toBe(0);expect(audio.last).toBe(0);
+ expect(pcm.readUInt32LE(24)).toBe(audio.rate);expect(pcm.length).toBe(44+audio.frames*4);
+ const samples=await page.evaluate(()=>{const b=window.__phraseTestSource.buffer,n=Math.round(window.__phraseTestSource.loopEnd*b.sampleRate);return [0,Math.floor(n/3),Math.floor(n/2),n-1].map(i=>[i,b.getChannelData(0)[i],b.getChannelData(1)[i]]);});
+ for(const [i,l,r] of samples){expect(pcm.readInt16LE(44+4*i)).toBe(Math.round(Math.max(-1,Math.min(1,l))*32767)||0);expect(pcm.readInt16LE(46+4*i)).toBe(Math.round(Math.max(-1,Math.min(1,r))*32767)||0);}
  await expect(page.locator('#livingLoopSlot2')).toBeDisabled();
  await expect(page.locator('#livingLoopClear1')).toBeDisabled();
  expect(await allocated(page)).toBe(initial);
@@ -183,6 +195,7 @@ test('experimental phrase slots capture stereo, play, interlock and stop safely'
  await page.locator('#livingLoopLaunch').click();
  await page.locator('#livingLoopClear1').click();
  await expect(slot).toHaveAttribute('data-state','empty');
+ await expect(wav).toBeDisabled();
  stable(before,await geometry(page));
  expect(errors).toEqual([]);
 });
