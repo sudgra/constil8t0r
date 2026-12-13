@@ -91,6 +91,14 @@ for(const [name,width,height] of [['tablet',820,1180],['phone',390,844],['landsc
     stable(before,await geometry(p));
     await b.tap();await expect(b).toHaveAttribute('aria-expanded','false');
    }
+   // Phrase inspector replaces Perform, and its close returns to the edge.
+   await action(p,'perform').tap();
+   await p.locator('#livingLoopTouch').tap();
+   await expect(p.locator('#livingLoopPanel')).toBeVisible();
+   await expect(action(p,'perform')).toHaveAttribute('aria-expanded','false');
+   stable(before,await geometry(p));
+   await p.locator('#livingLoopClose').tap();
+   await expect(p.locator('#livingLoopPanel')).toBeHidden();
    expect(await allocated(p)).toBe(initial);
    await action(p,'project').tap();await expect(p.locator('#sessionExport')).toBeVisible();
    await p.locator('#sessionClose').tap();
