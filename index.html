@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.209 β</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.210 β</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -9278,6 +9278,7 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
   node.before(marker);borrowed.set(node,marker);parent.append(node);
  }
  function restore(){
+  clearEdgeSections();
   for(const [node,marker] of borrowed){
    if(node.matches('#xySpawnPicker,#xyConstellationPicker'))node.hidden=true;
    marker.replaceWith(node);
@@ -9301,13 +9302,41 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
    borrow('#transportSteps');borrow('#inlineStepEditor');borrow('.studio-sequence-macros');
   }
  }
+ const edgeTitles=new Map(),edgeSections=new Map(),edgeRemember=new Map();
+ function clearEdgeSections(){
+  for(const [el,title] of edgeTitles)el.setAttribute('title',title);
+  edgeTitles.clear();
+  edgeSections.cleanup?.();edgeSections.cleanup=null;
+  for(const [group,button] of edgeSections){button.remove();delete group.dataset.edgeSectionKey;group.classList.remove('edge-section-folded','edge-section');}
+  edgeSections.clear();
+ }
+ function setupEdgeSections(){
+  const rail=content.querySelector('.performance-rail');if(!rail)return;
+  for(const el of rail.querySelectorAll('[title]')){edgeTitles.set(el,el.title);el.removeAttribute('title');}
+  const groups=[...rail.querySelectorAll(':scope > .rail-group')];
+  for(const [i,group] of groups.entries()){
+   const heading=group.querySelector('.rail-title');
+   const name=heading?.childNodes[0]?.textContent.trim()||heading?.textContent.trim()||'Controls';
+   const key=open+':'+i;
+   const button=document.createElement('button');button.type='button';button.className='edge-section-toggle';button.textContent=name;button.setAttribute('aria-expanded','false');
+   group.prepend(button);group.classList.add('edge-section');edgeSections.set(group,button);
+   const set=expanded=>{group.classList.toggle('edge-section-folded',!expanded);button.setAttribute('aria-expanded',String(expanded));};
+   set(false);
+   button.onclick=()=>{const expand=button.getAttribute('aria-expanded')!=='true';for(const [other,b] of edgeSections){other.classList.add('edge-section-folded');b.setAttribute('aria-expanded','false');}set(expand);if(expand)edgeRemember.set(open,key);else edgeRemember.delete(open);content.scrollTop=0;};
+   group.dataset.edgeSectionKey=key;
+  }
+  const reveal=()=>{const visible=groups.filter(g=>!g.classList.contains('page-inactive'));const first=visible.find(g=>g.dataset.edgeSectionKey===edgeRemember.get(open))||visible[0];for(const [g,b] of edgeSections){g.classList.toggle('edge-section-folded',g!==first);b.setAttribute('aria-expanded',String(g===first));}content.scrollTop=0;};
+  reveal();
+  // Delegated listener is removed with the temporary inspector session.
+  const nav=rail.querySelector('.rail-pages');if(nav){const listener=()=>reveal();nav.addEventListener('click',listener);edgeSections.cleanup=()=>nav.removeEventListener('click',listener);}
+ }
  function render(){
   restore();inspector.hidden=!open;
   if(!open)return;
   back.hidden=!detail||isEdge(open);
   inspector.querySelector('strong').textContent=detail||open[0].toUpperCase()+open.slice(1);
   if(detail==='Grain field')borrow('.proximity-panel');
-  else if(isEdge(open)){borrow('.performance-rail.'+(open==='edgeFX'?'right':'left'));}
+  else if(isEdge(open)){borrow('.performance-rail.'+(open==='edgeFX'?'right':'left'));setupEdgeSections();}
   else if(detail)borrow('#panel-'+detail.toLowerCase());
   else if(open==='perform'){dockPerformance(true);borrow('#livingPerformance')}
   else if(open==='harmony')harmony();
@@ -11959,4 +11988,22 @@ html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) :is(label,output
 html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .rail-group.page-inactive{display:none!important}
 
 html body[data-instrument-style=monograph].living-preview #livingInspector:is(.edgeFX,.edgeTone){background:rgba(23,24,25,.95)!important;--edge-control:#303233;--edge-line:#6668;--edge-accent:#ccc;--edge-ink:#ddd;--edge-muted:#aaa}
+</style><style id="v6210-compact-edge">
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone){width:min(288px,calc(100vw - 32px))!important;max-height:min(570px,var(--fx-space,65dvh))!important;padding:0 10px 8px!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) #inspectContent{scrollbar-width:thin!important;scrollbar-color:#62777a55 transparent!important;overscroll-behavior:contain;touch-action:pan-y}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .rail-group:not(.page-inactive){padding:5px 1px!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .rail-group.edge-section-folded>:not(.edge-section-toggle){display:none!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .rail-group.edge-section>.rail-title{display:none!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .edge-section-toggle{display:flex!important;align-items:center;justify-content:space-between;width:100%!important;min-height:29px!important;padding:5px 7px!important;text-align:left;background:transparent!important;border:0!important;color:var(--edge-muted)!important;font:600 10px/1.3 system-ui!important;letter-spacing:.06em;text-transform:uppercase}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .edge-section-toggle::after{content:'+';font-size:15px;line-height:1;color:var(--edge-accent)}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .edge-section-toggle[aria-expanded=true]::after{content:'−'}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .rail-pages{padding:6px 0!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .rail-pages button{min-height:28px!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .fx-console .fx-fader{min-height:29px!important;padding:4px 8px!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .fx-console{gap:4px!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .wave-console button[data-main-wave]{min-height:42px!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .wave-modes button{min-height:26px!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) :is(.spread-field,.release-field){margin-top:5px;gap:3px}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .performance-rail :is(p.tiny,div.tiny,span.hint,.gravity-hint,.panelcall):not(:has(input,button,select,a,output)){display:none!important}
+body.living-preview:is([data-living-open=edgeFX],[data-living-open=edgeTone]) :is(.constil-tip,.quiet175-tip,#toolHint){visibility:hidden!important;opacity:0!important}
 </style></body></html>
