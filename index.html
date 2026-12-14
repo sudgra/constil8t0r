@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.220 β</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.221 β</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -10639,8 +10639,7 @@ function renderClipTexture(channels,rate,amount){
  // The real transport remains an AudioBufferSource, even in reverse.
  const morph=document.createElement('label');
  morph.id='textureControl';
- morph.innerHTML='<span>Loop morph</span><input type="range" min="0" max="100" value="0" aria-label="Granular loop morph"><output>Standard</output>';
- morph.title='Experimental · Standard to granular playback for all four audio loops. Original WAV files stay intact.';
+ morph.innerHTML='<span>Loop Morph</span><input type="range" min="0" max="100" value="0" aria-label="Granular loop morph"><output>0%</output>';
  audioBank.prepend(morph);
  const amount=morph.querySelector('input'),meter=morph.querySelector('output');
  let job=null,debounce=0;
@@ -10648,7 +10647,8 @@ function renderClipTexture(channels,rate,amount){
  function applyTexture(){
   clearTimeout(debounce);stopTextureJob();
   const depth=Number(amount.value)/100;
-  meter.value=depth?amount.value+'%':'Standard';
+  meter.value=amount.value+'%';
+  amount.style.setProperty('--loop-morph-fill',amount.value+'%');
   const queue=[];
   for(const [i,s] of slots.entries()){
    if(!s.buffer)continue;
@@ -10691,6 +10691,7 @@ function renderClipTexture(channels,rate,amount){
   }catch(_){fallback()}
  }
  amount.oninput=()=>{
+  amount.style.setProperty('--loop-morph-fill',amount.value+'%');
   stopTextureJob();clearTimeout(debounce);
   if(!Number(amount.value)){applyTexture();return}
   meter.value=amount.value+'%';debounce=setTimeout(applyTexture,90);
@@ -12142,4 +12143,15 @@ html body.living-preview #livingInspector .quick-links{grid-template-columns:rep
 html body.living-preview #livingInspector .quick-links button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;font-size:11px!important;text-align:left!important;padding:7px 9px!important;min-height:34px!important}
 html body.living-preview #livingInspector .quick-links button::before{flex:0 0 18px;font-size:16px!important;text-align:center}
 html body.living-preview #livingInspector .quick-links button::after{display:none!important}
-</style><style id="v6218-looper-navigation">#livingLoopMinimize{font-size:21px!important;min-width:32px!important}#loopMonitor header button{white-space:nowrap}body:not([data-living-phrase-open]) #loopMonitor:not([hidden]){visibility:visible}</style><style id="v6220-morph-orb-visual-fix">/* Keep the draggable orb centered: only its inner star pattern responds to scroll. */.morph-orb{rotate:none!important}.morph-orb::after{rotate:var(--morph-scroll-angle,0deg);transition:rotate .22s ease-out}body.living-preview #playTools{z-index:155!important}body #fieldContext{z-index:180!important}@media(prefers-reduced-motion:reduce){.morph-orb::after{transition:none!important}}</style></body></html>
+</style><style id="v6218-looper-navigation">#livingLoopMinimize{font-size:21px!important;min-width:32px!important}#loopMonitor header button{white-space:nowrap}body:not([data-living-phrase-open]) #loopMonitor:not([hidden]){visibility:visible}</style><style id="v6220-morph-orb-visual-fix">/* Keep the draggable orb centered: only its inner star pattern responds to scroll. */.morph-orb{rotate:none!important}.morph-orb::after{rotate:var(--morph-scroll-angle,0deg);transition:rotate .22s ease-out}body.living-preview #playTools{z-index:155!important}body #fieldContext{z-index:180!important}@media(prefers-reduced-motion:reduce){.morph-orb::after{transition:none!important}}</style><style id="v6221-loop-morph-fader">
+html body #textureControl{grid-template-columns:max-content minmax(0,1fr) 44px;gap:12px;padding:8px 10px;border:1px solid rgba(123,203,186,.22);border-radius:8px;background:var(--inset,#14242b);align-items:center}
+html body #textureControl>span{font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;color:var(--accent,#9de6d1)}
+html body #textureControl>output{font-size:12px;color:var(--accent,#9de6d1)}
+html body #textureControl>input[type=range]{appearance:none!important;-webkit-appearance:none!important;min-height:32px;height:32px;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;cursor:ew-resize}
+html body #textureControl>input::-webkit-slider-runnable-track{height:6px;border-radius:8px;border:1px solid #78cdbd55;background:linear-gradient(to right,#73c9b5 0%,#a2e8d5 var(--loop-morph-fill,0%),#263c43 var(--loop-morph-fill,0%),#263c43 100%)}
+html body #textureControl>input::-moz-range-track{height:6px;border-radius:8px;border:1px solid #78cdbd55;background:#263c43}
+html body #textureControl>input::-moz-range-progress{height:6px;border-radius:8px;background:#8adbc4}
+html body #textureControl>input::-webkit-slider-thumb{-webkit-appearance:none!important;width:13px;height:20px;margin-top:-8px;border-radius:4px;border:1px solid #b6f0df;background:#8adbc4;box-shadow:0 0 9px #79d8be55}
+html body #textureControl>input::-moz-range-thumb{width:11px;height:18px;border-radius:4px;border:1px solid #b6f0df;background:#8adbc4;box-shadow:0 0 9px #79d8be55}
+html body #textureControl>input:focus-visible{outline:1px solid #8adbc4;outline-offset:2px}
+</style></body></html>
