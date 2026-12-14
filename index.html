@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.215 β</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.216 β</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -9815,7 +9815,7 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
  window.addEventListener('resize',alignKeys);
 
  // One suggestion at a time, based only on what the player has actually tried.
- const seen=new Set(),hints=['select','shapes','keys','gravity','harmony','cluster','freeze','release','sound','loops'];
+ const seen=new Set(),hints=['select','shapes','keys','harmony','cluster','freeze','release','sound','loops'];
  let placed=false,beforePlacement=0,suggestion=null,timer;
  const targetsForHint=k=>k==='keys'?keysButton:k==='gravity'?document.querySelector('.gravity-wheel'):k==='loops'?$('directLoops'):actions.querySelector('[data-play="'+k+'"]')||buttons.get(k);
  function hint(){
@@ -11100,7 +11100,7 @@ body #livingInspector .wave-console button[data-main-wave] .osc-glyph{max-height
 @media(max-width:900px){#playTools [data-play=shapes] svg{display:none}}
 #playTools [data-play=keys]{color:#aee6dc}
 #playTools [data-play=release]{grid-column:auto}
-body.living-preview .discover{outline:1px solid #97e4d4!important;outline-offset:1px;box-shadow:0 0 14px #9bf7eb45!important}
+body.living-preview .discover:not(.gravity-wheel){outline:1px solid #97e4d4!important;outline-offset:1px;box-shadow:0 0 14px #9bf7eb45!important}
 @media(prefers-reduced-motion:no-preference){body.living-preview .discover{animation:discover197 1.55s ease-in-out 2!important}@keyframes discover197{50%{outline-color:transparent;box-shadow:none}}}
 @media(min-width:761px){
  body.living-preview #livingNav{bottom:max(7px,env(safe-area-inset-bottom))!important;gap:9px}
@@ -12112,4 +12112,4 @@ html body.living-preview #livingInspector .quick-links button:nth-child(4n)::aft
 #fieldKeys #adsrSculpture{transform-origin:bottom center}
 #fieldKeys .keys{flex-shrink:0!important}
 #fieldKeys,#livingInspector,#livingLoopPanel,#loopMonitor{overflow-anchor:none}
-</style></body></html>
+</style><style id="v6216-gravity-discovery">body.living-preview .gravity-wheel.discover{outline:none!important;box-shadow:none!important;animation:none!important}</style></body></html>
