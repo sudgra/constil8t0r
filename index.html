@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.218 β</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.219 β</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -7714,8 +7714,20 @@ main:fullscreen .stage{margin-bottom:0!important}
  state.proximityLive={x:m.x,y:m.y};
  window.__constilMorphRefresh=sync;
  g('performanceMorphToggle')?.addEventListener('click',()=>{m.enabled=!m.enabled;panel.hidden=!m.enabled;if(!m.enabled)latch=false;sync()});
- btn.onclick=e=>{m.enabled=!m.enabled;if(!m.enabled){latch=false;panel.hidden=true;}else{panel.hidden=false;}sync()};
+ btn.onclick=e=>{m.enabled=!m.enabled;if(!m.enabled){latch=false;panel.hidden=true;}else{panel.hidden=!document.body.classList.contains('living-preview');}sync()};
  btn.addEventListener('contextmenu',e=>{e.preventDefault();if(!m.enabled)m.enabled=true;panel.hidden=!panel.hidden;sync()});
+ let textureRotation=0,textureWheel=0;
+ orb.addEventListener('wheel',e=>{
+  if(!m.enabled||e.ctrlKey)return;
+  e.preventDefault();e.stopPropagation();
+  textureWheel+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?120:1);
+  const steps=Math.trunc(textureWheel/24);if(!steps)return;textureWheel-=steps*24;
+  const control=g('morphCharacter');
+  const next=Math.max(0,Math.min(100,Number(control.value)-steps*2));
+  if(next===Number(control.value))return;
+  textureRotation-=steps*8;orb.style.setProperty('--morph-scroll-angle',textureRotation+'deg');
+  control.value=String(next);control.dispatchEvent(new Event('input',{bubbles:true}));
+ },{passive:false});
  orb.addEventListener('dblclick',e=>{e.preventDefault();e.stopPropagation();panel.hidden=!panel.hidden});
  panel.querySelector('.prox-close').onclick=()=>panel.hidden=true;
  g('morphLatch').addEventListener('change',e=>{latch=e.target.checked;if(latch){m.enabled=true;m.drift=false;panel.hidden=false}sync()});
@@ -9617,6 +9629,10 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
   launcher.addEventListener('click',e=>{if(held&&e.detail){held=false;e.preventDefault();e.stopImmediatePropagation()}},true);
  }
  studioMenu.onclick=menuButton.onclick=()=>{const r=menuKey().getBoundingClientRect();context.hidden?menuAt(r.x-110,r.y-64):dismissMenu()};
+ document.addEventListener('contextmenu',e=>{
+  if(!e.target.closest?.('.morph-orb')||!state.morph.enabled||!previewReady())return;
+  e.preventDefault();e.stopPropagation();menuAt(e.clientX,e.clientY);
+ },true);
  sky.addEventListener('contextmenu',e=>{
   if(!previewReady())return;
   e.preventDefault();if(e.pointerType==='touch'||spawnPreview.gesture)return;
@@ -12126,4 +12142,4 @@ html body.living-preview #livingInspector .quick-links{grid-template-columns:rep
 html body.living-preview #livingInspector .quick-links button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;font-size:11px!important;text-align:left!important;padding:7px 9px!important;min-height:34px!important}
 html body.living-preview #livingInspector .quick-links button::before{flex:0 0 18px;font-size:16px!important;text-align:center}
 html body.living-preview #livingInspector .quick-links button::after{display:none!important}
-</style><style id="v6218-looper-navigation">#livingLoopMinimize{font-size:21px!important;min-width:32px!important}#loopMonitor header button{white-space:nowrap}body:not([data-living-phrase-open]) #loopMonitor:not([hidden]){visibility:visible}</style></body></html>
+</style><style id="v6218-looper-navigation">#livingLoopMinimize{font-size:21px!important;min-width:32px!important}#loopMonitor header button{white-space:nowrap}body:not([data-living-phrase-open]) #loopMonitor:not([hidden]){visibility:visible}</style><style id="v6219-morph-interaction">.morph-orb{rotate:var(--morph-scroll-angle,0deg);transition:rotate .22s ease-out}body.living-preview #playTools{z-index:155!important}body #fieldContext{z-index:180!important}@media(prefers-reduced-motion:reduce){.morph-orb{transition:none!important}}</style></body></html>
