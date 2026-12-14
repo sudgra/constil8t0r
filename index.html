@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.216 β</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.217 β</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -3689,6 +3689,7 @@ const phraseBank=(()=>{
   next=start+item.beats*beat();step=(step+1)%list.length;
  }
  function press(i){
+  if(!window.constilGesturesEnabled)return;
   if(!document.body.classList.contains('constil-started')||!state.running)return;
   if(state.keyboard.record){hint.textContent='Finish chord recording first';return}
   if(slot===i&&!recording){stop();return}
@@ -3918,8 +3919,8 @@ function pauseSequence(){
  updateKeyboardStatus();
 }
 function toggleSequence(){phraseBank.stop();
- const k=state.keyboard;if(k.playing){if(k.paused)pauseSequence();else stopSequence();return}
- if(!k.sequence.length){setStatus('Add or record chords first');return}
+ const k=state.keyboard;if(k.playing){stopSequence();return}
+ if(!k.sequence.length){ensureStarterSequence();if(!k.sequence.length){setStatus('Add or record chords first');return}}
  if(!k.enabled)setKeyboardEnabled(true);
  k.playing=true;k.paused=false;k.pausedElapsed=0;k.stepIndex=0;sequenceAdvance();
 }
@@ -4176,6 +4177,8 @@ function requestTemplate(key,play=false){
 }
 $('loadPreset').onclick=()=>requestTemplate($('progressionPreset').value);
 $('presetRoot').title='Tonic for the next template load · current steps stay unchanged';
+let starterSequenceConsidered=false;
+function ensureStarterSequence(){if(starterSequenceConsidered)return;starterSequenceConsidered=true;if(!state.keyboard.sequence.length&&!state.keyboard.record)requestTemplate('epic');}
 function loadTemplate(key,root){const t=progressionTemplates[key],k=state.keyboard;stopSequence();k.record=false;k.recordHeld.clear();state.transport.editor=-1;$('inlineStepEditor').hidden=true;k.sequence=t.degrees.map((d,i)=>({root:(root+d)%12,quality:t.qualities[i]}));if(k.reverseVisual)k.sequence.reverse();k.stepIndex=0;updateKeyboardStatus();$('templateDescription').textContent=t.description+' · loaded '+k.sequence.length+' steps. Press Play loop.';setStatus(t.name+' progression loaded')};
 $('progressionPreset').onchange=()=>{$('templateDescription').textContent=progressionTemplates[$('progressionPreset').value].description};
 $('addStep').onclick=()=>{recordStep({root:state.root,quality:state.quality});setStatus('Added '+NOTES[state.root]+' '+state.quality+' to progression')};
@@ -5036,7 +5039,7 @@ try{const saved=JSON.parse(localStorage.getItem('constil8t0r.shortcuts')||'null'
 if(actionShortcuts.keys==='alt+k'&&!Object.entries(actionShortcuts).some(([a,k])=>a!=='keys'&&k==='m'))actionShortcuts.keys='m';
 if(!Object.entries(actionShortcuts).some(([a,k])=>a!=='releaseAll'&&k==='alt+r'))actionShortcuts.releaseAll='alt+r';
 window.__constilQuickShortcut=id=>{const action=id==='all'?'releaseAll':id;const key=actionShortcuts[action];return key?key==='space'?'Space':key.replace('alt+','Alt + ').replace(/([a-z])$/,x=>x.toUpperCase()):'';};
-const shortcutActions=[...[0,1,2,3].map(i=>["phrase"+i,"Gesture "+(i+1)]),['release','Release selected'],['reshuffle','Reshuffle'],['scatter','Scatter pitches'],['freeze','Freeze'],['select','Select tool'],['spawn','Spawn tool'],['deleteTool','Delete tool (click a voice)'],['all','Select all'],['releaseAll','Release All'],['keys','Show or hide keyboard'],['morph','Granular field'],['one','Single voice'],['cluster','Cluster'],['constellation','Constellation shapes'],['thin','Thin clusters'],['gravity','Gravity'],['harmony','Harmony'],['envelope','Envelope'],['input','Microphone input'],['fx','Effects'],['help','Help'],['view','Focus / Studio'],['size','Expand canvas'],['fullscreen','Fullscreen'],['visual','Visual detail'],['project','Project']];
+const shortcutActions=[['release','Release selected'],['reshuffle','Reshuffle'],['scatter','Scatter pitches'],['freeze','Freeze'],['select','Select tool'],['spawn','Spawn tool'],['deleteTool','Delete tool (click a voice)'],['all','Select all'],['releaseAll','Release All'],['keys','Show or hide keyboard'],['morph','Granular field'],['one','Single voice'],['cluster','Cluster'],['constellation','Constellation shapes'],['thin','Thin clusters'],['gravity','Gravity'],['harmony','Harmony'],['envelope','Envelope'],['input','Microphone input'],['fx','Effects'],['help','Help'],['view','Focus / Studio'],['size','Expand canvas'],['fullscreen','Fullscreen'],['visual','Visual detail'],['project','Project']];
 const shortcutTargets={...Object.fromEntries([0,1,2,3].map(i=>['phrase'+i,()=>phraseBank.press(i)])),release:()=>releaseSelected(),reshuffle:()=>reshuffle(),scatter:()=>scatterPitches(),freeze:()=>toggleFreeze(),select:()=>setXYTool('select'),spawn:()=>setXYTool('spawn'),deleteTool:()=>setXYTool('delete'),all:()=>{$('xySelectAll').click()},releaseAll:()=>{const button=document.querySelector('[data-quick="all"]');if(button){button.click();}else{releaseAll();}},keys:()=>document.getElementById('fieldKeysLaunch')?.click(),...Object.fromEntries(['morph','one','cluster','constellation','thin','gravity','harmony','envelope','input','fx','help'].map(id=>[id,()=>document.querySelector('[data-quick="'+id+'"]')?.click()])),view:()=>document.querySelector('[data-view-id="betaFocusToggle"]')?.click(),size:()=>document.querySelector('[data-view-id="xySizeToggle"]')?.click(),fullscreen:()=>document.querySelector('[data-view-id="xyFullscreenToggle"]')?.click(),visual:()=>$('visualQuiet')?.click(),project:()=>$('sessionOpen')?.click()};
 // Compact, live shortcut legends: respect users' custom Mapping choices.
 function setProjectLabel(button){
@@ -9295,6 +9298,7 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
   }
   if(section==='Chord')borrow('.studio-chord-column .section');
   else{
+   ensureStarterSequence();
    borrow('.studio-seq-column .section');
    borrow('.transport-console');
    for(const id of ['#harmonyQuickPause','#harmonyQuickStop'])borrow(id,content.querySelector('.transport-console'));
@@ -10126,7 +10130,7 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
   fold.setAttribute('aria-label',on?'Expand deck':'Collapse deck');
   syncScopes();
  }
- const close=makeButton('Clips',()=>hide(true),header);close.id='livingLoopClose';close.title='Close mixer and return to Clips';
+ const close=makeButton('×',()=>hide(true),header);close.id='livingLoopClose';close.title='Close mixer';close.setAttribute('aria-label','Close mixer');
  const description=document.createElement('p');description.textContent='Only live sound is captured. Up to 12 s · session only.';panel.append(description);
   // Each channel uses the live filter curve, with its own position and sweep.
  function filterStrip(s,i,row){
@@ -10199,7 +10203,7 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
  shortcuts.append(keys,document.createTextNode('1–4 audio · hold 3 s to clear'));shortcuts.title='Turn off for gesture shortcuts. Custom mappings take priority.';panel.append(shortcuts);
  makeButton('Stop all loops',()=>{stopAll();announce('Loops stopped. Saved slots retained.');},panel).id='livingLoopStop';
  const status=document.createElement('p');status.id='livingLoopStatus';status.setAttribute('role','status');status.textContent='Stop playback to export WAVs.';panel.append(status);document.body.append(panel);
- const gestures=phraseBank.strip;
+ const gestures=phraseBank.strip;gestures.hidden=true;
  gestures.querySelector('.rail-title').textContent='Gestures';
  const bankTabs=document.createElement('div');bankTabs.className='inspectTabs';
  const audioBank=document.createElement('div');audioBank.id='audioDeck';
@@ -10405,6 +10409,7 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
 
  const audioTab=makeButton('Audio',()=>bank(false),bankTabs),gestureTab=makeButton('Gestures',()=>bank(true),bankTabs);
  function bank(showGestures){
+  showGestures=false;
   audioBank.hidden=showGestures;
   panel.classList.toggle('showGestures',showGestures);
   audioTab.setAttribute('aria-pressed',String(!showGestures));
@@ -10415,6 +10420,7 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
 
 
  function locateGestures(){
+  gestures.hidden=true;
   if(!panel.hidden||document.body.classList.contains('living-preview'))mix.before(gestures);
   else if(matchMedia('(pointer:coarse)').matches)$('touchPalette').append(gestures);
   else document.querySelector('.rail-perform').before(gestures);
@@ -12107,9 +12113,16 @@ html body.living-preview #livingInspector .quick-links button::before{content:at
 html body.living-preview #livingInspector .quick-links button:is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);z-index:8;background:#18262c;color:#d5e0df;font:10px/1.3 system-ui;padding:4px 6px;border-radius:5px;white-space:nowrap;pointer-events:none}
 html body.living-preview #livingInspector .quick-links button:first-child::after{left:0;transform:none}
 html body.living-preview #livingInspector .quick-links button:nth-child(4n)::after{left:auto;right:0;transform:none}
-</style><script id="v6214-shortcut-icons">(()=>{const glyphs={Keyboard:'⌨',Harmony:'♬',FX:'✧',Drift:'◌',Envelope:'⌁',Tone:'◫',Voices:'⁙',Mapping:'⌘'};for(const b of document.querySelectorAll('.quick-links [data-open-panel]')){const name=b.dataset.openPanel;b.dataset.uiGlyph=glyphs[name]||'·';b.setAttribute('aria-label',name==='Harmony'?'Harmony Studio':name);}})();</script><style id="v6215-stable-layout">
+</style><script id="v6214-shortcut-icons">(()=>{const glyphs={Keyboard:'⌨',Harmony:'♬',FX:'✧',Drift:'◌',Envelope:'⌁',Tone:'◫',Voices:'⁙',Mapping:'⌘'};for(const b of document.querySelectorAll('.quick-links [data-open-panel]')){const name=b.dataset.openPanel;b.dataset.uiGlyph=glyphs[name]||'·';const label=name==='Harmony'?'Harmony':name==='Tone'?'Sound shaping':name;b.setAttribute('aria-label',label);b.textContent=label;}})();</script><style id="v6215-stable-layout">
 #fieldKeys{overflow-anchor:none}
 #fieldKeys #adsrSculpture{transform-origin:bottom center}
 #fieldKeys .keys{flex-shrink:0!important}
 #fieldKeys,#livingInspector,#livingLoopPanel,#loopMonitor{overflow-anchor:none}
-</style><style id="v6216-gravity-discovery">body.living-preview .gravity-wheel.discover{outline:none!important;box-shadow:none!important;animation:none!important}</style></body></html>
+</style><style id="v6216-gravity-discovery">body.living-preview .gravity-wheel.discover{outline:none!important;box-shadow:none!important;animation:none!important}</style><style id="v6217-clean">
+.env-intro,.phrase-bank,#livingLoopPanel #deckOptions,#livingLoopPanel #deckSize,#livingLoopPanel #deckJump,#livingLoopPanel #deckFold{display:none!important}
+#livingLoopPanel #livingLoopClose{font-size:22px!important;min-width:32px!important}
+html body.living-preview #livingInspector .quick-links{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+html body.living-preview #livingInspector .quick-links button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;font-size:11px!important;text-align:left!important;padding:7px 9px!important;min-height:34px!important}
+html body.living-preview #livingInspector .quick-links button::before{flex:0 0 18px;font-size:16px!important;text-align:center}
+html body.living-preview #livingInspector .quick-links button::after{display:none!important}
+</style></body></html>
