@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.217 β</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.218 β</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -10130,7 +10130,8 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
   fold.setAttribute('aria-label',on?'Expand deck':'Collapse deck');
   syncScopes();
  }
- const close=makeButton('×',()=>hide(true),header);close.id='livingLoopClose';close.title='Close mixer';close.setAttribute('aria-label','Close mixer');
+ const minimize=makeButton('−',()=>{hide(false);revealMonitor();monitor.querySelector('button').focus({preventScroll:true})},header);minimize.id='livingLoopMinimize';minimize.title='Minimize to compact looper';minimize.setAttribute('aria-label',minimize.title);
+ const close=makeButton('×',()=>{hide(true);monitor.dataset.dismissed='true';monitor.hidden=true;paintMonitor()},header);close.id='livingLoopClose';close.title='Close mixer';close.setAttribute('aria-label','Close mixer');
  const description=document.createElement('p');description.textContent='Only live sound is captured. Up to 12 s · session only.';panel.append(description);
   // Each channel uses the live filter curve, with its own position and sweep.
  function filterStrip(s,i,row){
@@ -10267,7 +10268,7 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
  // once per take, appending only newly captured frames during recording.
  const monitor=document.createElement('section');
  monitor.id='loopMonitor';monitor.hidden=true;
- monitor.innerHTML='<header><strong>Clips</strong><button title="Open performance deck">Mixer</button><button aria-label="Hide clips">×</button></header>';
+ monitor.innerHTML='<header><strong>Looper</strong><button title="Expand to mixer" aria-label="Expand to mixer">Mixer ↗</button><button aria-label="Close looper">×</button></header>';
  document.body.append(monitor);
  const clips=slots.map((s,i)=>{
   const box=document.createElement('div'),action=makeButton('',()=>activate(i),box);
@@ -10310,7 +10311,7 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
  function revealMonitor(){delete monitor.dataset.dismissed;monitor.hidden=false;paintMonitor()}
  monitor.querySelector('button').onclick=()=>{
   if(!panel.hidden){hide(true);return}
-  $('directLoops').click();
+  const launch=document.body.classList.contains('living-preview')?$('directLoops'):$('studioLoops');(launch||$('directLoops')).click();
   if(panel.classList.contains('folded'))foldDeck(false);
   bank(false);panel.scrollTop=0;panel.querySelector('header button').focus({preventScroll:true});
  };
@@ -10455,7 +10456,7 @@ body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:
  audioBank.prepend(live);channels.after(masterRow);
 
  const launchers=[];let opener=null;
- function launcher(id,parent){const b=makeButton('Looper',()=>{if(!monitor.dataset.dismissed)revealMonitor();if(panel.hidden){opener=b;live.append(masterFilter);panel.hidden=false;locateGestures();panel.scrollTop=0;document.body.dataset.livingPhraseOpen='true';document.dispatchEvent(new Event('living:phrase-open'));recorder.before(recHome);mix.append(recorder);close.focus({preventScroll:true});}else hide(false);refresh()},parent);b.id=id;b.setAttribute('aria-controls',panel.id);launchers.push(b);return b;}
+ function launcher(id,parent){const b=makeButton('Looper',()=>{if(panel.hidden){delete monitor.dataset.dismissed;monitor.hidden=true;opener=b;live.append(masterFilter);panel.hidden=false;locateGestures();panel.scrollTop=0;document.body.dataset.livingPhraseOpen='true';document.dispatchEvent(new Event('living:phrase-open'));recorder.before(recHome);mix.append(recorder);close.focus({preventScroll:true});}else{hide(false);revealMonitor()}refresh()},parent);b.id=id;b.setAttribute('aria-controls',panel.id);launchers.push(b);return b;}
  launcher('livingLoopLaunch',recorder);
  launcher('directLoops',document.getElementById('livingNav'));window.deckIcon($('directLoops'));
  const studioBar=document.querySelector('.xy-performance-bar');
@@ -12125,4 +12126,4 @@ html body.living-preview #livingInspector .quick-links{grid-template-columns:rep
 html body.living-preview #livingInspector .quick-links button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;font-size:11px!important;text-align:left!important;padding:7px 9px!important;min-height:34px!important}
 html body.living-preview #livingInspector .quick-links button::before{flex:0 0 18px;font-size:16px!important;text-align:center}
 html body.living-preview #livingInspector .quick-links button::after{display:none!important}
-</style></body></html>
+</style><style id="v6218-looper-navigation">#livingLoopMinimize{font-size:21px!important;min-width:32px!important}#loopMonitor header button{white-space:nowrap}body:not([data-living-phrase-open]) #loopMonitor:not([hidden]){visibility:visible}</style></body></html>
