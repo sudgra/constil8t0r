@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.214 β</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.215 β</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -9759,8 +9759,16 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
   const trigger=strip.querySelector('[data-mode=adsr]');
   trigger.setAttribute('aria-expanded',String(show));trigger.setAttribute('aria-controls',envelope.id);
   trigger.title=show?'Hide envelope · Keep playing ADSR':'Play ADSR and edit envelope';
-  if(show&&envelope.parentNode!==strip)strip.insertBefore(envelope,piano);
-  if(!show&&envelope.parentNode===strip)origin.after(envelope);
+  const attached=envelope.parentNode===strip;
+  if(show===attached)return;
+  envelope.getAnimations().filter(a=>a.id==='fieldEnvelope').forEach(a=>a.cancel());
+  if(show){
+   strip.insertBefore(envelope,piano);
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const a=envelope.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});a.id='fieldEnvelope';
+   }
+  }else origin.after(envelope);
+  document.dispatchEvent(new Event('fieldkeys:layout'));
  }
  function reflectKeys(){
   attachEnvelope();
@@ -11415,7 +11423,7 @@ body.living-preview #voiceMiniEdit header.panelHandle::before{min-height:20px;mi
   const occupied=[by('playTools'),by('fieldKeysLaunch'),document.querySelector('.living-x'),document.querySelector('.living-y'),document.querySelector('.gravity-wheel'),document.querySelector('.living-count')].filter(Boolean).map(rect).filter(r=>r.width);
   for(const p of [...panels].sort((a,b)=>Number(manual.has(b))-Number(manual.has(a)))){
    if(p.hidden||!p.offsetWidth||p===voice&&(!play()||!p.classList.contains("context149-open")))continue;
-   if(!manual.has(p))for(const k of ['left','right','top','bottom','margin'])p.style.removeProperty(k);
+   if(!manual.has(p)&&p!==keys)for(const k of ['left','right','top','bottom','margin'])p.style.removeProperty(k);
    if(p===voice&&play()){
     const k=rect(keys),bar=rect(tools);
     // Keep the header reachable after rotating with an expanded editor.
@@ -11461,7 +11469,7 @@ body.living-preview #voiceMiniEdit header.panelHandle::before{min-height:20px;mi
     }
     p.style.setProperty('--fx-space',Math.floor(end-y)+'px');
    }else if(manual.has(p))[x,y]=manual.get(p);
-   else if(play()){
+   else if(play()&&p!==keys){
     const candidates=[[x,y],[left,rect(by('playTools')).top-h-8],[right,rect(by('playTools')).top-h-8],[left,f.bottom-h-8],[right,f.bottom-h-8],[right,top+30],[left,top+30],[right,top],[left,top],[left,bottom],[right,bottom],[(f.left+f.right-w)/2,bottom]];
     for(const o of occupied)candidates.push([o.left-w-8,y],[x,o.top-h-8],[x,o.bottom+8],[o.right+8,y]);
     const cost=([a,b])=>occupied.reduce((v,o,i)=>v+(i<2?20:1)*Math.max(0,Math.min(a+w,o.right+6)-Math.max(a,o.left-6))*Math.max(0,Math.min(b+h,o.bottom+6)-Math.max(b,o.top-6)),0);
@@ -11489,11 +11497,16 @@ body.living-preview #voiceMiniEdit header.panelHandle::before{min-height:20px;mi
     layout.sequenceAnchor??=[x,y];
     [x,y]=layout.sequenceAnchor;
    }
+   if(p===keys&&!manual.has(p)&&play()){
+    const bottomAnchor=Math.min(f.bottom-5,rect(tools).top-8);
+    y=Math.max(f.top+6,bottomAnchor-h);
+   }
    place(p,x,y);occupied.push(rect(p));
   }
  }
  let frame;
  function queue(){cancelAnimationFrame(frame);frame=requestAnimationFrame(layout)}
+ document.addEventListener('fieldkeys:layout',()=>{cancelAnimationFrame(frame);layout()});
  const edit=by('panel-harmony');
  if(edit)new ResizeObserver(queue).observe(edit);
  new ResizeObserver(queue).observe(field);
@@ -12094,4 +12107,9 @@ html body.living-preview #livingInspector .quick-links button::before{content:at
 html body.living-preview #livingInspector .quick-links button:is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);z-index:8;background:#18262c;color:#d5e0df;font:10px/1.3 system-ui;padding:4px 6px;border-radius:5px;white-space:nowrap;pointer-events:none}
 html body.living-preview #livingInspector .quick-links button:first-child::after{left:0;transform:none}
 html body.living-preview #livingInspector .quick-links button:nth-child(4n)::after{left:auto;right:0;transform:none}
-</style><script id="v6214-shortcut-icons">(()=>{const glyphs={Keyboard:'⌨',Harmony:'♬',FX:'✧',Drift:'◌',Envelope:'⌁',Tone:'◫',Voices:'⁙',Mapping:'⌘'};for(const b of document.querySelectorAll('.quick-links [data-open-panel]')){const name=b.dataset.openPanel;b.dataset.uiGlyph=glyphs[name]||'·';b.setAttribute('aria-label',name==='Harmony'?'Harmony Studio':name);}})();</script></body></html>
+</style><script id="v6214-shortcut-icons">(()=>{const glyphs={Keyboard:'⌨',Harmony:'♬',FX:'✧',Drift:'◌',Envelope:'⌁',Tone:'◫',Voices:'⁙',Mapping:'⌘'};for(const b of document.querySelectorAll('.quick-links [data-open-panel]')){const name=b.dataset.openPanel;b.dataset.uiGlyph=glyphs[name]||'·';b.setAttribute('aria-label',name==='Harmony'?'Harmony Studio':name);}})();</script><style id="v6215-stable-layout">
+#fieldKeys{overflow-anchor:none}
+#fieldKeys #adsrSculpture{transform-origin:bottom center}
+#fieldKeys .keys{flex-shrink:0!important}
+#fieldKeys,#livingInspector,#livingLoopPanel,#loopMonitor{overflow-anchor:none}
+</style></body></html>
