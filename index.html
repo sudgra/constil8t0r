@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.207 β</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.208 β</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -9307,8 +9307,7 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
   back.hidden=!detail||isEdge(open);
   inspector.querySelector('strong').textContent=detail||open[0].toUpperCase()+open.slice(1);
   if(detail==='Grain field')borrow('.proximity-panel');
-  else if(open==='edgeFX'){borrow('.fx-console');borrow('.master-performance');}
-  else if(open==='edgeTone'){borrow('.rail-group:has(.wave-console)');}
+  else if(isEdge(open)){borrow('.performance-rail.'+(open==='edgeFX'?'right':'left'));}
   else if(detail)borrow('#panel-'+detail.toLowerCase());
   else if(open==='perform'){dockPerformance(true);borrow('#livingPerformance')}
   else if(open==='harmony')harmony();
@@ -9331,7 +9330,7 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
  }
  function choose(key,pin=false,sub=''){
   const changed=open!==key||detail!==sub;
-  if(isEdge(open)&&key!==open){previousFX=null;cancelClose();edgeAuto=false;edgeDrag=false;}
+  if(isEdge(open)&&key!==open){previousFX=null;clearTimeout(edgeClose);edgeClose=0;edgeFade=0;if(edgeAnimation){edgeAnimation.onfinish=null;edgeAnimation.cancel();edgeAnimation=null;}edgeAuto=false;edgeDrag=false;}
   inspector.classList.remove('edgeDissolve');
   if(key==='edgeFX'||open==='edgeFX')inspector.querySelector('header').title=key==='edgeFX'?'Studio effects':'Drag to move · Double-click to dock';
   inspector.classList.toggle('edgeFX',key==='edgeFX');
@@ -9343,7 +9342,7 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
   if(key&&body.dataset.livingPhraseOpen)document.dispatchEvent(new Event('living:phrase-dismiss'));
   if(key)body.dataset.livingOpen=key;else delete body.dataset.livingOpen;
   for(const [name,b] of buttons)if(targets.has(name))b.setAttribute('aria-expanded',String(name===key));
-  if(changed)render();
+  if(changed){render();if(isEdge(key))animateEdge(true);}
  }
  pinButton.onclick=()=>setPin(!pinned);
  const grain=document.querySelector('.proximity-panel');
@@ -9492,15 +9491,16 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
    if(open==='edgeFX'){closeInspector();return}
    edgeAuto=false;
    previousFX=open&&detail!=='Grain field'?[open,pinned,detail,content.scrollTop]:null;
-   choose('edgeFX',true,'FX');
+   choose('edgeFX',true,'Sound & routing');
    inspector.querySelector('#inspectClose').focus({preventScroll:true});
   };
   return b;
  }
  function isEdge(key){return key==='edgeFX'||key==='edgeTone'}
- let previousFX=null,edgeTimer=0,edgeY=0,edgeAuto=false,edgeDrag=false,edgeClose=0,edgeFade=0,edgePending=null;
+ let previousFX=null,edgeTimer=0,edgeY=0,edgeAuto=false,edgeDrag=false,edgeClose=0,edgeFade=0,edgePending=null,edgeAnimation=null;
  const fxEdge=fxTrigger('fxEdge',body),fxTouch=fxTrigger('fxTouch',document.createDocumentFragment());
- function closeInspector(){
+ function closeInspector(immediate=false){
+  if(isEdge(open)&&!immediate){cancelClose();animateEdge(false);return;}
   if(!isEdge(open)){const b=buttons.get(open);choose(null);b?.focus();return}
   const prior=previousFX;
   cancelClose();edgeAuto=false;edgeDrag=false;
@@ -9515,8 +9515,19 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
   return previewReady()&&body.classList.contains('living-preview')&&!body.classList.contains('panels-muted')&&
    !document.querySelector('dialog[open],.session-dialog:not([hidden]),.shortcut-help-overlay:not([hidden]),.guide148-tip:not([hidden])');
  }
- function cancelClose(){clearTimeout(edgeClose);clearTimeout(edgeFade);edgeClose=0;edgeFade=0;inspector.classList.remove('edgeDissolve');}
- function scheduleClose(){if(edgeClose||edgeFade||!edgeAuto||!isEdge(open)||edgeDrag)return;edgeClose=setTimeout(()=>{edgeClose=0;if(!edgeAuto||!isEdge(open)||edgeDrag)return;inspector.classList.add('edgeDissolve');edgeFade=setTimeout(()=>{edgeFade=0;closeInspector()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:280)},650);}
+ function cancelClose(){clearTimeout(edgeClose);edgeClose=0;if(edgeFade){edgeFade=0;animateEdge(true);}}
+ function animateEdge(show){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const opacity=edgeAnimation?getComputedStyle(inspector).opacity:(show?'0':'1');
+  const filter=edgeAnimation?getComputedStyle(inspector).filter:(show?'blur(7px)':'blur(0px)');
+  if(edgeAnimation){edgeAnimation.onfinish=null;edgeAnimation.cancel();edgeAnimation=null;}
+  if(reduced){if(!show)closeInspector(true);return;}
+  edgeFade=show?0:1;
+  const animation=inspector.animate([{opacity,filter},{opacity:show?1:0,filter:show?'blur(0px)':'blur(7px)'}],{duration:280,easing:'ease-in-out',fill:'both'});
+  edgeAnimation=animation;
+  animation.onfinish=()=>{if(edgeAnimation!==animation)return;edgeAnimation=null;edgeFade=0;if(!show)closeInspector(true);animation.cancel();};
+ }
+ function scheduleClose(){if(edgeClose||edgeFade||!edgeAuto||!isEdge(open)||edgeDrag)return;edgeClose=setTimeout(()=>{edgeClose=0;if(!edgeAuto||!isEdge(open)||edgeDrag)return;animateEdge(false)},650);}
  window.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch')return;
   const wheel=document.querySelector('.gravity-wheel').getBoundingClientRect();
@@ -9532,7 +9543,7 @@ body.living-preview #capacityRow{display:flex;align-items:center;gap:12px;font:5
   leaveEdge();edgePending=side;
   edgeTimer=setTimeout(()=>{edgeTimer=0;edgePending=null;if(!canReveal()||isEdge(open))return;
    previousFX=open&&detail!=='Grain field'?[open,pinned,detail,content.scrollTop]:null;
-   edgeAuto=true;choose(side,true,side==='edgeFX'?'FX':'Oscillators');
+   edgeAuto=true;choose(side,true,side==='edgeFX'?'Sound & routing':'Voice & performance');
   },120);
  },{passive:true});
  inspector.addEventListener('pointerenter',cancelClose);
@@ -11905,12 +11916,19 @@ html body.living-preview #livingInspector.edgeFX .fx-fader{display:flex!importan
 html body.living-preview #livingInspector.edgeFX .master-performance{display:block!important;background:transparent!important;padding:4px 0!important}
 #livingFieldHUD .living-count{min-width:100px;white-space:nowrap}
 </style><style id="v6207-edge-dust">
-html body.living-preview #livingInspector:is(.edgeFX,.edgeTone){animation:edgeArrival .28s ease-out both;background:rgba(var(--surface-rgb),.79)!important;transition:opacity .28s ease,filter .28s ease}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone){animation:none!important;background:rgba(var(--surface-rgb),.79)!important;transition:none!important}
 html body.living-preview #livingInspector:is(.edgeFX,.edgeTone).edgeDissolve{animation:none;opacity:0!important;filter:blur(7px)!important}
 html body.living-preview #livingInspector.edgeTone{width:min(310px,100vw - 106px)!important;min-width:0!important;max-height:min(540px,var(--fx-space,55dvh))!important;padding:0 10px 10px;border-radius:7px}
 #livingInspector.edgeTone .panelHandle::before,#livingInspector.edgeTone :is(#inspectBack,#inspectPin){display:none!important}
 #livingInspector.edgeTone .panelHandle{cursor:default}
 html body.living-preview #livingInspector.edgeTone .rail-group{display:block!important;background:transparent!important;width:100%;margin:0;padding:4px 0}
-html body.living-preview #livingInspector.edgeTone .wave-console{display:grid!important;width:100%;max-width:none}
+html body.living-preview #livingInspector.edgeTone .wave-console{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%;max-width:none}
+html body.living-preview #livingInspector.edgeTone .wave-console button[data-main-wave]{width:100%!important;max-width:none!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) #inspectContent>.performance-rail{animation:none!important;display:flex!important;flex-direction:column;gap:7px}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .rail-pages{display:flex!important;position:sticky;top:0;z-index:5}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .rail-group.page-inactive{display:none!important}
+html body.living-preview #livingInspector:is(.edgeFX,.edgeTone) .rail-group:not(.page-inactive){display:block!important}
+html body.living-preview #livingInspector.edgeFX .fx-console{display:flex!important;flex-direction:initial;flex-wrap:wrap}
+html body.living-preview #livingInspector.edgeFX .fx-fader{width:auto;min-width:0}
 @media(prefers-reduced-motion:reduce){html body.living-preview #livingInspector:is(.edgeFX,.edgeTone){animation:none;transition:none}}
 </style></body></html>
