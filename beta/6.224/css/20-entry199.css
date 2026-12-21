@@ -1,0 +1,34 @@
+#entryMark{position:relative;width:min(78vw,760px);max-height:34dvh;display:flex;justify-content:center;align-items:center;margin:0 auto 0;pointer-events:none;transition:opacity .8s ease,transform .85s cubic-bezier(.2,.7,.2,1);}
+#entryMark svg{display:block;width:100%!important;height:auto!important;max-height:34dvh!important;max-width:100%!important;transform:none!important;margin:0!important}
+body.constil-await-begin main>.brand-header .brand-lockup,body.constil-await-cluster main>.brand-header .brand-lockup,body.constil-first-reveal main>.brand-header .brand-lockup{visibility:hidden!important}
+body.constil-await-begin #launchMessage .launchinner{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:100%;gap:12px;transform:translateY(-3vh)!important}
+body.constil-button-leaving #entryMark{opacity:0;transform:scale(1.24) translateY(-10px)}
+body.constil-button-leaving #constilTutorial{opacity:0;transition:opacity .35s}
+body.living-preview #livingFieldHUD .living-mode:not([data-fit=partial]):not([data-fit=full]){display:none}
+
+@media(prefers-reduced-motion:reduce){#entryMark{transition:none}}
+
+
+@keyframes v135fade{from{opacity:0}to{opacity:1}}
+body.constil-cinematic .stage{animation:v135fade 2.4s both ease-out!important}
+body.constil-cinematic .desktop-dock,body.constil-cinematic .constil-audio-utility{animation:v135fade 1.8s .5s both!important}
+body.constil-started .desktop-dock{animation:none!important}
+.desktop-dock{left:50%!important;right:auto!important;translate:none!important;transform:translateX(-50%)!important;width:max-content;max-width:calc(100vw - 24px)!important}
+#launchMessage .launchinner{margin:0!important;padding:0!important;width:auto!important;transform:none!important}
+#launchMessage .constil-intro-start{font:600 13px/1.2 ui-monospace,Menlo,monospace!important;text-transform:none!important;letter-spacing:.035em!important;animation:v135fade 2s .35s both!important}
+body.beta-focus .performance-grid>.stage-center{height:auto!important;max-height:none!important}
+body.beta-focus .stage-center>.canvaswrap{flex:none!important;height:clamp(280px,62dvh,850px)!important;min-height:0!important}
+body.beta-focus:not(.compact-view) .stage-center>.canvaswrap{height:calc(100dvh - 105px)!important;min-height:240px!important}
+body.beta-focus .cosmic-encoder,body.beta-focus .outer-nebula,body.beta-focus .spatial-wheel{display:none!important}
+#filterSweepControls{width:100%!important;max-width:100%!important;grid-template-columns:minmax(0,1fr) minmax(30px,.8fr) minmax(0,1fr)!important;gap:3px!important;box-sizing:border-box}
+#filterSweepControls>*{min-width:0!important;max-width:100%!important}#filterSweepControls button{font-size:8px!important;letter-spacing:0!important;padding:5px 1px!important}#filterSweepSeconds{padding:3px 1px 10px!important}
+.canvaswrap>.proximity-panel{max-height:min(82%,390px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+#constilStyleMenu{position:absolute;bottom:calc(100% + 8px);right:0;display:grid;gap:4px;padding:7px;background:#17262e;border:1px solid #617c7a;border-radius:9px;min-width:130px;box-shadow:0 8px 24px #0006}#constilStyleMenu button{text-align:left}
+body[data-instrument-style=porcelain]{--fg:#e9dfca;--muted:#c0b49f;--teal:#e2ac78;--gold:#e7c499;background:#e5dfd1!important}
+body[data-instrument-style=porcelain] .stage,body[data-instrument-style=porcelain] .performance-grid{background:#c9c1b2!important;border-color:#a29a8c!important}
+body[data-instrument-style=porcelain] .rail-group,body[data-instrument-style=porcelain] .panel,body[data-instrument-style=porcelain] .desktop-dock,body[data-instrument-style=porcelain] .constil-audio-utility{background:#34322e!important;border-color:#a89a83!important;border-radius:5px!important}
+body[data-instrument-style=porcelain] #sky{filter:sepia(.48) saturate(.72)}
+body[data-instrument-style=monograph]{background:#171717!important;--teal:#ddd;--gold:#bbb;--fg:#eee;--muted:#aaa}
+body[data-instrument-style=monograph] .stage,body[data-instrument-style=monograph] .performance-grid,body[data-instrument-style=monograph] .panel,body[data-instrument-style=monograph] .rail-group,body[data-instrument-style=monograph] .desktop-dock,body[data-instrument-style=monograph] .constil-audio-utility{background:#222!important;border-color:#555!important;border-radius:3px!important}
+
+@media(prefers-reduced-motion:reduce){body.constil-cinematic .stage,body.constil-cinematic .desktop-dock,body.constil-cinematic .constil-audio-utility,#launchMessage .constil-intro-start{animation:none!important;opacity:1!important}}

@@ -1,0 +1,21 @@
+
+#orion163{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:#14191e;opacity:1;isolation:isolate}
+body[data-instrument-style=monograph] #orion163{background:#111}
+#orion163 .orion163-photo{position:absolute;inset:0;opacity:0;transition:opacity 5s ease;overflow:hidden;mask-image:radial-gradient(ellipse at center,transparent 25%,#0004 48%,#000 85%);-webkit-mask-image:radial-gradient(ellipse at center,transparent 25%,#0004 48%,#000 85%)}
+body.orion163-visible #orion163 .orion163-photo{opacity:.85}
+body[data-instrument-style=monograph] #orion163 .orion163-photo{filter:grayscale(1);opacity:0}body[data-instrument-style=monograph].orion163-visible #orion163 .orion163-photo{opacity:.65}
+#orion163 .orion163-layer{position:absolute;inset:-22%;background:radial-gradient(ellipse at 12% 27%,#397f8a55 0%,#34566e33 15%,transparent 38%),radial-gradient(ellipse at 85% 72%,#92605255 0%,#553c6833 17%,transparent 40%),radial-gradient(ellipse at 72% 5%,#596b9c44 0%,transparent 33%);animation:atmos164a 48s ease-in-out infinite alternate;will-change:transform,opacity}
+#orion163 .orion163-layer+.orion163-layer{background:radial-gradient(ellipse at 6% 82%,#376c8655 0%,#3b527633 16%,transparent 36%),radial-gradient(ellipse at 96% 25%,#8d596044 0%,#65527733 18%,transparent 39%),radial-gradient(ellipse at 48% 100%,#4a8d8444 0%,transparent 32%);animation:atmos164b 63s ease-in-out infinite alternate}
+#orion163:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,#14191e66 0%,transparent 65%,#14191e33 100%);pointer-events:none}
+body.orion163-ready #sky{position:relative;background:transparent!important;z-index:1}
+@keyframes atmos164a{0%{transform:translate(-5%,3%) rotate(-7deg) scale(1);opacity:.55}50%{transform:translate(4%,-4%) rotate(5deg) scale(1.13);opacity:1}100%{transform:translate(7%,5%) rotate(11deg) scale(1.22);opacity:.75}}
+@keyframes atmos164b{0%{transform:translate(6%,-5%) rotate(9deg) scale(1.15);opacity:.85}50%{transform:translate(-4%,4%) rotate(-3deg) scale(1.04);opacity:.5}100%{transform:translate(-7%,-3%) rotate(-12deg) scale(1.2);opacity:1}}
+body:not(.orion163-visible) .orion163-layer{animation-play-state:paused}
+.constellation-shapes button,.xy-constellation-picker .shape-grid button{min-width:0!important;max-width:100%;overflow:hidden;white-space:normal!important;padding:4px 2px!important}
+.constellation-shapes button span,.xy-constellation-picker .shape-grid button span{display:block;width:100%;min-width:0;font-size:clamp(8px,.65vw,11px)!important;line-height:1.15!important;overflow-wrap:anywhere;white-space:normal!important;text-align:center}
+body:not(.compact-view) .constellation-shapes{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body:not(.compact-view) .performance-rail :is(button,label,select){min-width:0;max-width:100%}body:not(.compact-view) .performance-rail button{white-space:normal;overflow-wrap:break-word}body:not(.compact-view) .performance-rail input[type=range]{min-width:0;max-width:100%}
+#expand163Hint{position:absolute;bottom:calc(100% + 8px);right:0;white-space:nowrap!important;padding:8px 12px!important;background:#17252b;color:#d2e8e1;animation:expand163hint 11s ease both;z-index:100}
+#constilViewDock{position:relative!important} .expand163-pulse{animation:expand163pulse 2s ease-in-out 4!important}
+@keyframes expand163pulse{50%{box-shadow:0 0 12px #9eead899;border-color:#9eead8}}@keyframes expand163hint{0%,100%{opacity:0}10%,85%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#orion163 .orion163-layer{animation:none;transform:none;opacity:1}#orion163 .orion163-layer+ .orion163-layer{display:none}#expand163Hint,.expand163-pulse{animation:none!important}#orion163,#orion163 .orion163-photo{transition:none}}

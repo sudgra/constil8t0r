@@ -1,0 +1,79 @@
+
+.gravity-wheel .gravity-fill::after{width:26px!important;height:7px!important;right:-7px!important;top:-3px!important;border-radius:999px!important;background:radial-gradient(ellipse at center,#d0f4e8 0%,#a4d9ca 48%,rgba(164,217,202,0) 100%)!important;box-shadow:none!important}
+.xy-release-hold-hud[data-release-kind="selected"]{border-color:var(--selected-release-border,#79b6a7);background:var(--selected-release-bg,#192d30);color:var(--selected-release-color,#bce6d9)}
+.xy-release-hold-hud[data-release-kind="selected"] .release-hud-time{color:inherit}
+:is(#release,[data-quick="release"]).release-holding{outline-color:currentColor!important}
+body[data-instrument-style=monograph] :is(#release,.xy-performance-bar [data-quick="release"]){color:#c4d2d0!important;border-color:#586865!important;background:#222b2c!important}
+
+
+@media (min-width:951px) and (pointer:fine){
+ html.constil-windows body.constil-started .brand-lockup svg{max-height:80px!important;width:auto!important;max-width:100%!important}
+ html.constil-windows body.constil-started .brand-header{min-height:0!important;padding-top:4px!important;padding-bottom:4px!important}
+}
+html.constil-windows .gravity-wheel .gravity-fill::before{filter:none!important}
+html.constil-windows #orion163 .orion163-layer{animation:none!important;will-change:auto!important}
+
+
+.brand-lockup svg .build180{font-size:10px!important}
+/* Reserve the same field and wordmark from first paint to performance. */
+body main>header.brand-header{min-height:0!important;padding:4px 0!important;position:relative;z-index:90}
+body main>.brand-header .brand-lockup{transform:none!important;padding:0!important}
+body main>header.brand-header .brand-lockup svg.graffiti-mark{
+ height:clamp(54px,14dvh,148px)!important;max-height:24vw!important;width:auto!important;max-width:100%!important
+}
+body.constil-await-begin main>.layout{opacity:0;pointer-events:none}
+body.constil-await-begin #launchMessage{box-sizing:border-box}
+body.constil-await-begin #launchMessage .launchinner{gap:12px}
+@media(prefers-reduced-motion:no-preference){
+ body main>.layout{transition:opacity .55s ease-out}
+}
+.descriptor188{pointer-events:none;color:#91c9b9;opacity:1}
+
+.descriptor188 .descriptorPlate188{fill:#233a36;stroke:#80a99e;stroke-opacity:.18;stroke-width:.5}
+.descriptor188 text{font:italic 650 10px system-ui,sans-serif;letter-spacing:1.15px;fill:#d2e6df;stroke:none}
+.descriptorMist188{opacity:.12;filter:blur(2px);transform-box:fill-box;transform-origin:center;animation:descriptorMist188 7s ease-in-out infinite alternate}
+@keyframes descriptorMist188{0%{transform:translateX(-5px) scale(.93,.8);opacity:.07}50%{transform:translateX(4px) scale(1,1.1);opacity:.16}100%{transform:translateX(-2px) scale(.95,.9);opacity:.09}}
+body[data-instrument-style=monograph] .descriptor188{color:#aaa}
+body[data-instrument-style=monograph] .descriptorPlate188{fill:#303030;stroke:#aaa}
+body[data-instrument-style=monograph] .descriptor188 text{fill:#ddd}
+@media(prefers-reduced-motion:reduce){.descriptorMist188{animation:none}}
+
+.session-open.recovery-pending{border-bottom-color:#cfb884!important}.session-open[data-status^='Autosave unavailable']{border-color:#e1be79!important}#sessionRecoveryHint{font-size:12px;line-height:1.4;color:inherit}
+
+.phrase-bank .pads{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.phrase-bank button{font:500 12px system-ui;min-width:0;padding:4px 1px;min-height:44px;border:1px solid #466366;border-radius:4px;color:#c7e4dc;background:#142329}
+.phrase-bank button[data-state=rec]{background:#923345;color:white}
+.phrase-bank button[data-state=ready]{border-color:#95d8be}
+.phrase-bank button[data-state=play]{background:#206758;color:white}
+.phrase-bank .phrase-hint{margin:6px 0;color:#bdcfcd;font-size:12px}
+.phrase-bank .erase{min-height:28px;padding-inline:8px}
+.phrase-bank .erase[hidden]{display:none!important}
+
+.wave-modes,.rail-pages,.voice-transforms{display:flex;align-items:stretch;gap:3px}
+.wave-modes button,.rail-pages button,.voice-transforms button{
+ flex:1;min-width:0;min-height:30px;padding:4px 2px;border:0;border-radius:4px;
+ background:#ffffff08;color:#b8c9cd;font:500 12px/1.2 system-ui;cursor:pointer
+}
+:is(.wave-modes,.rail-pages,.voice-transforms) button:hover{background:#ffffff17;color:white}
+:is(.wave-modes,.rail-pages) button[aria-pressed=true]{color:#ccf6eb;background:#24453f;box-shadow:inset 0 -2px #8cdac5}
+.rail-pages{position:sticky;top:0;z-index:5;background:#10171d;padding:3px 0 5px}
+.rail-pages button{min-height:34px;font-size:13px}
+#paletteHint{font:11px/1.4 system-ui;color:#aec4c2;text-align:center;padding-top:4px}
+.wave-modes{margin:0 0 6px}
+.wave-console button[aria-pressed=true]{outline:1px solid var(--wave-color);outline-offset:-2px}
+.voice-transforms{padding:5px 0}
+body[data-instrument-style=monograph] :is(.wave-modes,.rail-pages) button[aria-pressed=true]{color:white;background:#393939;box-shadow:inset 0 -2px #ccc}
+@media(pointer:fine) and (min-width:951px){
+ body .performance-rail .rail-group.page-inactive{display:none!important}
+ body .performance-rail .rail-title{font-size:11px!important;letter-spacing:.09em!important}
+ body .performance-rail .rail-group{margin-bottom:9px!important}
+}
+@media(pointer:coarse),(max-width:950px){.rail-pages{display:none}}
+body:not(.constil-started) #touchPalette{visibility:hidden}
+#touchPalette{margin:6px 0;color:#cee4e0;background:#172328;border-radius:7px}
+#touchPalette summary{font:500 14px/44px system-ui;padding-inline:12px;cursor:pointer}
+#touchPalette .rail-group{display:block!important;padding:8px}
+#touchPalette .wave-console{display:grid!important;grid-template-columns:repeat(3,1fr)}
+#touchPalette .wave-console button[data-main-wave]{width:100%!important;max-width:none!important;height:52px!important;min-height:44px!important;font-size:12px!important;touch-action:none}
+#touchPalette .wave-console button,#touchPalette .wave-modes button,.voice-transforms button{min-height:40px}
+@media(pointer:coarse) and (min-width:700px){#touchPalette .wave-console{grid-template-columns:repeat(9,1fr)}}

@@ -1,0 +1,9 @@
+constil8t0R 6.224 — public beta candidate
+A spatial harmonic synthesizer by Motta Space.
+Click to begin, or select Tutorial. Headphones or moderate speaker levels recommended.
+Play and Studio, Looper, recording, granular FX, existing session import/export and all prior musical controls are retained. The 128-voice experimental option is not offered in this beta; 64 standard and 76 extended remain.
+Donate: optional support through the itch.io page; there is no configured payment link inside the instrument. Feedback opens the existing Google Form separately.
+Browser/iframe permissions may restrict microphone, MIDI, audio recording and local storage. Test them before using for a performance.
+Online: https://sudgra.github.io/constil8t0r/
+Portfolio: https://motta-space.github.io/
+This build is a beta, not a fully cross-browser-validated release.

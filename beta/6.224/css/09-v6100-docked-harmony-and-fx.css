@@ -1,0 +1,25 @@
+
+/* Keep the right rail succinct: DRY follows the final FX fader. */
+.fx-dry-row{display:flex;justify-content:flex-end;margin-top:8px;padding:0!important}
+.fx-dry-row #fxDryAll{width:100%;padding:7px 10px;font-size:11px;font-weight:800;letter-spacing:.13em;border:1px solid #679b8f;border-radius:8px;color:#dcfff1;background:#183c3e}
+/* Predictable, compact performance editor at the right side rather than a center-covering modal. */
+@media (min-width:851px){
+ #panel-harmony{width:min(490px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 94px)!important;right:12px;left:auto;top:56px;min-height:0!important}
+ #panel-harmony .harmony-studio-layout{display:flex!important;flex-direction:column;gap:8px;padding:7px}
+ #panel-harmony .studio-chord-column,#panel-harmony .studio-seq-column{width:100%;padding:9px}
+ #panel-harmony:not(.harmony-show-chords) .studio-chord-column{display:none!important}
+ #panel-harmony .panel-body{overflow-y:auto!important;max-height:calc(100dvh - 158px)!important}
+}
+#panel-harmony .panelhead{padding:9px 12px!important}
+#panel-harmony .harmony-play-strip{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,auto);gap:5px;margin:6px;padding:8px}
+#panel-harmony .harmony-play-strip label{grid-column:1/-1}
+#panel-harmony .harmony-play-strip button{height:31px;padding:0 8px;font-size:10px}
+#panel-harmony .harmony-play-strip .play-now{min-width:68px}
+#panel-harmony .harmony-play-strip .play-status{grid-column:1/-1;min-height:0}
+#panel-harmony .harmony-details-toggle{margin-left:auto;font-size:10px;padding:5px 8px;white-space:nowrap}
+@media(max-width:850px){#panel-harmony .harmony-play-strip{grid-template-columns:repeat(4,minmax(0,1fr))}#panel-harmony .harmony-play-strip label{grid-column:1/-1}#panel-harmony .harmony-play-strip button{min-width:0}}
+/* No fixed fullscreen control over the XL Normal control; give each its own slot. */
+body:not(.compact-view) #xyExpandReturn{top:12px!important;right:12px!important}
+body:not(.compact-view) #xyFullscreenFloat{top:12px!important;right:132px!important;z-index:402!important}
+main:fullscreen{height:100dvh!important;min-height:0!important;padding-bottom:8px!important;box-sizing:border-box!important;overflow:auto!important}
+main:fullscreen .stage{margin-bottom:0!important}
