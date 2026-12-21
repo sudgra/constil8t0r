@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.222 β</title><script id="v6161-platform-gate">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>constil8t0R v6.223 β</title><script id="v6161-platform-gate">
 (()=>{
  const ua=navigator.userAgent||'', platform=navigator.userAgentData?.platform||navigator.platform||'';
  const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
@@ -8267,7 +8267,7 @@ body.beta-focus .stage-center .xy-tools{max-width:calc(100% - 112px)!important}
  const launch=document.getElementById('launchMessage'),field=document.getElementById('sky'),body=document.body;
  if(!launch||!field)return;
  body.append(launch);body.classList.add('constil-await-begin');
- const inner=launch.querySelector('.launchinner');inner.innerHTML='<button type="button" class="constil-intro-start" id="constilBegin">Click to begin</button><button type="button" id="constilTutorial">Tutorial</button><a id="motta-space-portfolio" href="https://motta-space.mottainai-2473.chatgpt.site/portfolio.html" target="_blank" rel="noopener noreferrer">Portfolio ↗</a><span id="audioNotice" role="status"></span>';
+ const inner=launch.querySelector('.launchinner');inner.innerHTML='<button type="button" class="constil-intro-start" id="constilBegin">Click to begin</button><button type="button" id="constilTutorial">Tutorial</button><a id="motta-space-portfolio" href="https://motta-space.github.io/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a><span id="audioNotice" role="status"></span>';
  const mark=document.querySelector('.brand-lockup svg.graffiti-mark');
  if(mark&&inner){const wrap=document.createElement('div');wrap.id='entryMark';wrap.setAttribute('aria-hidden','true');const clone=mark.cloneNode(true);const ids=new Map();clone.querySelectorAll('[id]').forEach(n=>{ids.set(n.id,'labintro-'+n.id);n.id='labintro-'+n.id});for(const n of [clone,...clone.querySelectorAll('*')])for(const a of [...n.attributes]){let v=a.value;for(const [old,id] of ids){v=v.replaceAll('url(#'+old+')','url(#'+id+')');if(v==='#'+old)v='#'+id}if(v!==a.value)n.setAttribute(a.name,v)}wrap.append(clone);inner.prepend(wrap);
  const line=document.createElement('span');line.id='entryLine';line.innerHTML='<span>SPATIAL HARMONIC SYNTHESIZER</span><i></i>';line.lastChild.textContent=document.title.split(' ')[1]+' BETA';wrap.after(line);
@@ -12160,4 +12160,40 @@ const b=document.createElement('button');b.type='button';b.id='liveMixRecord';b.
 nav.insertBefore(b,nav.querySelector('[data-living-action=perform]')||null);
 function sync(){let on=rec.classList.contains('recording');b.setAttribute('aria-pressed',String(on));let label=on?'Stop and save stereo recording · '+elapsed.textContent:'Record stereo mix · '+status.textContent;b.title=label;b.setAttribute('aria-label',label);b.disabled=original.disabled;}
 b.addEventListener('click',()=>original.click());new MutationObserver(sync).observe(rec,{attributes:true,childList:true,subtree:true,characterData:true});sync();})();
-</script></body></html>
+</script><style id="beta-support-style">
+#betaCommunity{display:none;position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:80;align-items:center;gap:4px}
+body.constil-started.living-preview #betaCommunity{display:flex}
+#betaCommunity #play211Feedback{position:static;inset:auto;min-height:32px}
+#betaCommunity .beta-support{border:0;background:transparent;color:#9aafaf;font:11px/1.3 system-ui;padding:5px 8px;min-height:32px;cursor:pointer;opacity:.8}
+#betaCommunity .beta-support:hover,#betaCommunity .beta-support:focus-visible{opacity:1;color:#d4eee5}
+#betaSupportDialog{box-sizing:border-box;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #526460;border-radius:12px;padding:24px;color:#dce7e3;background:#171e1d;font:14px/1.6 system-ui;text-align:left;box-shadow:0 12px 50px #0006}
+#betaSupportDialog::backdrop{background:#0b100f88}
+#betaSupportDialog h2{margin:0 0 12px;font:500 19px/1.3 system-ui;letter-spacing:0;color:#e5efeb}
+#betaSupportDialog p{margin:0 0 14px}
+#betaSupportDialog a{display:inline-block;color:#b9dfd0;text-decoration:underline;margin:4px 0 16px}
+#betaSupportDialog button{display:block;min-height:36px;margin-left:auto;background:transparent;border:1px solid #526460;border-radius:6px;color:#dce7e3;padding:6px 12px;font:inherit;cursor:pointer}
+@media(pointer:coarse){#betaCommunity .beta-support,#betaCommunity #play211Feedback{min-height:44px}}
+</style>
+<script id="beta-support">
+(()=>{
+  // Owner configuration: paste your verified HTTPS contribution page here. Leave blank for feedback-only beta.
+  const contributionURL = '';
+  function safeContributionURL(raw){try{const u=new URL(raw);return u.protocol==='https:'&&u.hostname&&!u.username&&!u.password?u.href:null}catch{return null}}
+  const feedback=document.getElementById('play211Feedback');
+  if(!feedback)return;
+  const community=document.createElement('div');community.id='betaCommunity';
+  feedback.before(community);community.append(feedback);
+  const button=document.createElement('button');button.type='button';button.className='beta-support';button.textContent='Support development';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','betaSupportDialog');community.append(button);
+  const dialog=document.createElement('dialog');dialog.id='betaSupportDialog';dialog.setAttribute('aria-labelledby','betaSupportTitle');
+  dialog.innerHTML='<h2 id="betaSupportTitle">Support independent sound experiments</h2><p>constil8t0R is an independently developed instrument exploring sound, interaction and emergent musical systems.</p><p>If you enjoy it, you can help support its continued development. Keep exploring for free.</p><div id="betaSupportDestination"></div><button type="button" autofocus>Close</button>';
+  const destination=dialog.querySelector('#betaSupportDestination'),url=safeContributionURL(contributionURL);
+  if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Leave a small contribution';destination.append(link)}
+  else{const note=document.createElement('p');note.textContent='Contributions are not set up yet. Sharing your feedback is a great way to help.';destination.append(note)}
+  document.body.append(dialog);
+  button.addEventListener('click',()=>{if(!dialog.open)dialog.showModal()});
+  dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>button.focus());
+  for(const name of ['keydown','keyup','keypress'])dialog.addEventListener(name,e=>e.stopPropagation());
+})();
+</script>
+</body></html>
