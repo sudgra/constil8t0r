@@ -1,0 +1,11 @@
+
+/* Keep the grab areas visible when a panel's own contents scroll. */
+.canvaswrap>.proximity-panel .prox-header,.stage-center>.voice-mini-edit header{position:sticky;top:0;z-index:5;background:#132d32;cursor:grab;touch-action:none}
+#filterSweepControls{display:grid;grid-template-columns:1fr 54px 1fr;gap:4px;margin-top:5px}
+#filterSweepControls button,#filterSweepSeconds{min-width:0;width:100%;margin:0;padding:5px 2px;font:inherit;font-size:10px;text-align:center;border:1px solid #567d76;background:#213e3b;color:#c6e7d8;border-radius:5px}
+#filterSweepSeconds{cursor:ns-resize;touch-action:none;font-variant-numeric:tabular-nums}
+#constilViewDock{top:auto;bottom:75px;right:12px;pointer-events:auto}
+@media(max-width:540px){#constilViewDock{top:auto;bottom:112px;right:5px}}
+.constil-drag-grip{cursor:grab;touch-action:none;user-select:none;flex:none;color:#99c9bf;padding:3px;font-size:15px;line-height:1}
+.constil-drag-grip:active{cursor:grabbing}
+@media(min-width:921px){body:not(.compact-view) main:fullscreen{padding-bottom:0!important}body:not(.compact-view) main:fullscreen .stage-footer{display:none!important}}

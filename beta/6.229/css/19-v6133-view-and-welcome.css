@@ -1,0 +1,74 @@
+
+/* The sticky header uses the same surface as the inspector, not a contrasting strip. */
+.stage-center>.voice-mini-edit header{background:rgba(15,27,34,.97)}
+/* A single movable utility holds audio and the view actions. */
+.constil-audio-utility{max-width:calc(100vw - 24px);z-index:600}
+.constil-audio-utility #constilViewDock{position:static;inset:auto;max-width:none;padding:0;gap:2px;border:0;background:transparent;box-shadow:none}
+.constil-audio-utility #status{display:none}
+.constil-audio-utility .utility-light{display:none}
+.constil-audio-utility #consoleAudio.audio-running{min-width:16px;width:16px;height:24px;padding:0;border:0;background:transparent;font-size:0}
+.constil-audio-utility #consoleAudio.audio-running::after{content:'';display:block;width:6px;height:6px;margin:auto;border-radius:50%;background:#7ce6c5;box-shadow:0 0 7px #65e8c590}
+#xyExpandReturn{display:none!important}
+/* Studio already exposes Select, FX and Help. Keep these
+   shortcuts in Focus, where the rails are tucked away. */
+@media(pointer:fine) and (min-width:921px){
+ body:not(.beta-focus) .xy-performance-bar :is([data-quick=select],[data-quick=fx],[data-quick=help]){display:none}
+ body:not(.beta-focus) .xy-performance-bar{bottom:36px;gap:3px}
+ body.constil-started .stage-center .canvaswrap>.session-tools button{min-width:30px;min-height:30px}
+}
+
+@media(pointer:fine) and (min-width:921px) and (max-width:1399px){
+ body.constil-started .desktop-dock{max-width:calc(100vw - 640px)!important;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}
+ body.constil-started .desktop-dock button{flex-shrink:0}
+}
+#dropoutNotice{position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:1200;color:#ffdfaa;background:#21262a;font:13px system-ui;padding:9px 14px;border:1px solid #977d53}
+#launchMessage{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s linear .7s}
+#launchMessage.hidden{display:grid!important;opacity:0;visibility:hidden;pointer-events:none}
+#launchMessage .launchinner strong{font-size:clamp(20px,2.4vw,27px);font-weight:550;letter-spacing:.015em;color:#d5eee3}
+@media(prefers-reduced-motion:reduce){#launchMessage{transition:none}}
+
+
+/* Cinematic first entrance: slow and deliberate, with a shorter accessible alternative. */
+body.constil-cinematic main>header{animation:ci135-reveal 2.7s .2s both cubic-bezier(.16,.7,.2,1)!important}
+body.constil-cinematic .stagehead{animation:ci135-reveal 2.5s .55s both cubic-bezier(.16,.7,.2,1)!important}
+body.constil-cinematic .harmony-disclosure{animation:ci135-reveal 2.4s 1.05s both ease-out!important}
+body.constil-cinematic .stage-center{animation:ci135-reveal 3.6s .45s both cubic-bezier(.16,.7,.2,1)!important}
+body.constil-cinematic .performance-rail.left{animation:ci135-side 2.9s 1.7s both ease-out!important}
+body.constil-cinematic .performance-rail.right{animation:ci135-side 2.9s 2s both ease-out!important}
+body.constil-cinematic .stage-footer{animation:ci135-reveal 2.6s 1.9s both ease-out!important}
+body.constil-cinematic .desktop-dock,body.constil-cinematic .constil-audio-utility{animation:ci135-reveal 2.8s 2.5s both ease-out!important}
+@keyframes ci135-reveal{from{opacity:0;filter:blur(13px);transform:translateY(17px) scale(.989)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+@keyframes ci135-side{from{opacity:0;filter:blur(8px);transform:translateX(-11px)}to{opacity:1;filter:blur(0);transform:translateX(0)}}
+/* Avoid the old canvas-relative, smaller intro positioning. */
+#launchMessage{position:absolute!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;transform:none!important;display:grid!important;place-items:center!important;z-index:62!important;background:radial-gradient(ellipse at 50% 49%,rgba(7,18,24,.82),rgba(8,19,29,.54) 52%,rgba(7,15,23,.18) 100%)!important;pointer-events:auto!important;cursor:default;transition:opacity 1.6s cubic-bezier(.18,.7,.2,1),visibility 0s linear 1.6s!important}
+#launchMessage.hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#launchMessage .launchinner{max-width:min(500px,90%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px 12px}
+#launchMessage .constil-intro-name{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:clamp(23px,4.6vw,47px)!important;font-weight:650!important;letter-spacing:.11em!important;line-height:1.04;color:#c5eadd!important;text-shadow:0 12px 26px #000b,7px 10px 0 #07141a9c;animation:ci135-logo 7s ease-in-out infinite alternate}
+#launchMessage .constil-intro-caption{font-size:10px;color:#8ab6ae;letter-spacing:.27em;text-transform:uppercase;animation:ci135-caption 3.8s .65s both}
+#audioNotice:not(:empty){display:block;font:14px/1.45 system-ui;color:#ffdcab;max-width:290px;margin:12px auto}
+#launchMessage .constil-intro-start{appearance:none;min-width:185px;min-height:43px;border:1px solid rgba(133,211,194,.57);border-radius:8px;padding:11px 26px;background:rgba(22,56,60,.49);color:#e1f7ed;font:600 11px/1.1 inherit;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(12px);box-shadow:0 0 25px rgba(110,202,185,.06);cursor:pointer;opacity:0;animation:ci135-invite 2s 2.2s forwards;transition:border-color .3s,background .3s,box-shadow .3s,transform .3s}
+#launchMessage .constil-intro-start:hover,#launchMessage .constil-intro-start:focus-visible{background:rgba(34,80,77,.76);border-color:#b1e9d8;box-shadow:0 0 25px rgba(120,225,199,.18);transform:translateY(-2px)}
+#launchMessage .constil-intro-start:disabled{opacity:.55;cursor:default}
+#launchMessage .constil-intro-note{color:#8aaea9;font-size:10px;letter-spacing:.11em;opacity:0;animation:ci135-invite 2s 3.1s forwards}
+@keyframes ci135-logo{from{opacity:.82;text-shadow:0 12px 26px #000b,5px 8px 0 #07141aa0}to{opacity:1;text-shadow:0 0 26px #6ce0c62c,8px 12px 0 #07141a85}}
+@keyframes ci135-caption{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes ci135-invite{from{opacity:0;filter:blur(5px);transform:translateY(7px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+/* Focus + XL is a single-column instrument layout, never a 3-column XL grid. */
+body.beta-focus .performance-grid,body.beta-focus:not(.compact-view) .performance-grid,body.beta-focus.compact-view .performance-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:none!important;gap:0!important;padding:8px 10px!important;min-width:0!important;overflow:hidden!important}
+body.beta-focus .performance-grid>.stage-center{grid-area:auto!important;grid-column:1!important;grid-row:1!important;min-width:0!important;width:100%!important;max-width:100%!important;display:flex!important;flex-direction:column!important}
+body.beta-focus .performance-grid .spatial-wheel,body.beta-focus .performance-grid .cosmic-encoder{display:none!important}
+body.beta-focus .stage-center>.canvaswrap,body.beta-focus.compact-view .stage-center>.canvaswrap,body.beta-focus:not(.compact-view) .stage-center>.canvaswrap{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:270px!important;flex:1 1 auto!important;height:auto!important;overflow:hidden!important}
+body.beta-focus .stage-center>.canvaswrap #sky{display:block;width:100%!important;height:100%!important;max-width:100%!important;aspect-ratio:auto!important}
+body.beta-focus .performance-rail{display:none!important}
+body.beta-focus .stage-center .xy-tools{max-width:calc(100% - 112px)!important}
+@media (max-width:920px){body.beta-focus .performance-grid{min-height: min(69dvh,680px)!important}body.beta-focus .stage-center>.canvaswrap,body.beta-focus:not(.compact-view) .stage-center>.canvaswrap{min-height:clamp(330px,64dvh,690px)!important;height:clamp(330px,64dvh,690px)!important;flex:0 0 auto!important}}
+@media(max-width:620px){body.beta-focus #launchMessage{inset:0!important;transform:none!important}body.beta-focus .performance-grid{padding:5px!important}body.beta-focus .stage-center>.canvaswrap{min-height:60dvh!important}#launchMessage .constil-intro-name{font-size:clamp(21px,7vw,34px)!important}}
+/* A stable little sweep dial: no native number spinner, consistent tick sizes. */
+#filterSweepControls{grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr)!important;gap:5px!important;align-items:stretch}
+#filterSweepControls button{border:1px solid #406563!important;border-radius:7px!important;background:rgba(24,56,58,.65)!important;color:#c1dfd6!important;font-weight:650!important;font-size:9px!important;letter-spacing:.05em;padding:8px 3px!important;min-height:34px!important;transition:background .2s,border-color .2s,color .2s}
+#filterSweepControls button:hover:not(:disabled),#filterSweepControls button:focus-visible{background:rgba(43,94,83,.82)!important;border-color:#94d0bf!important;color:#fff!important}
+#filterSweepControls button:disabled{opacity:.35!important;cursor:default}
+#filterSweepControls .sweep-time-wrap{position:relative;display:flex;align-items:center;justify-content:center;border:1px solid #406563;border-radius:7px;background:rgba(11,34,41,.9)}
+#filterSweepSeconds{width:100%!important;min-height:32px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:7px!important;font-size:13px!important;font-weight:700!important;padding:4px 13px 10px 4px!important;color:#d4ede2!important}
+#filterSweepControls .sweep-unit{position:absolute;bottom:3px;left:0;right:0;pointer-events:none;text-align:center;color:#80aaa2;font-size:8px;letter-spacing:.1em}
+@media(prefers-reduced-motion:reduce){body.constil-cinematic main>header,body.constil-cinematic .stagehead,body.constil-cinematic .harmony-disclosure,body.constil-cinematic .stage-center,body.constil-cinematic .performance-rail.left,body.constil-cinematic .performance-rail.right,body.constil-cinematic .stage-footer,body.constil-cinematic .desktop-dock,body.constil-cinematic .constil-audio-utility,#launchMessage .constil-intro-name,#launchMessage .constil-intro-caption,#launchMessage .constil-intro-start,#launchMessage .constil-intro-note{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}#launchMessage{transition:opacity .15s,visibility 0s linear .15s!important}}

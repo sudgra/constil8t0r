@@ -1,0 +1,13 @@
+
+#betaCommunity{display:none;position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:80;align-items:center;gap:4px}
+body.constil-started.living-preview #betaCommunity{display:flex}
+#betaCommunity #play211Feedback{position:static;inset:auto;min-height:32px}
+#betaCommunity .beta-support{border:0;background:transparent;color:#9aafaf;font:11px/1.3 system-ui;padding:5px 8px;min-height:32px;cursor:pointer;opacity:.8}
+#betaCommunity .beta-support:hover,#betaCommunity .beta-support:focus-visible{opacity:1;color:#d4eee5}
+#betaSupportDialog{box-sizing:border-box;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #526460;border-radius:12px;padding:24px;color:#dce7e3;background:#171e1d;font:14px/1.6 system-ui;text-align:left;box-shadow:0 12px 50px #0006}
+#betaSupportDialog::backdrop{background:#0b100f88}
+#betaSupportDialog h2{margin:0 0 12px;font:500 19px/1.3 system-ui;letter-spacing:0;color:#e5efeb}
+#betaSupportDialog p{margin:0 0 14px}
+#betaSupportDialog a{display:inline-block;color:#b9dfd0;text-decoration:underline;margin:4px 0 16px}
+#betaSupportDialog button{display:block;min-height:36px;margin-left:auto;background:transparent;border:1px solid #526460;border-radius:6px;color:#dce7e3;padding:6px 12px;font:inherit;cursor:pointer}
+@media(pointer:coarse){#betaCommunity .beta-support,#betaCommunity #play211Feedback{min-height:44px}}
