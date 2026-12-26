@@ -1,0 +1,80 @@
+#mcPanel,#mcField{position:fixed;z-index:450;user-select:none;touch-action:none}
+#mcPanel[hidden],#mcField[hidden],#mcPanel [hidden],#mcField [hidden]{display:none!important}
+#mcPanel{z-index:460;top:12vh;right:8vw;width:min(334px,97vw);max-height:91vh;overflow:auto;touch-action:pan-y;color:#d6e6e7;background:#101c28f7;border:1px solid #536577;border-radius:15px;font:12px system-ui;box-shadow:0 14px 48px #0005;backdrop-filter:blur(18px)}
+#mcPanel header,#mcPanel .mcLine,#mcStrip{display:flex;gap:6px;align-items:center}
+#mcPanel header{cursor:move;touch-action:none;border-bottom:1px solid #ffffff18;padding:9px 12px;letter-spacing:.08em}
+#mcPanel strong{flex:1;font-weight:500}
+#mcPanel .mcBody{display:grid;gap:12px;padding:13px}
+#mcPanel label{display:grid;gap:5px;color:#aabaca;flex:auto;font-size:11px}
+#mcPanel :is(input,select,button),#mcField button{margin:0;border:1px solid #ffffff20;border-radius:7px;background:#203040;color:inherit;font:12px system-ui;min-height:30px;padding:4px;cursor:pointer}
+#mcPanel input[type=number]{width:100%;min-width:0;cursor:ns-resize;font-variant-numeric:tabular-nums;touch-action:none;appearance:textfield}
+#mcPanel input::-webkit-inner-spin-button{appearance:none}
+#mcPanel :disabled{opacity:.38}
+#mcPanel button,#mcPanel select{flex:1}
+#mcPanel header button{flex:0 0 30px}
+#mcPanel button:hover,#mcPanel button[aria-pressed=true],#mcPanel #mcApply,#mcField .picked{background:#a4e1d4;color:#102629}
+#mcPanel output{color:#a4e1d4;font-size:11px}
+#mcPanel small{color:#95a9ba;line-height:1.45}
+#mcField{pointer-events:none}
+#mcField button{pointer-events:auto;touch-action:none;position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;color:#c4f3ed;background:#183239;cursor:move}
+#mcField button:before{content:'';position:absolute;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--w);height:var(--h);border:1px dashed #8ddbd960;border-radius:50%;background:radial-gradient(#8ddbd913,transparent 68%)}
+#mcField .lit{box-shadow:0 0 18px #8ddbd9a0}
+#livingNav .mcLaunch,.quick-links .mcLaunch{display:inline-flex!important;align-items:center;justify-content:center;font:11px system-ui!important;color:#9cdccc!important;min-width:36px}
+
+#mcField{overflow:visible;clip-path:inset(-22px -28px)}
+#mcGeometry{flex:3;min-width:0}
+#mcPanel .mcLine>label{flex:1 1 0}
+#mcPanel label:has(select){flex:2.25 1 0}
+#mcPanel #mcStrip button{min-width:0}
+#mcPanel #mcHint{color:#b2c6d4}
+#mcPanel{box-sizing:border-box;max-height:90dvh}
+#mcPanel select{width:100%;min-width:0}
+#mcPanel header{position:sticky;top:0;background:#101c28;z-index:1}
+#mcPanel #mcRoute{flex:1.45}
+#mcPanel .mcLine{min-width:0}
+#mcPanel input{box-sizing:border-box}
+#mcPanel label{min-width:0}
+#mcPanel select{max-width:100%}
+#mcPanel input[type=number]{user-select:text}
+#mcPanel button:focus-visible,#mcField button:focus-visible{outline:2px solid #eac187}
+
+#mcStrip button{position:relative;overflow:hidden}
+#mcStrip button:after{content:'';position:absolute;left:0;bottom:0;width:var(--signal,0%);height:3px;background:currentColor;transition:width 80ms linear}
+#mcPanel #mcSourceNote{line-height:1.25}
+#mcPanel .mcBody{gap:10px}
+#mcPanel #mcFx,#mcPanel #mcSource{font-size:11px}
+
+#mcField #mcPivot{font-size:20px;background:#10232ae6;color:#a4e1d4;border:1px dashed #a4e1d4;line-height:18px;cursor:grab}
+#mcField #mcPivot:active{cursor:grabbing}
+#mcField #mcPivot:before{display:none}
+#mcPanel #mcStation{align-items:end}
+#mcPanel #mcStation button{flex:0 0 55px}
+#mcPanel #mcStation label{white-space:nowrap}
+#mcPanel #mcStation{gap:4px}
+@media(max-width:350px){#mcPanel #mcStation label{font-size:10px}}
+
+#mcField #mcRadiusHandle{width:14px;height:14px;min-height:14px;min-width:14px;padding:0;border-radius:3px;background:#a4e1d4;border:2px solid #183239;cursor:nwse-resize}
+#mcField #mcRadiusHandle:before{display:none}
+#mcField button.picked:before{border:1px solid #a4e1d4aa}
+
+#mcStrip button{padding:3px 0 6px;line-height:1.2;font-variant-numeric:tabular-nums}
+#mcStrip button:before{content:attr(data-output);display:block;font-size:10px;opacity:.8;order:2}
+#mcPanel #mcStrip button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+body.spatialXY :is(.axisX,#xAxisLegend){display:none!important}
+body #mcField{z-index:15}
+body #mcPanel{z-index:720}
+body .mcLaunch{position:relative}
+body .mcLaunch:before,body .mcLaunch:after{display:none!important}
+body .mcLaunch .mcMark{display:inline-flex!important;align-items:center;gap:3px;font:600 11px system-ui!important;color:#b2ded7!important}
+body.spatialOn .mcMark:after{content:'';width:6px;height:6px;border-radius:50%;background:#7ff2ab;box-shadow:0 0 6px #71ffad88}
+#mcPanel .mcBody{gap:9px}
+#mcPanel details{font:11px system-ui;color:#a5bdbf;cursor:pointer}
+#mcPanel label,#mcPanel select{min-width:0;max-width:100%}
+#mcPanel #mcFx{width:100%}
+#mcPanel #mcSpeed{float:right}
+#mcPanel #mcHz{appearance:none;display:block;width:100%;height:22px;min-height:0;padding:0;border:0;background:linear-gradient(90deg,#354650 min(50%,var(--edge)),#8bdcc9 min(50%,var(--edge)) max(50%,var(--edge)),#354650 max(50%,var(--edge))) center/100% 5px no-repeat!important;touch-action:none}
+#mcHz::-webkit-slider-thumb{appearance:none;width:11px;height:18px;border-radius:4px;background:#91e0cd}
+#mcHz::-webkit-slider-runnable-track{background:transparent!important}
+#mcPanel #mcCount:focus:not(:focus-visible){outline:none!important}
+html body.spatialOn #livingLoopPanel{background-color:#141919!important}
+html body #livingNav button.mcLaunch::before,html body #livingInspector .quick-links button.mcLaunch::before{display:none!important}

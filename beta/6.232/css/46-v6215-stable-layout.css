@@ -1,0 +1,30 @@
+
+#fieldKeys{overflow-anchor:none}
+#fieldKeys #adsrSculpture{transform-origin:bottom center}
+#fieldKeys .keys{flex-shrink:0!important}
+#fieldKeys,#livingInspector,#livingLoopPanel,#loopMonitor{overflow-anchor:none}
+
+body.living-preview .gravity-wheel.discover{outline:none!important;box-shadow:none!important;animation:none!important}
+
+.env-intro,.phrase-bank,#livingLoopPanel #deckOptions,#livingLoopPanel #deckSize,#livingLoopPanel #deckJump,#livingLoopPanel #deckFold{display:none!important}
+#livingLoopPanel #livingLoopClose{font-size:22px!important;min-width:32px!important}
+html body.living-preview #livingInspector .quick-links{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+html body.living-preview #livingInspector .quick-links button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;font-size:11px!important;text-align:left!important;padding:7px 9px!important;min-height:34px!important}
+html body.living-preview #livingInspector .quick-links button::before{flex:0 0 18px;font-size:16px!important;text-align:center}
+html body.living-preview #livingInspector .quick-links button::after{display:none!important}
+
+#livingLoopMinimize{font-size:21px!important;min-width:32px!important}#loopMonitor header button{white-space:nowrap}body:not([data-living-phrase-open]) #loopMonitor:not([hidden]){visibility:visible}
+/* Keep the draggable orb centered: only its inner star pattern responds to scroll. */.morph-orb{rotate:none!important}.morph-orb::after{rotate:var(--morph-scroll-angle,0deg);transition:rotate .22s ease-out}body.living-preview #playTools{z-index:155!important}body #fieldContext{z-index:180!important}@media(prefers-reduced-motion:reduce){.morph-orb::after{transition:none!important}}
+
+html body #textureControl{grid-template-columns:max-content minmax(0,1fr) 44px;gap:12px;padding:8px 10px;border:1px solid rgba(123,203,186,.22);border-radius:8px;background:var(--inset,#14242b);align-items:center}
+html body #textureControl>span{font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;color:var(--accent,#9de6d1)}
+html body #textureControl>output{font-size:12px;color:var(--accent,#9de6d1)}
+html body #textureControl>input[type=range]{appearance:none!important;-webkit-appearance:none!important;min-height:32px;height:32px;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;cursor:ew-resize}
+html body #textureControl>input::-webkit-slider-runnable-track{height:6px;border-radius:8px;border:1px solid #78cdbd55;background:linear-gradient(to right,#73c9b5 0%,#a2e8d5 var(--loop-morph-fill,0%),#263c43 var(--loop-morph-fill,0%),#263c43 100%)}
+html body #textureControl>input::-moz-range-track{height:6px;border-radius:8px;border:1px solid #78cdbd55;background:#263c43}
+html body #textureControl>input::-moz-range-progress{height:6px;border-radius:8px;background:#8adbc4}
+html body #textureControl>input::-webkit-slider-thumb{-webkit-appearance:none!important;width:13px;height:20px;margin-top:-8px;border-radius:4px;border:1px solid #b6f0df;background:#8adbc4;box-shadow:0 0 9px #79d8be55}
+html body #textureControl>input::-moz-range-thumb{width:11px;height:18px;border-radius:4px;border:1px solid #b6f0df;background:#8adbc4;box-shadow:0 0 9px #79d8be55}
+html body #textureControl>input:focus-visible{outline:1px solid #8adbc4;outline-offset:2px}
+
+html body.living-preview #livingNav #liveMixRecord{color:#e2a2a3!important}html body.living-preview #livingNav #liveMixRecord[aria-pressed=true]{color:#ffb1b1!important;background:#793e49!important;border-color:#d98794!important}#liveMixRecord .record-stop{display:none}#liveMixRecord[aria-pressed=true] .record-dot{display:none}#liveMixRecord[aria-pressed=true] .record-stop{display:block}@media(max-width:680px){html body.living-preview.constil-started #livingNav{grid-template-columns:repeat(6,minmax(0,1fr))}}

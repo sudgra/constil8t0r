@@ -1,0 +1,7 @@
+
+
+#orion162-settings{display:grid;gap:7px;padding:8px;max-width:230px;font:11px/1.4 system-ui;color:inherit}
+#orion162-settings a{color:inherit;text-decoration:underline}#orion162-settings button{white-space:normal!important;text-align:left}
+body.expand162-transition .canvaswrap{transition:height 1.4s cubic-bezier(.25,.7,.25,1),min-height 1.4s cubic-bezier(.25,.7,.25,1),opacity .7s ease!important}
+body.expand162-transition .stage-center{transition:opacity .7s ease!important}
+@media(prefers-reduced-motion:reduce){body.expand162-transition .canvaswrap,body.expand162-transition .stage-center{transition:none!important}}

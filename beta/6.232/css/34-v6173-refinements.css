@@ -1,0 +1,7 @@
+
+.gravity-wheel::before{inset:-22% -35px -22% -155px;border-radius:0;background:radial-gradient(ellipse 42% 34% at 76% 48%,rgba(112,222,199,.27),rgba(70,151,155,.10) 55%,transparent 100%),radial-gradient(ellipse 34% 39% at 67% 66%,rgba(77,119,178,.15),transparent 100%);opacity:calc(.24 + var(--gravity-glow)*.65);filter:none;pointer-events:none}
+.gravity-wheel::after{inset:-10% -18px -10% -100px;border-radius:0;background:radial-gradient(ellipse 38% 36% at 78% 40%,rgba(182,238,215,.15),transparent 100%);opacity:calc(.16 + var(--gravity-glow)*.62);pointer-events:none}
+.gravity-wheel .gravity-fill{width:24px;right:3px;border-radius:0;background:radial-gradient(ellipse 50% 50% at center,rgba(132,226,200,.55),rgba(100,185,173,.14) 60%,transparent 100%);box-shadow:none;mask-image:linear-gradient(transparent,black 22%,black 78%,transparent)}
+.gravity-wheel .gravity-track{opacity:.28}
+body[data-instrument-style=monograph] .gravity-wheel::before,body[data-instrument-style=monograph] .gravity-wheel::after,body[data-instrument-style=monograph] .gravity-wheel .gravity-fill{filter:grayscale(1)}
+@media(min-width:921px){body.constil-started:not(.beta-focus):has(#harmonyStripContent:not([hidden])) main>.brand-header{display:none!important}body.constil-started:not(.living-preview):not(.compact-view):not(.beta-focus) .harmony-disclosure{display:block!important;flex-shrink:0;min-width:0}body.constil-started:not(.compact-view) .harmony-strip-toggle{padding-right:100px}}

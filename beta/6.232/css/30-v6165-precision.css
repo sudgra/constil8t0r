@@ -1,0 +1,15 @@
+
+#orion163{background:#101317!important}body[data-instrument-style=monograph] #orion163{background:#101010!important}
+#orion163 .orion163-photo{mask-image:radial-gradient(ellipse at center,transparent 35%,#0003 58%,#000 100%);-webkit-mask-image:radial-gradient(ellipse at center,transparent 35%,#0003 58%,#000 100%)}
+#orion163 .orion163-layer{background:radial-gradient(ellipse at 9% 18%,#386c7866,transparent 34%),radial-gradient(ellipse at 94% 85%,#80584c55,transparent 35%);animation-duration:34s;will-change:transform,opacity}
+#orion163 .orion163-layer+.orion163-layer{display:none}
+body.constil-started :is(.rail-group,.panel,.xy-tools,.xy-performance-bar,.session-tools){box-shadow:none!important;border-radius:4px!important;border-color:#343b40!important}
+body.constil-started .rail-group{background:#181d21!important}body[data-instrument-style=monograph].constil-started .rail-group{background:#171717!important}
+body.constil-started .xy-performance-bar{background:#171c20f5!important;backdrop-filter:none!important}
+body[data-instrument-style=monograph] :is(#release,#releaseCluster,#releaseAll,.xy-performance-bar [data-quick="release"],.xy-performance-bar [data-quick="all"]){color:#f2b4a7!important;border-color:#9c625b!important;background:#382725!important}
+body[data-instrument-style=monograph] :is(#releaseAll,.xy-performance-bar [data-quick="all"]){background:#57322e!important;color:#ffe1d8!important}
+#expand163Hint{position:fixed!important;top:18px!important;right:18px!important;bottom:auto!important;z-index:9999!important;background:#e2e8e4!important;color:#17221f!important;border:1px solid #fff!important;padding:13px 18px!important;font-size:13px!important;font-weight:650!important;box-shadow:0 4px 20px #0006!important;animation:hint165 18s ease both!important}
+.expand163-pulse{animation:pulse165 1.6s ease-in-out 7!important}@keyframes pulse165{50%{outline:2px solid #d5e8df;outline-offset:3px;background:#50655e;color:white}}@keyframes hint165{0%,100%{opacity:0}4%,94%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#expand163Hint,.expand163-pulse{animation:none!important}}
+
+body.constil-started .brand-lockup[role=button]{cursor:pointer} .brand-lockup[role=button]:focus-visible{outline:1px solid #9ed5c9;outline-offset:4px} #voiceLimit166{position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:90;max-width:85%;padding:8px 12px;background:#20262b;color:#eee;border:1px solid #74635b;border-radius:4px;font-size:12px;pointer-events:none;text-align:center}#voiceLimit166[hidden]{display:none}

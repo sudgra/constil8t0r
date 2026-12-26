@@ -1,0 +1,20 @@
+
+#panel-harmony .panelhead{cursor:grab;touch-action:none}
+#panel-harmony .panelhead:active{cursor:grabbing}
+#panel-harmony .panelhead button{cursor:pointer}
+
+
+.xy-harmony-launcher{position:absolute;z-index:90;width:min(295px,calc(100% - 14px));box-sizing:border-box;padding:11px;border:1px solid rgba(133,229,199,.65);border-radius:13px;background:linear-gradient(150deg,rgba(18,43,51,.98),rgba(12,26,40,.98));box-shadow:0 12px 32px rgba(0,0,0,.62),0 0 25px rgba(81,205,172,.08);color:#daf7ec;backdrop-filter:blur(16px)}
+.xy-harmony-launcher[hidden]{display:none!important}
+.xy-harmony-launcher .launch-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-size:10px;font-weight:800;letter-spacing:.13em;color:#a6e9d2}
+.xy-harmony-launcher .launch-head button{font-size:10px;border:0;background:transparent;color:#9ebfb9;padding:3px 4px;cursor:pointer}
+.xy-harmony-launcher .launch-select{width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border:1px solid #679789;background:#112c37;color:#e4fff5;border-radius:8px;font-size:12px;cursor:pointer}
+.xy-harmony-launcher .launch-hint{margin:5px 0 9px;color:#8daea9;font-size:9px}
+.xy-harmony-launcher .launch-actions{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+.xy-harmony-launcher .launch-actions button{border:1px solid #578677;border-radius:7px;background:#1a3b43;color:#d9f9ee;cursor:pointer;padding:9px 10px;font-weight:700;font-size:11px}
+.xy-harmony-launcher .launch-actions .launch-play{background:#2b7463;border-color:#94e3ca;color:#f5fff9}
+.xy-harmony-launcher .launch-actions button:disabled{opacity:.42;cursor:default}
+.xy-harmony-launcher .launch-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.xy-harmony-launcher .launch-state{font-size:10px;color:#8fc8b9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.xy-harmony-launcher .launch-studio{font-size:10px;border:1px solid #3e6e69;background:#16323a;color:#a4e7d4;border-radius:6px;padding:5px 9px;white-space:nowrap;cursor:pointer}
+.xy-harmony-launcher button:hover{border-color:#c3ffe8}
