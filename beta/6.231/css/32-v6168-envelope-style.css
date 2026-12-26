@@ -1,0 +1,4 @@
+
+#adsrShape .adsr-point,#envelopeEditorSvg .adsr-point{stroke-width:2.5;transition:fill .12s,stroke .12s}
+#adsrShape .adsr-point:hover,#envelopeEditorSvg .adsr-point:hover,.adsr-point.env-active{fill:#fff;stroke:#e6bb86;stroke-width:4!important}
+.env168-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0}.env168-values label{min-width:0;font-size:10px;text-align:center}.env168-values input{width:100%;min-width:0;box-sizing:border-box;font-size:12px;padding:4px 1px;text-align:center;color:inherit;background:rgba(127,127,127,.09);border:1px solid rgba(127,127,127,.35);border-radius:4px}

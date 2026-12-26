@@ -1,0 +1,23 @@
+
+body.living-preview #touchPalette{display:none!important}
+body #livingLoopPanel .phrase-bank{display:block!important;padding:10px;margin-top:12px}
+
+
+#livingLoopLaunch,#livingLoopTouch{min-height:44px;font:inherit;white-space:normal}
+body.living-preview[data-living-open=create] #livingLoopTouch{display:none!important}
+#livingLoopPanel{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:605;box-sizing:border-box;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:14px;border:1px solid #536e70;border-radius:12px;background:#18242df8;color:#d9e8e4;font:14px/1.45 system-ui,sans-serif;box-shadow:0 12px 36px #0008}
+body.living-preview #livingLoopPanel{top:calc(var(--living-header) + 8px);max-height:calc(100dvh - var(--living-header) - var(--living-bottom) - 16px)}
+#livingLoopPanel[hidden]{display:none!important}
+#livingLoopPanel header,#livingLoopPanel .loop-slot{display:flex;align-items:center;gap:6px;justify-content:space-between}
+#livingLoopPanel header strong{font-size:15px}
+#livingLoopPanel p{margin:8px 0;color:inherit;font-size:12px}
+#livingLoopPanel button{min-height:44px;min-width:44px;font:inherit;color:inherit;white-space:normal;padding:5px 8px}
+#livingLoopPanel .loop-slot{padding:5px 0;border-top:1px solid #536e7055}
+#livingLoopPanel .loop-slot span{flex:1;min-width:0;font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:360px){#livingLoopPanel .loop-slot{gap:4px}#livingLoopPanel .loop-slot button{padding-inline:4px}}
+#livingLoopPanel button[data-state=recording]{color:#ffb6b0;border-color:#bc7974}
+#livingLoopPanel button[data-state=playing]{color:#a7e7d2;border-color:#78ab9d}
+#livingLoopPanel label{display:flex;align-items:center;gap:8px;min-height:44px}
+#livingLoopPanel input[type=checkbox]{width:20px;height:20px}
+#livingLoopPanel button:focus-visible{outline:2px solid #d2e7dc;outline-offset:2px}
+body[data-instrument-style=monograph] #livingLoopPanel{background:#242424;color:#eee;border-color:#666}

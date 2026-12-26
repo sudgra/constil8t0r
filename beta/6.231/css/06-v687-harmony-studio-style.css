@@ -1,0 +1,18 @@
+
+#panel-harmony{width:min(980px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:min(85dvh,850px)!important}
+#panel-harmony .panel-body{overflow-y:auto;overscroll-behavior:contain}
+#panel-sequencer{display:none!important}
+#panel-harmony .harmony-studio-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:14px;align-items:start;padding:9px}
+#panel-harmony .studio-chord-column,#panel-harmony .studio-seq-column{min-width:0;background:rgba(22,39,49,.46);border:1px solid rgba(123,209,187,.17);border-radius:11px;padding:12px}
+#panel-harmony .studio-column-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;border-bottom:1px solid rgba(129,198,181,.24);padding-bottom:10px;font-size:12px;letter-spacing:.08em;color:#9be7ce}
+#panel-harmony .studio-column-title span{font-size:10px;font-weight:400;letter-spacing:0;color:#91aaa9}
+#panel-harmony .studio-chord-column>.section,#panel-harmony .studio-seq-column>.section{margin-bottom:10px}
+#panel-harmony .harmony-mini-macros{margin:0 0 12px}
+#panel-harmony .studio-seq-column input,#panel-harmony .studio-seq-column select{max-width:100%}
+.xy-harmony-mini{position:absolute;z-index:65;right:13px;top:56px;width:232px;padding:11px 12px;border-radius:12px;border:1px solid rgba(121,225,199,.6);background:rgba(15,31,43,.97);box-shadow:0 12px 34px #0009;color:#b9e8dc;backdrop-filter:blur(16px)}
+.xy-harmony-mini[hidden]{display:none!important}
+.xy-harmony-mini .mini-top{font-size:10px;letter-spacing:.12em;font-weight:750;margin-bottom:8px;color:#92e9d0}
+.xy-harmony-mini label{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;font-size:10px;margin:9px 0}
+.xy-harmony-mini label input{grid-column:1/3;width:100%;accent-color:#72dfc4}
+.xy-harmony-mini label output{color:#e6fff6;font-size:11px;font-variant-numeric:tabular-nums}
+@media(max-width:850px){#panel-harmony .harmony-studio-layout{grid-template-columns:1fr}#panel-harmony{max-height:80dvh!important}}

@@ -1,0 +1,23 @@
+constil8t0R 6.231 — public beta candidate
+A spatial harmonic synthesizer by Motta Space.
+Click to begin, or select Tutorial. Headphones or moderate speaker levels recommended.
+Play and Studio, Looper, recording, granular FX, existing session import/export and all prior musical controls are retained. The 128-voice experimental option is not offered in this beta; 64 standard and 76 extended remain.
+Donate: optional support through the itch.io page; there is no configured payment link inside the instrument. Feedback opens the existing Google Form separately.
+Browser/iframe permissions may restrict microphone, MIDI, audio recording and local storage. Test them before using for a performance.
+Online: https://sudgra.github.io/constil8t0r/
+Portfolio: https://motta-space.github.io/
+This build is a beta, not a fully cross-browser-validated release.
+
+6.230 Spatial beta
+Open MC. For headphones choose Preview and Apply. In Fields drag a receiver or scroll its radius. Orbit uses signed Hz, with zero holding position. Linear sweeps across the row with equal-power crossfades. Receiver input slots follow the current voice list. Out swaps physical output assignments. Save or load a JSON patch. Loading returns to stereo before you choose the next output.
+Discrete requires a browser and interface exposing the chosen count. Test each output at low monitor gain. The recorder always captures the original stereo mix. Use HTTPS or localhost for AudioWorklet.
+
+6.227 · Saved slots 1–8 and signed orbit phase reload. Out swaps survive compatible speaker-count changes. The receiver level now trims processed tails too. Freeze waits for a signal before locking its spectrum. The channel test tone bypasses receiver level and follows master volume.
+
+6.228 · Inputs are remembered separately for each layout. A layout inherits the current assignments on its first visit. Older patches load with their saved receiver inputs. Each speaker can take a fixed Loop or shared FX return (L, R, or mono) instead of spatial voices. Choose two receivers for stereo returns. Master Out controls every channel, Live Synth controls live voices and shared FX, and loop channel levels control loop playback. Receiver level and processing apply to each return. The strip meters show pre-master peaks. Switch a frozen input to Off to release it.
+
+6.229 · The square on a selected field resizes it. In Orbit, drag ⊕ to move the group, scroll it to change size, or edit the center and size numerically. The orbit automatically scales down near the edges. Center restores the default location and size. Ring redistributes the speakers. Escape cancels a speaker drag. Saved patches include station settings and phase. Fixed the false rejection and incomplete phase restore when loading a valid patch.
+
+6.230 · The second line on each receiver button shows the physical output assignment. Changing Out crossfades to the new routing in 15 ms without restarting the processor. Reapplying the active mode preserves the current freeze. Changing the speaker count or switching modes between Preview, Discrete and Stereo still rebuilds routing.
+
+6.231 · Unavailable Discrete routing keeps an active Preview playing. Increasing speaker count beyond an active device's limit is rejected before rerouting. A reused voice input starts at zero gain instead of inheriting the previous speaker mix. Numeric drag respects pointer ownership. The panel stays in view as controls expand. Delayed worker errors after tab changes no longer stop a replacement clock.

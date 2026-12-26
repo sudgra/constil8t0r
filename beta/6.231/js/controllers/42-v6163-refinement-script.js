@@ -1,0 +1,1 @@
+(()=>{const sky=document.getElementById('sky');if(!sky)return;const bg=document.createElement('div');bg.id='orion163';bg.setAttribute('aria-hidden','true');bg.innerHTML='<div class="orion163-photo"><div class="orion163-layer"></div><div class="orion163-layer"></div></div>';sky.before(bg);})();
