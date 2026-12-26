@@ -1,0 +1,18 @@
+
+body #orion163{opacity:0!important;visibility:visible!important;transition:opacity 4.8s ease-in-out!important;background:transparent!important}
+body.constil-voices-emerging #orion163,body.constil-started #orion163{opacity:1!important;visibility:visible!important}
+body #orion163 .orion163-photo{transition:opacity 2s ease!important}
+body.orion163-visible #orion163 .orion163-photo{opacity:.82!important}
+body[data-instrument-style=monograph].orion163-visible #orion163 .orion163-photo{opacity:.65!important}
+body #orion163 .orion163-layer{animation:orbit169 72s linear infinite!important;animation-play-state:running!important;inset:-35%;background:radial-gradient(ellipse at 18% 29%,#416e8055,transparent 31%),radial-gradient(ellipse at 78% 79%,#97654b55,transparent 32%),radial-gradient(ellipse at 76% 18%,#535f8250,transparent 25%)!important;will-change:transform}
+body #orion163 .orion163-layer+.orion163-layer{display:none!important}
+@keyframes orbit169{0%{transform:rotate(0deg) scale(1.05)}100%{transform:rotate(360deg) scale(1.05)}}
+body:is(.constil-await-begin,.constil-await-cluster,.constil-first-reveal,.constil-started) .canvaswrap{background:#101317!important;transition:background-color 4s ease,border-color 4s ease!important}
+body[data-instrument-style=monograph] .canvaswrap{background:#101010!important}
+body.constil-await-begin .canvaswrap,body.constil-await-cluster:not(.constil-voices-emerging) .canvaswrap{background:transparent!important}
+body:is(.constil-await-cluster,.constil-first-reveal) .canvaswrap::before,body:is(.constil-await-cluster,.constil-first-reveal) .canvaswrap::after{transition:opacity 4.8s ease!important}
+body.constil-first-reveal .canvaswrap::before,body.constil-first-reveal .canvaswrap::after{opacity:0!important}
+@media(prefers-reduced-motion:reduce){body #orion163 .orion163-layer{animation:none!important}body #orion163{transition:none!important}}
+
+
+.env170-zone{fill:currentColor;opacity:0;pointer-events:all;cursor:ns-resize;touch-action:none}.env170-zone:hover,.env170-zone.active{opacity:.075}.env170-label{font-size:9px;fill:currentColor;opacity:.65;pointer-events:none;text-anchor:middle}.env170-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:5px 0}.env170-strip button{min-width:0;padding:7px 2px;touch-action:none;cursor:ns-resize;font-size:10px;line-height:1.5}.env170-strip button span{display:block;font-variant-numeric:tabular-nums;font-size:11px}.env170-strip button.active{outline:1px solid currentColor}.env170-help{font-size:9px;opacity:.65;text-align:center;margin:3px 0}

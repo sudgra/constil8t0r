@@ -1,0 +1,10 @@
+
+/* Reverse keeps the chord data in reversed order and mirrors the visual
+   row; active step indicators now traverse right-to-left. */
+#transportSteps.reverse-playback,#sequenceSteps.reverse-playback{flex-direction:row-reverse}
+#sequenceReverse.active{color:#d8fff1!important;border-color:#94e7c7!important;background:rgba(55,123,107,.36)!important}
+#panel-harmony .studio-sequence-macros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px;padding:10px;border:1px solid rgba(123,209,187,.27);background:rgba(24,56,60,.44);border-radius:9px}
+#panel-harmony .studio-sequence-macros label{display:grid;gap:5px;min-width:0;font-size:10px;font-weight:700;letter-spacing:.07em;color:#a6e2d4}
+#panel-harmony .studio-sequence-macros label output{float:right;color:#e2fff0;font-variant-numeric:tabular-nums;letter-spacing:0;font-weight:500}
+#panel-harmony .studio-sequence-macros input{width:100%;margin:0;accent-color:#83d9bb}
+@media(max-width:420px){#panel-harmony .studio-sequence-macros{grid-template-columns:1fr}}
