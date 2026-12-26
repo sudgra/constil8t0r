@@ -1,0 +1,3 @@
+
+.xy-release-hold-hud{position:fixed;z-index:9999;min-width:118px;transform:translate(-50%,-100%);pointer-events:none;border:1px solid rgba(255,136,137,.55);border-radius:9px;padding:6px 9px;background:rgba(30,26,38,.95);color:#ffd9d9;box-shadow:0 7px 20px #0009;text-align:center;backdrop-filter:blur(14px)}
+.xy-release-hold-hud[hidden]{display:none!important}.xy-release-hold-hud .release-hud-label{font-size:8px;font-weight:700;letter-spacing:.1em;opacity:.83}.xy-release-hold-hud .release-hud-time{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;margin:2px 0;color:#ffe8de}.xy-release-hold-hud .release-hud-help{font-size:8px;opacity:.7}.release-holding{outline:2px solid rgba(255,134,141,.65)!important;outline-offset:2px!important;touch-action:none}

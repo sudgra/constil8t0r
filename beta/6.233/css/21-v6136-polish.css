@@ -1,0 +1,77 @@
+
+/* Keep layout allocated before the first note: no resize or panel teleport. */
+body.constil-await-begin .performance-rail,body.constil-await-cluster .performance-rail,body.constil-await-begin .desktop-dock,body.constil-await-cluster .desktop-dock,body.constil-await-begin .constil-audio-utility,body.constil-await-cluster .constil-audio-utility,body.constil-await-begin .stage-footer,body.constil-await-cluster .stage-footer,body.constil-await-begin .harmony-disclosure,body.constil-await-cluster .harmony-disclosure,body.constil-await-begin .controls,body.constil-await-cluster .controls,body.constil-await-begin .floating-keyboard,body.constil-await-cluster .floating-keyboard,body.constil-await-begin .xy-performance-bar,body.constil-await-cluster .xy-performance-bar,body.constil-await-begin .xy-tools,body.constil-await-cluster .xy-tools,body.constil-await-begin .session-tools,body.constil-await-cluster .session-tools{opacity:0!important;visibility:hidden!important;pointer-events:none!important;animation:none!important}
+body.constil-await-begin #launchMessage{position:fixed!important;z-index:9999!important;inset:0!important;background:rgba(7,15,23,.55)!important}
+body.constil-await-cluster #launchMessage{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@keyframes firstPanel136{from{opacity:0}to{opacity:1}}
+body.constil-first-reveal .performance-rail,body.constil-first-reveal .desktop-dock,body.constil-first-reveal .constil-audio-utility,body.constil-first-reveal .stage-footer,body.constil-first-reveal .harmony-disclosure,body.constil-first-reveal .controls,body.constil-first-reveal .floating-keyboard,body.constil-first-reveal .xy-performance-bar,body.constil-first-reveal .xy-tools,body.constil-first-reveal .session-tools{animation:firstPanel136 2.8s .25s both ease-in-out!important}
+body[data-instrument-style=monograph] :is(.stage,.stagehead,.harmony-disclosure,.performance-grid,.rail-group,.panel,.panelhead,.panel-body,.floating-keyboard,.desktop-dock,.constil-audio-utility,.xy-tools,.xy-performance-bar,.session-tools,.morph-panel,.voice-mini-edit,.dj-filter,.delay-controls,.keyboard-scope,.live-keyboard-panel,#constilStyleMenu){background:#101010!important;border-color:#393939!important;color:#ddd!important}
+body[data-instrument-style=monograph] button:not([data-main-wave]),body[data-instrument-style=monograph] select{background:#181818!important;border-color:#454545!important;color:#ddd!important}
+body[data-instrument-style=monograph] button:not([data-main-wave]):is(.active,[aria-pressed=true]){background:#353535!important;border-color:#aaa!important;color:#fff!important}
+body[data-instrument-style=monograph] input[type=range]{accent-color:#aaa!important}
+body[data-instrument-style=monograph] .fx-fill{filter:grayscale(1)}
+body[data-instrument-style=porcelain] .brand-lockup :is(.logo-lens,.logo-lens-copy){display:none!important}
+body[data-instrument-style=porcelain] .brand-lockup::after,body[data-instrument-style=porcelain] .brand-wordmark::after{display:none!important}
+body[data-instrument-style=porcelain] .brand-lockup svg{mix-blend-mode:normal!important}
+@media(prefers-reduced-motion:reduce){body.constil-first-reveal *{animation-duration:.01ms!important;animation-delay:0ms!important}}
+
+
+/* Preserve geometry throughout onboarding; hide controls without changing layout. */
+body:is(.constil-await-begin,.constil-await-cluster) :is(main>header,.stagehead,.harmony-disclosure,.performance-rail,.stage-footer,.desktop-dock,.constil-audio-utility,.constil-recorder,.controls,.floating-keyboard,.keyboard-popover,.xy-performance-bar,.xy-tools,.session-tools,.morph-panel,.xy-harmony-mini,.xy-harmony-launcher,.spatial-wheel,.outer-nebula,.overhint,.gravity-wheel,.footer){opacity:0!important;visibility:hidden!important;pointer-events:none!important;animation:none!important}
+body:is(.constil-await-begin,.constil-await-cluster) .canvaswrap>*:not(#sky):not(#launchMessage):not(.voice-mini-edit){visibility:hidden!important;pointer-events:none!important}
+body:is(.constil-await-begin,.constil-await-cluster) #sky{pointer-events:none!important}
+body.constil-await-begin #launchMessage{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;background:transparent!important;animation:none!important}
+body.constil-await-begin #launchMessage .constil-intro-start{animation:v135fade 1.6s .2s both!important;transform:none!important;transition:opacity .45s ease,background .2s ease!important}
+body.constil-button-leaving #launchMessage .constil-intro-start{animation:none!important;opacity:0!important;pointer-events:none!important}
+body.constil-await-cluster #sky{animation:none!important}
+body.constil-first-reveal :is(main>header,.stagehead,.harmony-disclosure,.performance-rail,.stage-footer,.desktop-dock,.constil-audio-utility,.constil-recorder,.controls,.floating-keyboard,.keyboard-popover,.xy-performance-bar,.xy-tools,.session-tools,.voice-mini-edit,.morph-panel,.xy-harmony-mini,.xy-harmony-launcher,.spatial-wheel,.outer-nebula,.overhint,.gravity-wheel,.footer){animation:firstPanel136 .9s ease-in-out both!important}
+body.constil-first-reveal .desktop-dock{transform:translateX(-50%)!important}
+@media(prefers-reduced-motion:reduce){body.constil-await-begin #launchMessage .constil-intro-start,body.constil-await-cluster #sky,body.constil-first-reveal *{animation:none!important}}
+
+
+@keyframes panelFade138{from{opacity:0}to{opacity:1}}
+body.constil-await-cluster.constil-voices-emerging .stagehead{visibility:hidden!important;opacity:0!important;animation:none!important;pointer-events:none!important}
+body.constil-await-cluster.constil-voices-emerging .stagehead > :not(h2){visibility:hidden!important}
+body.constil-first-reveal.constil-voices-emerging .stagehead > :not(h2){animation:none!important}
+body.constil-started :is(.controls>.panel:not(.is-hidden),.voice-mini-edit:not([hidden]),.keyboard-popover:not([hidden]),.morph-panel:not([hidden]),.xy-harmony-mini:not([hidden]),.xy-constellation-picker:not([hidden]),.xy-spawn-picker:not([hidden]),#constilStyleMenu:not([hidden])){animation:panelFade138 .22s ease-out both}
+@media(prefers-reduced-motion:reduce){body.constil-started :is(.controls>.panel,.voice-mini-edit,.keyboard-popover,.morph-panel,.xy-harmony-mini,.xy-constellation-picker,.xy-spawn-picker,#constilStyleMenu),body.constil-voices-emerging :is(.stagehead,.voice-mini-edit,.stagehead > :not(h2)){animation:none!important}}
+
+
+/* Keep the same canvas and layout; only reveal the surrounding chrome. */
+body:is(.constil-await-begin,.constil-await-cluster) main>header.brand-header{opacity:1!important;visibility:visible!important;animation:none!important;pointer-events:none!important}
+body:is(.constil-await-begin,.constil-await-cluster) :is(.stage,.performance-grid,.stage-center){background:transparent!important;border-color:transparent!important;box-shadow:none!important;outline:none!important}
+body:is(.constil-await-begin,.constil-await-cluster) .canvaswrap{border-color:transparent!important;box-shadow:none!important;outline:none!important;background:transparent!important}
+body:is(.constil-await-begin,.constil-await-cluster) .canvaswrap::before,body:is(.constil-await-begin,.constil-await-cluster) .canvaswrap::after{opacity:0!important}
+body:is(.constil-await-begin,.constil-await-cluster,.constil-first-reveal) #sky{animation:none!important;opacity:1!important;transition:none!important}
+body.constil-await-begin #launchMessage{position:absolute!important;inset:0!important;background:transparent!important}
+body.constil-await-begin #launchMessage .constil-intro-start{font:500 12px/1.3 system-ui,sans-serif!important;letter-spacing:.14em!important;min-height:44px;border-radius:4px!important;border:1px solid #769e96!important;background:#10252cdd!important;box-shadow:0 0 28px #72c6b512!important;transform:none!important}
+body.constil-await-begin #launchMessage .constil-intro-start:hover{background:#1b3c40!important;border-color:#c3e8dc!important;box-shadow:0 0 28px #72c6b52b!important;transform:none!important}
+body.constil-first-reveal main>header.brand-header{animation:none!important;opacity:1!important}
+body.constil-first-reveal :is(.stage,.performance-grid,.stage-center,.canvaswrap){transition:background-color 2.4s ease,border-color 2.4s ease,box-shadow 2.4s ease!important}
+@media(prefers-reduced-motion:reduce){body.constil-first-reveal :is(.stage,.performance-grid,.stage-center,.canvaswrap){transition:none!important}}
+
+
+body.constil-await-begin .voice-mini-edit,body.constil-await-cluster .voice-mini-edit{visibility:hidden!important;opacity:0!important;pointer-events:none!important;animation:none!important}
+body.constil-first-reveal.constil-voices-emerging .stagehead{animation:firstPanel136 .9s ease-in-out both!important}
+@media(prefers-reduced-motion:reduce){body.constil-first-reveal.constil-voices-emerging .stagehead,body.constil-await-cluster.constil-voices-emerging .voice-mini-edit:not([hidden]){animation:none!important}}
+
+
+body.constil-await-begin #launchMessage::before{content:"";position:absolute;inset:8%;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#b5f7e51c,transparent 35%),repeating-conic-gradient(from 25deg at 50% 50%,transparent 0deg 17deg,#8ddbc909 19deg,transparent 22deg 36deg);mask-image:radial-gradient(ellipse,#000 5%,transparent 72%);animation:introRay141 12s ease-in-out infinite alternate;}
+body.constil-await-begin #launchMessage .launchinner{position:relative;z-index:1}
+body.constil-button-leaving #launchMessage::before{animation:none;opacity:0;transition:opacity .45s ease}
+@keyframes introRay141{from{transform:rotate(-8deg) scale(.92);opacity:.45}to{transform:rotate(8deg) scale(1.08);opacity:.85}}
+@media(prefers-reduced-motion:reduce){body.constil-await-begin #launchMessage::before{animation:none}}
+
+
+body.constil-await-begin #sky{mask-image:radial-gradient(ellipse at center,#000 22%,rgba(0,0,0,.8) 48%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse at center,#000 22%,rgba(0,0,0,.8) 48%,transparent 76%)}
+body.constil-await-begin .canvaswrap{background:transparent!important;overflow:visible!important}
+body.constil-await-begin #launchMessage::before{display:none!important}
+.intro-atmosphere142{position:absolute;inset:-12%;pointer-events:none;overflow:hidden;--mx:50%;--my:50%;opacity:1;transition:opacity .45s ease;mask-image:radial-gradient(ellipse,#000 15%,transparent 73%);-webkit-mask-image:radial-gradient(ellipse,#000 15%,transparent 73%);background:radial-gradient(ellipse at var(--mx) var(--my),#72d7c329,transparent 37%)}
+.intro-atmosphere142::before,.intro-atmosphere142::after{content:'';position:absolute;inset:5%;background:radial-gradient(ellipse at 42% 48%,#8fe7ce45,transparent 38%),radial-gradient(ellipse at 64% 55%,#427bba35,transparent 45%),repeating-conic-gradient(from 25deg at 50% 50%,transparent 0deg 17deg,#a4e5d21c 19deg,transparent 23deg 37deg);mask-image:radial-gradient(ellipse,#000 5%,transparent 68%);-webkit-mask-image:radial-gradient(ellipse,#000 5%,transparent 68%);animation:flow142 12s ease-in-out infinite alternate;transform-origin:center}
+.intro-atmosphere142::after{inset:15%;animation-direction:alternate-reverse;animation-duration:17s;opacity:.65}
+@keyframes flow142{from{transform:rotate(-12deg) scale(.88,.65)}to{transform:rotate(12deg) scale(1.13,.95)}}
+body.constil-button-leaving .intro-atmosphere142{opacity:0}
+body.constil-await-begin #launchMessage .launchinner{z-index:2}
+body.constil-started #voiceMiniEdit{animation:none!important}
+body.constil-started #voiceMiniEdit.voice-fade142{animation:panelFade138 .22s ease-out both!important}
+@media(prefers-reduced-motion:reduce){.intro-atmosphere142::before,.intro-atmosphere142::after{animation:none!important}}

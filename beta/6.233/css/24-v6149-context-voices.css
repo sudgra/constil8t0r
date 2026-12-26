@@ -1,0 +1,9 @@
+
+#voiceMiniEdit.context149-hidden{display:none!important}
+#voiceMiniEdit.context149-open:not([hidden]){animation:panelFade138 .22s ease-out both!important}
+body:not(.constil-started) #voiceMiniEdit{display:none!important}
+body:not(.constil-started) #voiceContext149{visibility:hidden!important}
+#voiceContext149{font-size:10px!important;letter-spacing:.04em;min-width:0!important;padding:5px 8px!important}
+#voiceContext149[aria-pressed=true]{border-color:#a9c5bb!important;color:#e1e4e3!important}
+body.overview149 :is(.controls>.panel,.voice-mini-edit,.floating-keyboard,.keyboard-popover,.morph-panel,.xy-harmony-mini,.xy-constellation-picker,.xy-spawn-picker){visibility:hidden!important;pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){#voiceMiniEdit.context149-open{animation:none!important}}

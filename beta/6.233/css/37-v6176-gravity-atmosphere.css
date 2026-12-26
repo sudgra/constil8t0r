@@ -1,0 +1,82 @@
+
+.gravity-wheel .gravity-caption{font-size:10px!important;letter-spacing:.19em!important}
+.gravity-wheel .gravity-fill{background:transparent!important;opacity:1!important;overflow:visible!important}
+.gravity-wheel .gravity-fill::before{inset:-12px -18px -10px -115px!important;background:radial-gradient(ellipse 42% 55% at 79% 47%,#83dfc34d,transparent 100%),radial-gradient(ellipse 45% 43% at 61% 73%,#5fb8ad30,transparent 100%),radial-gradient(ellipse 37% 40% at 83% 18%,#9cebd633,transparent 100%)!important;mask-image:none!important;filter:blur(8px);transform-origin:90% 100%;animation:gravityAtmosphere176 19s ease-in-out infinite alternate!important;pointer-events:none}
+@keyframes gravityAtmosphere176{0%{transform:translateX(-3px) scaleX(.86);opacity:.73}50%{transform:translateX(-10px) scaleX(1.09);opacity:.95}100%{transform:translateX(1px) scaleX(.97);opacity:.82}}
+@media(prefers-reduced-motion:reduce){.gravity-wheel .gravity-fill::before{animation:none!important}}
+
+
+.env170-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-width:0;width:100%;box-sizing:border-box}
+.env170-strip button{width:100%;min-width:0!important;max-width:100%;padding:5px 1px!important;min-height:44px!important;font-size:10px!important;line-height:1.35!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;letter-spacing:0!important}
+.env170-strip button span{font-size:clamp(8px,0.75vw,11px)!important;white-space:nowrap!important;letter-spacing:-.02em}
+.env170-help{display:none!important}
+.adsr-sculpture-top{flex-wrap:wrap;gap:3px 6px;min-width:0}.adsr-sculpture-time{white-space:nowrap;font-size:9px!important;max-width:100%}
+body .performance-rail,body.compact-view .performance-rail,body:not(.compact-view) .performance-rail{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-x:none;box-sizing:border-box;padding-inline:3px!important;min-width:0!important;max-width:100%;align-items:stretch}
+.performance-rail .rail-group{box-sizing:border-box;min-width:0!important;max-width:100%;width:100%;margin-inline:0!important}
+.performance-rail .rail-title{min-width:0;gap:4px;flex-wrap:wrap}.performance-rail .rail-title small{min-width:0;max-width:100%}
+.performance-rail :is(input[type=range],select){min-width:0;max-width:100%;box-sizing:border-box}
+.performance-rail :is(.wave-console,.gravity-console,.fx-console,.quick-links,.axis-console,.spawn-console){min-width:0;max-width:100%;box-sizing:border-box}
+.performance-rail .env170-strip button{min-width:0!important;white-space:nowrap!important}
+
+
+@media(min-width:921px) and (pointer:fine){
+body:not(.beta-focus) .performance-grid{padding-inline:12px!important;gap:8px!important;grid-template-columns:clamp(184px,16vw,238px) minmax(0,1fr) clamp(184px,16vw,238px)!important}
+body:not(.beta-focus):not(.compact-view) .performance-grid{grid-template-columns:clamp(160px,13vw,200px) minmax(0,1fr) clamp(160px,13vw,200px)!important}
+body:not(.beta-focus) .performance-grid .spatial-wheel.left{left:12px!important}body:not(.beta-focus) .performance-grid .spatial-wheel.right{right:12px!important}
+body:not(.beta-focus) .performance-grid>.performance-rail{padding-inline:4px!important;justify-self:stretch;width:100%;margin-inline:0!important;scrollbar-width:none!important}
+}
+.gravity-wheel .gravity-fill::before{inset:-8px -15px -4px -100px!important;filter:none!important;background:radial-gradient(ellipse 42% 28% at 91% 22%,#8cddc42b,transparent 100%),radial-gradient(ellipse 47% 38% at 83% 51%,#67c7b52e,transparent 100%),radial-gradient(ellipse 34% 30% at 96% 83%,#9cebd624,transparent 100%)!important;transform-origin:100% 100%;animation:gravity179 23s ease-in-out infinite alternate!important}
+@keyframes gravity179{0%{transform:translateX(4px) scaleX(.78) skewY(-5deg);opacity:.62}50%{transform:translateX(-4px) scaleX(1.05) skewY(4deg);opacity:.88}100%{transform:translateX(2px) scaleX(.88) skewY(-2deg);opacity:.7}}
+/* The intro button lives outside the visual fade. Keep all canvas layers allocated. */
+body:is(.constil-await-begin,.constil-await-cluster,.constil-first-reveal,.constil-started) .canvaswrap{background:transparent!important;transition:border-color 2.4s ease!important}
+body:is(.constil-await-begin,.constil-await-cluster) .canvaswrap{border-color:transparent!important}
+body:is(.constil-await-begin,.constil-await-cluster,.constil-first-reveal,.constil-started) #orion163{visibility:visible!important;background:#101317!important;transition:opacity 2.4s ease-in-out!important}
+body[data-instrument-style=monograph] #orion163{background:#101010!important}
+body.constil-await-cluster:not(.constil-voices-emerging) #orion163,body.constil-await-begin #orion163{opacity:0!important}
+body.constil-voices-emerging #orion163,body.constil-first-reveal #orion163,body.constil-started #orion163{opacity:1!important}
+body:is(.constil-await-begin,.constil-await-cluster,.constil-first-reveal,.constil-started) .canvaswrap::before,body:is(.constil-await-begin,.constil-await-cluster,.constil-first-reveal,.constil-started) .canvaswrap::after{transition:opacity 2.4s ease-in-out!important}
+body.constil-first-reveal .canvaswrap::before{opacity:.13!important}body.constil-first-reveal .canvaswrap::after{opacity:.26!important}
+body.constil-first-reveal .gravity-wheel{animation:gravityReveal179 2.4s ease-in-out both!important;visibility:visible!important}
+@keyframes gravityReveal179{from{opacity:0}to{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.gravity-wheel .gravity-fill::before,body.constil-first-reveal .gravity-wheel{animation:none!important}body #orion163,body .canvaswrap::before,body .canvaswrap::after{transition:none!important}}
+
+.brand-lockup svg .build180{font:italic 600 8px system-ui,sans-serif;letter-spacing:1px;fill:currentColor;opacity:.72;pointer-events:none}
+
+@media (pointer:coarse){
+html,body{overflow-x:hidden!important;max-width:100%;height:auto!important;min-height:100%;}
+body main,body .stage,body .stage-center,body .performance-grid{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;height:auto!important;min-height:0!important;}
+body .performance-grid{display:block!important;padding:5px!important;}
+body .stage-center{position:relative!important;display:flex!important;flex-direction:column!important;gap:6px!important;}
+body .stage-center>.canvaswrap{position:relative!important;box-sizing:border-box!important;flex:none!important;width:100%!important;height:clamp(250px,46dvh,460px)!important;min-height:0!important;max-height:460px!important;overflow:hidden!important;}
+body .stage-center>.canvaswrap #sky{width:100%!important;height:100%!important;touch-action:none!important;}
+body .stage-center>.canvaswrap .gravity-wheel{position:absolute!important;inset:12% 2px auto auto!important;width:42px!important;height:76%!important;max-height:76%!important;touch-action:none!important;}
+body .gravity-wheel .gravity-caption{font-size:9px!important;letter-spacing:.1em!important;}
+body .gravity-wheel output{font-size:10px!important;}
+body .gravity-wheel .gravity-fill::before{inset:-4px -8px -4px -48px!important;opacity:.5;}
+body .stage-center .xy-tools,body .stage-center .xy-performance-bar,body .stage-center .session-tools,body .performance-rail,body .spatial-wheel,body .desktop-dock,body #constilViewDock,body #expand163Hint{display:none!important;}
+body #mobile159{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;width:100%!important;box-sizing:border-box!important;padding:4px 0!important;}
+body #mobile159 button{min-height:44px!important;min-width:0!important;font-size:12px!important;white-space:normal!important;overflow-wrap:normal!important;}
+body #mobile159 .mobile159-note{display:block;text-align:center;padding:5px}
+body #mobile159 .session-tools{display:flex!important;position:static!important;grid-column:1/-1;margin:0;padding:0;background:none;border:0}
+body #mobile159 .session-tools button{min-width:52px!important;flex:1}
+body #mobile159 .session-hint{display:none}
+body .constil-drag-grip{display:none}
+body.constil-started .constil-recorder{display:flex!important;position:relative!important;inset:auto!important;margin:6px auto;width:fit-content}
+body.constil-started .constil-audio-utility{width:fit-content;margin:6px auto}
+body.constil-started #constilViewDock{display:flex!important}
+body #constilViewDock>button[data-view-id=betaFocusToggle],body #constilViewDock>button[data-view-id=xySizeToggle]{display:none}
+body #constilViewDock button,body .constil-recorder button{min-height:44px;font-size:13px!important}
+@media(min-width:700px){
+ body #mobile159{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+ body main .stage-center>.canvaswrap{flex:none!important;height:clamp(238px,min(53dvh,100dvh - 365px),640px)!important;min-height:clamp(238px,min(53dvh,100dvh - 365px),640px)!important;max-height:none!important}
+}
+body .brand-header{min-height:0!important;height:auto!important;padding:4px!important;overflow:hidden!important;}
+body .brand-lockup svg{width:100%!important;max-height:90px!important;}
+body .harmony-summary{flex-wrap:wrap!important;gap:4px!important;}
+body .harmony-strip-content{max-width:100%!important;overflow-x:hidden!important;}
+body .controls>.panel:not(.is-hidden){position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+body .canvaswrap :is(.xy-spawn-picker,.xy-constellation-picker,.keyboard-popover,.proximity-panel,.xy-harmony-mini,.voice-mini-edit):not([hidden]){position:absolute!important;left:6px!important;right:48px!important;top:6px!important;bottom:auto!important;transform:none!important;width:auto!important;max-width:none!important;max-height:calc(100% - 12px)!important;overflow:auto!important;box-sizing:border-box!important;}
+body .env170-strip button{min-height:44px!important;font-size:12px!important;}
+body .constil-audio-utility{max-width:100%!important;flex-wrap:wrap!important;}
+body:not(.constil-started) #mobile159{display:none!important;}
+}

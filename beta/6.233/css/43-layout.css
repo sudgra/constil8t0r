@@ -1,0 +1,42 @@
+
+#loopMonitor div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+#loopMonitor div button:first-child,#loopMonitor canvas{grid-column:1/-1}
+#loopMonitor div button:not(:first-child){display:grid;place-items:center;min-height:32px;height:32px;min-width:0;padding:0;font:18px/1 system-ui}
+#loopMonitor canvas{height:30px;touch-action:none;cursor:ns-resize;background:#122126}
+#loopMonitor canvas:is(:focus-visible,:hover){outline:1px solid #78c0b4}
+#loopMonitor button:disabled{opacity:.42}
+body.living-preview.constil-started #playTools #fieldKeysLaunch{position:static;width:42px;height:38px;min-width:32px;padding:3px;display:grid;place-items:center}
+#playTools #fieldKeysLaunch svg{width:100%;max-width:31px}
+@media(max-width:760px) and (min-height:501px){
+ body.living-preview.constil-started #playTools #fieldKeysLaunch{position:fixed;right:var(--rim);bottom:calc(var(--living-bottom) + 32px);width:48px;height:46px}
+}
+[data-key].memberNote{border-bottom:3px solid #639fa3!important}
+[data-key].pressedNote{background:#88e8cf!important;color:#10232b!important;box-shadow:inset 0 -3px #439e8a!important}
+[data-key].soundingNote::after{content:'';position:absolute;bottom:3px;left:45%;width:5px;height:5px;border-radius:50%;background:#ffbf6a;box-shadow:0 0 0 1px #192829}
+
+
+#entryLine{position:relative;margin:-.65em auto 1.6em;display:flex;justify-content:center;align-items:center;font:italic 650 clamp(8px,min(2.15vw,2.4vh),13px)/1.55 system-ui;letter-spacing:.14em;color:#d4e4e0}
+#entryLine span{padding:0 1.7em;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);background:linear-gradient(100deg,#202726,#393c3d,#242728)}
+#entryLine i{position:absolute;left:106%;font-size:.91em;letter-spacing:.08em;text-transform:none;color:#b5c3c2}
+@media(max-width:540px){#entryLine i{position:static;margin-left:.6em}#entryLine{letter-spacing:.08em}}
+body.living-preview:is(.constil-started,.firstSky) :is(#livingNav,#livingFieldHUD,#playTools,.gravity-wheel,#orion163){transition:opacity .85s ease}
+body.firstSky.living-preview :is(#livingFieldHUD,#orion163){opacity:0!important}
+body.firstSky.living-preview :is(#livingNav,#playTools,.gravity-wheel):not(:hover,:focus-within){opacity:.42!important}
+@media(prefers-reduced-motion:reduce){
+ body.constil-button-leaving #entryMark{transform:none}
+ body.living-preview :is(#livingNav,#livingFieldHUD,#playTools,.gravity-wheel,#orion163){transition:none!important}
+}
+
+
+/* The existing slider owns input. Its transparent surface remains the full touch target. */
+html body .stage-center .gravity-wheel.stellar{width:58px!important;right:4px!important;opacity:1!important;touch-action:none;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+html body .gravity-wheel.stellar :is(.gravity-track,.gravity-fill,.gravity-caption,.gravity-tuning),body .gravity-wheel.stellar::before{display:none!important}
+.gravity-wheel.stellar canvas{position:absolute;inset:-15px auto auto 50%;transform:translateX(-50%);pointer-events:none}
+html body .stage-center .gravity-wheel.stellar output{position:absolute;inset:calc(100% - 3px) 0 auto!important;transform:none!important;padding:0;text-align:center;pointer-events:none;font:550 11px/1.1 ui-monospace,monospace!important}
+#orbitHarmony{position:absolute;z-index:23;width:42px;height:38px;display:grid;place-items:center;background:transparent;color:#9bd8ce;padding:0;border:1px solid transparent;touch-action:manipulation}
+#orbitHarmony:is(:hover,:focus-visible,:active,[aria-expanded=true]){color:#e1fff6;background:#17302f;border-color:#50978d}
+#orbitHarmony:active{color:#ffdc94}
+body.firstSky #orbitHarmony{opacity:.55}
+html body .stage-center .gravity-wheel.stellar:focus-visible{outline:1px solid #78c0b4!important;outline-offset:1px}
+#orbitHarmony svg{pointer-events:none}
+body:not(.constil-started) #orbitHarmony{visibility:hidden}

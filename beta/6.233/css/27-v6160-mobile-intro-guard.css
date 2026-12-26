@@ -1,0 +1,6 @@
+
+@media (pointer:coarse){
+body:not(.constil-started) :is(.mobile-performance,.mobile-top-actions,.mobile-bloom-title,.mobile-bloom-track,.stage-footer,.constil-audio-utility,.desktop-dock,.controls,.harmony-disclosure,.xy-performance-bar,.xy-tools,.session-tools,.floating-keyboard,.keyboard-popover,.voice-mini-edit,.morph-panel,#mobile159,#filterSweepControls){visibility:hidden!important;opacity:0!important;pointer-events:none!important;animation:none!important}
+body:not(.constil-started) #launchMessage{inset:0!important;transform:none!important;width:100%!important;height:100%!important;z-index:10000!important}
+body.constil-await-begin #launchMessage{display:grid!important;place-items:center!important;visibility:visible!important;pointer-events:auto!important}
+}

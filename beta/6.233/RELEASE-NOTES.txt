@@ -1,0 +1,3 @@
+6.233 · Edited fields survive count changes. Ring restores equal spacing. Signal meters include direct looper audio after output swaps. Output help follows the selected input and layout.
+6.232 · Spatial
+Even rings, signed orbit slider, independent Looper L/R output paths, persistent XY speakers, speaker shortcuts and MIC navigation.

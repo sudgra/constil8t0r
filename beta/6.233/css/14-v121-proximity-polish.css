@@ -1,0 +1,56 @@
+
+.proximity-panel{gap:9px!important;max-width:100%;padding:11px!important}
+.proximity-panel .morph-row{gap:5px}.proximity-panel .morph-row h3{font-size:11px}
+.proximity-panel .morph-mode-line{display:flex;gap:5px}
+.proximity-panel [data-prox-mode]{font-size:10px;padding:5px 8px;white-space:nowrap}
+.proximity-panel [data-prox-mode].active{background:#294f4b;border-color:#94d4c6}
+.proximity-panel .morph-calm{opacity:.55;font-size:9px}
+.proximity-panel .morph-legend{font-size:9px;letter-spacing:.07em;color:#95b9b4;display:flex;justify-content:space-between}
+.proximity-haze{background:radial-gradient(ellipse 29% 33% at var(--field-x,50%) var(--field-y,50%),rgba(91,179,164,.10),rgba(75,125,155,.038) 50%,transparent 100%);opacity:0;transition:opacity 5.2s ease-in-out!important}
+.proximity-haze:before,.proximity-haze:after{display:none!important}
+.morph-orb{border-radius:50%!important;transform:translate(-50%,-50%)!important;z-index:19!important;touch-action:none}
+.morph-orb:active{cursor:grabbing}
+.voice-mini-edit:not(.is-minimized){height:max-content!important;max-height:min(65dvh,350px)!important;overflow-y:auto!important}
+@media (prefers-reduced-motion:reduce){.proximity-haze,.morph-orb{animation:none!important;transition:none!important}}
+
+
+/* Place inspector beside the Save / Undo / Redo corner controls. */
+.stage-center>.voice-mini-edit{position:absolute!important;top:8px!important;bottom:auto!important;right:114px!important;left:auto;max-height:min(67vh,370px)!important;width:min(188px,39%)!important;z-index:37!important}
+.stage-center>.voice-mini-edit.is-minimized{height:auto!important;min-height:0!important;max-height:34px!important;overflow:hidden!important;padding:5px 7px!important;width:144px!important}
+.stage-center>.voice-mini-edit.is-minimized header{margin:0!important;min-height:20px!important;white-space:nowrap}
+.stage-center>.voice-mini-edit.is-minimized>:not(header){display:none!important}
+.stage-center>.voice-mini-edit header strong{white-space:nowrap}
+.stage-center>.voice-mini-edit:not(.is-minimized){overflow-y:auto!important}
+/* The morph controls are deliberately opened from the toolbar, not hidden in a side rail. */
+.canvaswrap>.proximity-panel{position:absolute;left:20px;top:20px;bottom:auto;z-index:55;width:min(206px,calc(100% - 18px));max-height:min(86%,390px);overflow-y:auto;background:rgba(13,31,37,.96);box-shadow:0 12px 30px rgba(0,0,0,.4);padding:10px!important;border-radius:10px;pointer-events:auto}
+.canvaswrap>.proximity-panel[hidden]{display:none!important}
+.proximity-panel .prox-close{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;padding:0!important;display:grid;place-items:center;line-height:1;font-size:16px;border:1px solid #45615f;background:#1a3037;color:#c3dfda;border-radius:5px}
+.proximity-panel h3{margin:0}.proximity-panel label:not(.toggle){display:block;font-size:10px;letter-spacing:.085em}.proximity-panel label output{float:right;color:#c1dfd7;font-variant-numeric:tabular-nums}.proximity-panel input[type=range]{display:block;width:100%;margin-top:5px}.proximity-panel .prox-divider{height:1px;background:rgba(154,205,192,.16);margin:2px 0}
+.morph-orb{background:radial-gradient(circle at center,rgba(165,238,215,.105),rgba(83,165,163,.07) 49%,transparent 71%)!important;border:1px dotted rgba(162,226,217,.29)!important;box-shadow:0 0 25px rgba(110,208,184,.16)!important}
+.morph-orb:after{background:radial-gradient(circle at 20% 20%,rgba(185,245,225,.7) 0 1px,transparent 2px),radial-gradient(circle at 72% 32%,rgba(148,185,236,.66) 0 1px,transparent 2px),radial-gradient(circle at 48% 75%,rgba(166,217,213,.45) 0 1.4px,transparent 2px)}
+@media (max-width:730px){.stage-center>.voice-mini-edit{right:7px!important;top:40px!important;width:170px!important}.canvaswrap>.proximity-panel{max-height:70%}}
+
+
+/* Compact morph UI: no chasing a moving orb, keep visual focus on the performance surface. */
+.canvaswrap>.proximity-panel{width:min(182px,calc(100% - 18px))!important;max-height:min(65%,315px)!important;overflow-y:auto!important;padding:8px!important;gap:6px!important;background:rgba(12,28,33,.88)!important;border-color:rgba(115,188,174,.22)!important;box-shadow:0 6px 15px #0005!important}
+.proximity-panel .prox-header{min-height:23px}.proximity-panel h3{font-size:10px!important;letter-spacing:.09em!important}
+.proximity-panel label:not(.toggle){font-size:9px!important;letter-spacing:.05em!important}
+.proximity-panel input[type=range]{margin:2px 0 0!important;height:13px!important}
+.proximity-panel .prox-extra[hidden]{display:none!important}.proximity-panel .prox-extra{display:grid;gap:6px}
+.proximity-panel .prox-actions{display:flex;align-items:center;gap:4px}
+.proximity-panel .prox-collapse{width:23px;height:23px;min-width:23px;padding:0;line-height:1;font-size:12px;border:1px solid #45615f;background:#1a3037;color:#c3dfda;border-radius:5px}
+.perf-morph-toggle{display:block;width:100%;margin:7px 0 10px;padding:8px 7px!important;font-size:10px;font-weight:650;letter-spacing:.11em;background:#17323a;color:#c2dcd6;border:1px solid #446b69;border-radius:7px;cursor:pointer}
+.perf-morph-toggle[aria-pressed="true"]{background:#24514c;color:#e3fff6;border-color:#79c8b7}
+#betaFocusToggle{position:relative;z-index:60;white-space:nowrap;min-height:29px;font-size:10px;letter-spacing:.09em}
+body.beta-focus .performance-grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+body.beta-focus .performance-rail{display:none!important}
+body.beta-focus .performance-grid>.stage-center{grid-column:1!important;grid-area:auto!important;min-height:0!important}
+body.beta-focus .stage-center>.canvaswrap{min-height:320px!important;height:min(68dvh,720px)!important;flex:0 0 auto!important}
+body.beta-focus .stage-footer .foot-tip{display:none}
+@media (max-width:620px){
+ .canvaswrap>.proximity-panel{width:min(168px,calc(100% - 16px))!important;max-height:52%!important}
+ .stage-center>.voice-mini-edit{max-height:48%!important;right:5px!important;top:37px!important;width:155px!important}
+ #betaFocusToggle{font-size:9px;padding:5px!important}
+ body.beta-focus .stage-center>.canvaswrap{height:60dvh!important;min-height:280px!important}
+ .xy-performance-bar{max-width:calc(100vw - 22px);flex-wrap:wrap}
+}
