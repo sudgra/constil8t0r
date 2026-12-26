@@ -1,0 +1,1 @@
+(()=>{const p=document.getElementById('voiceMiniEdit');if(!p)return;let was=p.hidden;new MutationObserver(()=>{const hidden=p.hidden;if(hidden===was)return;was=hidden;if(hidden)p.classList.remove('voice-fade142');else if(document.body.classList.contains('constil-started'))p.classList.add('voice-fade142');}).observe(p,{attributes:true,attributeFilter:['hidden']});})();

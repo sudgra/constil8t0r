@@ -1,0 +1,20 @@
+
+/* Envelope editor uses the same ADSR geometry and controls as Live ADSR. */
+#panel-envelope .panel-body{padding-bottom:14px}
+#panel-envelope .adsr-sculpture{margin:9px 10px 12px;border-color:#587a74;background:radial-gradient(ellipse at 42% -20%,#284442,#14232d 75%);box-shadow:inset 0 0 35px #6ae9c308}
+#panel-envelope #envelopeEditorSvg{display:block;width:100%;height:auto;max-height:230px;min-height:145px;touch-action:none;cursor:crosshair;overflow:visible}
+#panel-envelope .adsr-point{r:7.5;stroke-width:2.5}
+#panel-envelope .envelope-touch-zone{fill:transparent;pointer-events:all}
+#panel-envelope .env-value-note{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:10px;color:#a6dace}
+#panel-envelope .env-value-note b{font-variant-numeric:tabular-nums;color:#e3f3e8;font-size:11px}
+#panel-envelope .envelope-advanced{margin:2px 12px 12px;padding:8px 10px;background:#121e28;border:1px solid #334d50;border-radius:9px}
+#panel-envelope .envelope-advanced summary{font-size:11px;color:#b1cfc7;cursor:pointer}
+#panel-envelope .envelope-advanced .drag-value{margin:7px 0}
+#panel-envelope .env-intro{font-size:11px;color:#91aaa9;margin:6px 12px 0}
+#panel-envelope .env-shape-title{color:#c4e7df;font-size:11px;letter-spacing:.08em}
+.xy-performance-bar [data-quick="keys"]{font-size:18px;border:1px solid #6f9c9580}
+.xy-performance-bar [data-quick="keys"][aria-pressed="true"]{background:#2b7463;box-shadow:0 0 11px #5be7be4d;border-color:#b1f5da;color:#eafff5}
+.xy-performance-bar [data-quick="envelope"][aria-pressed="true"],.xy-performance-bar [data-quick="fx"][aria-pressed="true"]{border-color:#9bdcc3;background:#2c6255}
+/* Frozen constellation is held musically; a very faint visual aura remains alive. */
+.stage:has(#consoleFreeze) .canvaswrap{transition:box-shadow .65s ease}
+@media(prefers-reduced-motion:reduce){.stage:has(#consoleFreeze) .canvaswrap{transition:none}}

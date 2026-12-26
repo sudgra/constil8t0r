@@ -1,0 +1,12 @@
+
+:root{--bg:#14191e;--panel:#1b2228;--line:#343e45;--fg:#e1e4e3;--muted:#a0a9ad;--teal:#a9c5bb;--gold:#c4ae80}
+body:not([data-instrument-style=monograph]){background:#14191e!important}
+body:not([data-instrument-style=monograph]) :is(.stage,.performance-grid,.stage-center,.canvaswrap){background-color:#14191e;border-color:#343e45}
+body:not([data-instrument-style=monograph]) :is(.rail-group,.panel,.desktop-dock,.constil-audio-utility,.voice-mini-edit,.morph-panel){background-color:#1b2228;border-color:#39434a;box-shadow:none}
+body:not([data-instrument-style=monograph]) :is(.rail-group,.panel,.voice-mini-edit,.morph-panel){border-radius:5px}
+body.constil-await-begin #sky{opacity:0!important;mask-image:none!important}
+body.constil-await-begin .canvaswrap{background:transparent!important}
+.intro-atmosphere142{inset:0!important;width:100%;height:100%;background:none!important;mask-image:radial-gradient(ellipse,#000 22%,transparent 73%);-webkit-mask-image:radial-gradient(ellipse,#000 22%,transparent 73%);filter:none!important;animation:none!important}
+.intro-atmosphere142::before,.intro-atmosphere142::after{display:none!important}
+body.constil-await-begin #launchMessage .constil-intro-start{background:#14191e!important;border:1px solid #78868a!important;color:#e0e5e3!important;border-radius:2px!important;box-shadow:none!important;font-size:11px!important;letter-spacing:.16em!important;padding:14px 24px!important}
+body.constil-await-begin #launchMessage .constil-intro-start:hover{background:#242d32!important;border-color:#c4ae80!important;box-shadow:none!important}

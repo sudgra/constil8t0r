@@ -1,0 +1,6 @@
+
+(()=>{const nav=document.getElementById('livingNav'),rec=document.querySelector('.constil-recorder');if(!nav||!rec)return;const original=rec.querySelector('.rec-button'),status=rec.querySelector('.rec-status'),elapsed=rec.querySelector('.rec-elapsed');if(!original)return;
+const b=document.createElement('button');b.type='button';b.id='liveMixRecord';b.className='deskIcon';b.dataset.livingAction='record';b.setAttribute('aria-pressed','false');b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle class="record-dot" cx="12" cy="12" r="6" fill="currentColor"/><rect class="record-stop" x="7" y="7" width="10" height="10" rx="1" fill="currentColor"/></svg>';
+nav.insertBefore(b,nav.querySelector('[data-living-action=perform]')||null);
+function sync(){let on=rec.classList.contains('recording');b.setAttribute('aria-pressed',String(on));let label=on?'Stop and save stereo recording · '+elapsed.textContent:'Record stereo mix · '+status.textContent;b.title=label;b.setAttribute('aria-label',label);b.disabled=original.disabled;}
+b.addEventListener('click',()=>original.click());new MutationObserver(sync).observe(rec,{attributes:true,childList:true,subtree:true,characterData:true});sync();})();

@@ -1,0 +1,10 @@
+
+/* One persistent view control cluster, independent of the hidden XL stage header. */
+#xySizeToggle,#xyFullscreenToggle,#xyFullscreenFloat,#betaFocusToggle,#visualQuiet{display:none!important}
+#constilViewDock{position:fixed;right:12px;top:116px;display:flex;align-items:center;gap:3px;padding:4px;
+  background:rgba(13,28,36,.92);border:1px solid rgba(112,164,159,.38);border-radius:11px;
+  box-shadow:0 6px 19px rgba(0,0,0,.24);z-index:600;max-width:calc(100vw - 24px)}
+#constilViewDock button{width:auto;min-width:0;padding:5px 8px!important;white-space:nowrap;font-size:12px!important;
+  line-height:1.25;color:#b8dcd4;background:transparent;border:1px solid transparent;border-radius:6px;min-height:26px}
+#constilViewDock button:hover,#constilViewDock button[aria-pressed="true"]{border-color:rgba(122,208,184,.5);background:#29483f;color:#e5fff5}
+@media(max-width:540px){#constilViewDock{top:88px;right:5px;padding:2px;gap:0}#constilViewDock button{font-size:9px!important;padding:5px!important}}
