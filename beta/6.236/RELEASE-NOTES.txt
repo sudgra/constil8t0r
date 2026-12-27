@@ -1,0 +1,6 @@
+6.236 · Studio keeps MC in the dock. The floating performance toolbar takes priority over speaker markers.
+6.235 · Single output selector. Retry worklet loading with an alternate URL before changing audio routing.
+6.234 · Immediate output switching, separate MC editing and passive speaker guides. WAV remains stereo.
+6.233 · Edited fields survive count changes. Ring restores equal spacing. Signal meters include direct looper audio after output swaps. Output help follows the selected input and layout.
+6.232 · Spatial
+Even rings, signed orbit slider, independent Looper L/R output paths, persistent XY speakers, speaker shortcuts and MIC navigation.

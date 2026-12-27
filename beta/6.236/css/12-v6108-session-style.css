@@ -1,0 +1,21 @@
+
+.session-tools{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0 0;padding:7px;border:1px solid rgba(133,205,186,.25);border-radius:11px;background:rgba(8,29,39,.63)}
+.session-tools button{border:1px solid rgba(142,195,182,.3);background:#173039;color:#d4ede5;border-radius:8px;padding:7px 10px;min-height:32px;font-size:12px;cursor:pointer}
+.session-tools button:hover:not(:disabled){background:#28564f;border-color:#96d6c2}.session-tools button:disabled{opacity:.30;cursor:default}
+.session-tools .session-open{border-color:#82bfae;color:#effff5;font-weight:700;letter-spacing:.025em}
+.session-tools .session-hint{color:#86b0ab;font-size:10px;letter-spacing:.035em}
+.session-dialog[hidden]{display:none!important}.session-dialog{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:rgba(2,10,16,.68);backdrop-filter:blur(8px);padding:16px}
+.session-card{max-height:calc(100dvh - 32px);overflow:auto;width:min(420px,calc(100vw - 32px));border-radius:15px;border:1px solid #6faca2;background:#102732;color:#e8fff5;box-shadow:0 20px 70px #000b;padding:19px;display:grid;gap:12px}
+.session-card h2{margin:0;font-size:18px;letter-spacing:.04em}.session-card p{margin:0;font-size:12px;line-height:1.55;color:#a6c7c2}
+.session-card input[type=text]{min-width:0;width:100%;padding:10px;background:#0b202b;color:#effff3;border:1px solid #4d7975;border-radius:8px;font-size:13px}
+.session-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.session-card button{min-height:36px;border-radius:8px;padding:8px;background:#24453f;color:#e9fff4;border:1px solid #538d80;cursor:pointer}.session-card button:hover{background:#356158}
+.session-actions .session-primary{background:#326d5f;border-color:#8ad6bc}.session-card .session-close{justify-self:end;font-size:11px;min-height:28px;padding:5px 9px}
+.session-card .session-note{font-size:11px;color:#8eb8b0}
+@media (max-width:620px){.session-tools{gap:4px}.session-tools button{padding:7px 9px}.session-tools .session-hint{display:none}}
+/* Keep project/history commands in the XY toolbar, never down in the footer. */
+.xy-tools .session-tools{display:inline-flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:3px;margin:0 0 0 4px;padding:0 0 0 7px;background:transparent;border:0;border-left:1px solid rgba(133,205,186,.25);border-radius:0;min-width:0}
+.xy-tools .session-tools button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:26px;height:26px;padding:4px 7px;border:1px solid #3b4b54;border-radius:6px;background:#1c252b;color:#b9c9cc;font-size:11px;line-height:1;font-weight:650;white-space:nowrap}
+.xy-tools .session-tools .session-open{border-color:rgba(130,191,174,.6);color:#e6fff6;background:#25403b}
+.xy-tools .session-tools button:hover:not(:disabled){background:#28564f;border-color:#96d6c2}
+.xy-tools .session-tools button:disabled{opacity:.34}
+@media (max-width:620px){.xy-tools .session-tools{margin-left:2px;padding-left:4px;gap:2px}.xy-tools .session-tools button{min-height:30px;height:30px;padding:4px 6px}.xy-tools .session-save-label{display:none}}

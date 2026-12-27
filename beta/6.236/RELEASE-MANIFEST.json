@@ -1,0 +1,883 @@
+[
+  {
+    "path": "js/boot/01-v6161-platform-gate.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6161-platform-gate"
+    ]
+  },
+  {
+    "path": "css/01-base.css",
+    "kind": "css",
+    "source_blocks": [
+      "",
+      "",
+      "",
+      "compact-performance-v611",
+      "",
+      "polish-v615",
+      "v617-editor-style",
+      "",
+      "v633-viewport-polish",
+      "v634-control-center",
+      "v637-recorder-css",
+      "v638-spatial-wheels",
+      "v640-outer-nebula",
+      "v641-luminous-nebula-random",
+      "v642-performance-pass",
+      "v643-refinement",
+      "v645-unified-atmosphere",
+      "v646-musical-gravity",
+      "v647-lens-wheel-polish",
+      "v648-gravity-field",
+      "v649-solar-tides",
+      "v651-chaos-harmony-solar",
+      "v653-sequencer-refinement",
+      "v655-wordmark-kerning",
+      "v656-svg-identity",
+      "v658-oscillator-identity",
+      "v659-orbital-ink-logo",
+      "v661-wider-scroll-zones",
+      "v662-graffiti-3d-logo",
+      "v663-block-graffiti-identity",
+      "v664-infinite-block-logo-xy-size-fix",
+      "v665-square-monoline-identity",
+      "v666-straight-letter-orbit",
+      "v667-pro-modular-identity",
+      "v668-arcade-horizon",
+      "v669-knight-rider",
+      "v670-mint-wordmark",
+      "v671-graffiti-atmosphere",
+      "v672-expanded-atmosphere",
+      "v6721-credit-near-wordmark",
+      "v673-horizon-through-wordmark",
+      "v689-gravity-atmosphere-label",
+      "v691-xy-gravity-mood",
+      "v694-visual-attack-toolbar",
+      "v696-compact-voice-editor",
+      "v698-xy-layout-fullscreen",
+      "v6101-orbiting-credit",
+      "v6103-subtle-credit",
+      "v6111-corner-session-picker",
+      "v6112-control-polish",
+      "v6127-voice-header-alignment",
+      "",
+      "v6144-boot-curtain",
+      "motta-space-portfolio-style"
+    ]
+  },
+  {
+    "path": "js/audio/granular-processor.js",
+    "kind": "js",
+    "source_blocks": [
+      "core DSP processor"
+    ]
+  },
+  {
+    "path": "js/audio/02-instrument-core.js",
+    "kind": "js",
+    "source_blocks": [
+      "instrument-core"
+    ]
+  },
+  {
+    "path": "js/controllers/03-keyboard-and-panels.js",
+    "kind": "js",
+    "source_blocks": [
+      "keyboard-and-panels"
+    ]
+  },
+  {
+    "path": "js/controllers/04-v634-control-center-script.js",
+    "kind": "js",
+    "source_blocks": [
+      "v634-control-center-script"
+    ]
+  },
+  {
+    "path": "js/controllers/05-v637-stereo-recorder.js",
+    "kind": "js",
+    "source_blocks": [
+      "v637-stereo-recorder"
+    ]
+  },
+  {
+    "path": "js/controllers/06-v642-xy-performance-shortcuts.js",
+    "kind": "js",
+    "source_blocks": [
+      "v642-xy-performance-shortcuts"
+    ]
+  },
+  {
+    "path": "js/controllers/07-v643-minimal-utilities-and-tooltips.js",
+    "kind": "js",
+    "source_blocks": [
+      "v643-minimal-utilities-and-tooltips"
+    ]
+  },
+  {
+    "path": "css/02-v644-envelope-and-freeze-polish.css",
+    "kind": "css",
+    "source_blocks": [
+      "v644-envelope-and-freeze-polish"
+    ]
+  },
+  {
+    "path": "js/controllers/08-v644-visual-envelope-editor.js",
+    "kind": "js",
+    "source_blocks": [
+      "v644-visual-envelope-editor"
+    ]
+  },
+  {
+    "path": "js/controllers/09-v646-harmony-performance.js",
+    "kind": "js",
+    "source_blocks": [
+      "v646-harmony-performance"
+    ]
+  },
+  {
+    "path": "css/03-v654-sequencer-qol.css",
+    "kind": "css",
+    "source_blocks": [
+      "v654-sequencer-qol"
+    ]
+  },
+  {
+    "path": "js/controllers/10-v654-step-wheel.js",
+    "kind": "js",
+    "source_blocks": [
+      "v654-step-wheel"
+    ]
+  },
+  {
+    "path": "css/04-v657-universal-wheel-style.css",
+    "kind": "css",
+    "source_blocks": [
+      "v657-universal-wheel-style"
+    ]
+  },
+  {
+    "path": "js/controllers/11-v657-universal-wheel.js",
+    "kind": "js",
+    "source_blocks": [
+      "v657-universal-wheel"
+    ]
+  },
+  {
+    "path": "js/controllers/12-v662-logo-parallax.js",
+    "kind": "js",
+    "source_blocks": [
+      "v662-logo-parallax"
+    ]
+  },
+  {
+    "path": "js/controllers/13-v664-infinite-logo-pointer.js",
+    "kind": "js",
+    "source_blocks": [
+      "v664-infinite-logo-pointer"
+    ]
+  },
+  {
+    "path": "js/controllers/14-v664-expand-return.js",
+    "kind": "js",
+    "source_blocks": [
+      "v664-expand-return"
+    ]
+  },
+  {
+    "path": "js/controllers/15-v669-pointer.js",
+    "kind": "js",
+    "source_blocks": [
+      "v669-pointer"
+    ]
+  },
+  {
+    "path": "js/controllers/16-v671-soft-pointer-shadow.js",
+    "kind": "js",
+    "source_blocks": [
+      "v671-soft-pointer-shadow"
+    ]
+  },
+  {
+    "path": "css/05-v678-window-manager-style.css",
+    "kind": "css",
+    "source_blocks": [
+      "v678-window-manager-style"
+    ]
+  },
+  {
+    "path": "js/controllers/17-v678-smart-window-manager.js",
+    "kind": "js",
+    "source_blocks": [
+      "v678-smart-window-manager"
+    ]
+  },
+  {
+    "path": "css/06-v687-harmony-studio-style.css",
+    "kind": "css",
+    "source_blocks": [
+      "v687-harmony-studio-style"
+    ]
+  },
+  {
+    "path": "js/controllers/18-v687-harmony-icon-popover.js",
+    "kind": "js",
+    "source_blocks": [
+      "v687-harmony-icon-popover"
+    ]
+  },
+  {
+    "path": "css/07-v688-release-hold-style.css",
+    "kind": "css",
+    "source_blocks": [
+      "v688-release-hold-style"
+    ]
+  },
+  {
+    "path": "js/controllers/19-v688-release-hold-behavior.js",
+    "kind": "js",
+    "source_blocks": [
+      "v688-release-hold-behavior"
+    ]
+  },
+  {
+    "path": "js/controllers/20-v698-xy-layout-fullscreen.js",
+    "kind": "js",
+    "source_blocks": [
+      "v698-xy-layout-fullscreen"
+    ]
+  },
+  {
+    "path": "css/08-v699-layout-and-sequence.css",
+    "kind": "css",
+    "source_blocks": [
+      "v699-layout-and-sequence"
+    ]
+  },
+  {
+    "path": "js/controllers/21-v699-layout-and-sequence.js",
+    "kind": "js",
+    "source_blocks": [
+      "v699-layout-and-sequence"
+    ]
+  },
+  {
+    "path": "css/09-v6100-docked-harmony-and-fx.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6100-docked-harmony-and-fx"
+    ]
+  },
+  {
+    "path": "js/controllers/22-v6100-harmony-layout.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6100-harmony-layout"
+    ]
+  },
+  {
+    "path": "css/10-v6106-harmony-drag-and-sequencer-live.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6106-harmony-drag-and-sequencer-live",
+      "v6102-progression-popover-style"
+    ]
+  },
+  {
+    "path": "js/controllers/23-v6102-progression-popover.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6102-progression-popover"
+    ]
+  },
+  {
+    "path": "css/11-v6107-reverse-and-harmony-macros.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6107-reverse-and-harmony-macros"
+    ]
+  },
+  {
+    "path": "js/controllers/24-v6107-reverse-and-harmony-macros.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6107-reverse-and-harmony-macros"
+    ]
+  },
+  {
+    "path": "css/12-v6108-session-style.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6108-session-style"
+    ]
+  },
+  {
+    "path": "js/controllers/25-v6108-session-history.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6108-session-history"
+    ]
+  },
+  {
+    "path": "css/13-v6109-harmony-performance-style.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6109-harmony-performance-style",
+      "v118-morph-style"
+    ]
+  },
+  {
+    "path": "js/controllers/26-v121-proximity-field.js",
+    "kind": "js",
+    "source_blocks": [
+      "v121-proximity-field"
+    ]
+  },
+  {
+    "path": "css/14-v121-proximity-polish.css",
+    "kind": "css",
+    "source_blocks": [
+      "v121-proximity-polish",
+      "v122-grain-field-polish",
+      "v124-beta-style"
+    ]
+  },
+  {
+    "path": "js/controllers/27-v124-beta-focus.js",
+    "kind": "js",
+    "source_blocks": [
+      "v124-beta-focus"
+    ]
+  },
+  {
+    "path": "css/15-v124-mobile-beta-polish.css",
+    "kind": "css",
+    "source_blocks": [
+      "v124-mobile-beta-polish",
+      "v125-tactile-grain-ui",
+      "v129-panel-entrance"
+    ]
+  },
+  {
+    "path": "js/controllers/28-v125-sweep-and-editor-fix.js",
+    "kind": "js",
+    "source_blocks": [
+      "v125-sweep-and-editor-fix"
+    ]
+  },
+  {
+    "path": "css/16-v126-crisp-field-polish.css",
+    "kind": "css",
+    "source_blocks": [
+      "v126-crisp-field-polish"
+    ]
+  },
+  {
+    "path": "js/controllers/29-v126-control-polish.js",
+    "kind": "js",
+    "source_blocks": [
+      "v126-control-polish"
+    ]
+  },
+  {
+    "path": "css/17-v130-unified-view-dock.css",
+    "kind": "css",
+    "source_blocks": [
+      "v130-unified-view-dock"
+    ]
+  },
+  {
+    "path": "js/controllers/30-v130-unified-view-dock.js",
+    "kind": "js",
+    "source_blocks": [
+      "v130-unified-view-dock"
+    ]
+  },
+  {
+    "path": "css/18-v6132-panel-interaction.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6132-panel-interaction"
+    ]
+  },
+  {
+    "path": "js/controllers/31-v6132-panel-interaction.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6132-panel-interaction"
+    ]
+  },
+  {
+    "path": "css/19-v6133-view-and-welcome.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6133-view-and-welcome",
+      "v6134-cinematic-and-layout"
+    ]
+  },
+  {
+    "path": "js/controllers/32-v6137-intro-controller.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6137-intro-controller"
+    ]
+  },
+  {
+    "path": "css/20-entry199.css",
+    "kind": "css",
+    "source_blocks": [
+      "entry199",
+      "v6135-refinement"
+    ]
+  },
+  {
+    "path": "js/controllers/33-v6135-refinement-controller.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6135-refinement-controller"
+    ]
+  },
+  {
+    "path": "css/21-v6136-polish.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6136-polish",
+      "v6137-intro",
+      "v6138-panel-fades",
+      "v6139-continuous-intro",
+      "v6140-synchronized-reveal",
+      "v6141-atmosphere",
+      "v6142-intro-polish"
+    ]
+  },
+  {
+    "path": "js/controllers/34-v6142-voice-fade.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6142-voice-fade"
+    ]
+  },
+  {
+    "path": "css/22-v6143-optical-design.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6143-optical-design"
+    ]
+  },
+  {
+    "path": "js/controllers/35-v6144-boot-controller.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6144-boot-controller"
+    ]
+  },
+  {
+    "path": "css/23-v6147-release-pulse.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6147-release-pulse",
+      "v6148-guide-style"
+    ]
+  },
+  {
+    "path": "js/controllers/36-v6148-guide.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6148-guide"
+    ]
+  },
+  {
+    "path": "css/24-v6149-context-voices.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6149-context-voices"
+    ]
+  },
+  {
+    "path": "js/controllers/37-v6149-context-voices-script.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6149-context-voices-script"
+    ]
+  },
+  {
+    "path": "css/25-v6150-help.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6150-help"
+    ]
+  },
+  {
+    "path": "js/controllers/38-v6150-help-script.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6150-help-script"
+    ]
+  },
+  {
+    "path": "css/26-v6152-guide.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6152-guide",
+      "v6153-guide",
+      "v6154-tutorial",
+      "v6159-mobile"
+    ]
+  },
+  {
+    "path": "js/controllers/39-v6159-mobile-controller.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6159-mobile-controller"
+    ]
+  },
+  {
+    "path": "css/27-v6160-mobile-intro-guard.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6160-mobile-intro-guard"
+    ]
+  },
+  {
+    "path": "js/controllers/40-v6161-orbit-resume.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6161-orbit-resume"
+    ]
+  },
+  {
+    "path": "css/28-v6162-orion.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6162-orion"
+    ]
+  },
+  {
+    "path": "js/controllers/41-v6162-orion.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6162-orion"
+    ]
+  },
+  {
+    "path": "css/29-v6163-refinement.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6163-refinement"
+    ]
+  },
+  {
+    "path": "js/controllers/42-v6163-refinement-script.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6163-refinement-script"
+    ]
+  },
+  {
+    "path": "css/30-v6165-precision.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6165-precision",
+      "v6166-logo"
+    ]
+  },
+  {
+    "path": "js/controllers/43-v6166-interaction.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6166-interaction"
+    ]
+  },
+  {
+    "path": "css/31-v6167-keyboard-harmony.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6167-keyboard-harmony"
+    ]
+  },
+  {
+    "path": "js/controllers/44-v6167-keyboard-harmony.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6167-keyboard-harmony"
+    ]
+  },
+  {
+    "path": "css/32-v6168-envelope-style.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6168-envelope-style"
+    ]
+  },
+  {
+    "path": "js/controllers/45-v6168-envelope-controls.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6168-envelope-controls"
+    ]
+  },
+  {
+    "path": "css/33-v6169-atmosphere.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6169-atmosphere",
+      "v6170-envelope-zones"
+    ]
+  },
+  {
+    "path": "js/controllers/46-v6170-envelope-zones.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6170-envelope-zones"
+    ]
+  },
+  {
+    "path": "css/34-v6173-refinements.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6173-refinements"
+    ]
+  },
+  {
+    "path": "js/controllers/47-v6173-layout.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6173-layout"
+    ]
+  },
+  {
+    "path": "css/35-v6174-polish.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6174-polish"
+    ]
+  },
+  {
+    "path": "js/controllers/48-v6174-polish-js.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6174-polish-js"
+    ]
+  },
+  {
+    "path": "css/36-v6175-quiet.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6175-quiet"
+    ]
+  },
+  {
+    "path": "js/controllers/49-v6175-quiet-script.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6175-quiet-script"
+    ]
+  },
+  {
+    "path": "css/37-v6176-gravity-atmosphere.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6176-gravity-atmosphere",
+      "v6178-panel-fit",
+      "v6179-workspace",
+      "v6180-version",
+      "v6181-touch-layout"
+    ]
+  },
+  {
+    "path": "js/controllers/50-v6181-touch-controller.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6181-touch-controller"
+    ]
+  },
+  {
+    "path": "css/38-v6182-mobile-controls.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6182-mobile-controls"
+    ]
+  },
+  {
+    "path": "js/controllers/51-v6182-mobile-controls-script.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6182-mobile-controls-script"
+    ]
+  },
+  {
+    "path": "css/39-v6184-marker.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6184-marker",
+      "v6185-windows-compatibility",
+      "v6188-descriptor",
+      "recovery-guard-style",
+      "instrument-pages"
+    ]
+  },
+  {
+    "path": "js/controllers/52-instrument-pages-controller.js",
+    "kind": "js",
+    "source_blocks": [
+      "instrument-pages-controller"
+    ]
+  },
+  {
+    "path": "css/40-living-preview-192.css",
+    "kind": "css",
+    "source_blocks": [
+      "living-preview-192"
+    ]
+  },
+  {
+    "path": "js/controllers/53-living-preview-controller-192.js",
+    "kind": "js",
+    "source_blocks": [
+      "living-preview-controller-192"
+    ]
+  },
+  {
+    "path": "css/41-layout.css",
+    "kind": "css",
+    "source_blocks": [
+      "",
+      "living-phrase-p8"
+    ]
+  },
+  {
+    "path": "js/controllers/54-living-phrase-controller-p8.js",
+    "kind": "js",
+    "source_blocks": [
+      "living-phrase-controller-p8"
+    ]
+  },
+  {
+    "path": "css/42-context-inspector.css",
+    "kind": "css",
+    "source_blocks": [
+      "context-inspector",
+      "playing-tools-195",
+      "guided-target-195",
+      "phrase-layout-195",
+      "field-clearance-195",
+      "live-layers-196",
+      "field197",
+      "deck197",
+      "performance198",
+      "desk-panels"
+    ]
+  },
+  {
+    "path": "js/controllers/55-play-panels.js",
+    "kind": "js",
+    "source_blocks": [
+      "play-panels"
+    ]
+  },
+  {
+    "path": "css/43-layout.css",
+    "kind": "css",
+    "source_blocks": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "path": "js/controllers/56-gravity-wheel.js",
+    "kind": "js",
+    "source_blocks": [
+      "gravity-wheel"
+    ]
+  },
+  {
+    "path": "css/44-flow201.css",
+    "kind": "css",
+    "source_blocks": [
+      "flow201",
+      "v6209-play-rail-design",
+      "v6210-compact-edge",
+      "v6211-refinement"
+    ]
+  },
+  {
+    "path": "js/controllers/57-v6211-feedback.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6211-feedback"
+    ]
+  },
+  {
+    "path": "css/45-v6212-edge-layout.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6212-edge-layout",
+      "v6213-gravity-focus",
+      "v6214-panel-cleanup"
+    ]
+  },
+  {
+    "path": "js/controllers/58-v6214-shortcut-icons.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6214-shortcut-icons"
+    ]
+  },
+  {
+    "path": "css/46-v6215-stable-layout.css",
+    "kind": "css",
+    "source_blocks": [
+      "v6215-stable-layout",
+      "v6216-gravity-discovery",
+      "v6217-clean",
+      "v6218-looper-navigation",
+      "v6220-morph-orb-visual-fix",
+      "v6221-loop-morph-fader",
+      "v6222-live-recorder-css"
+    ]
+  },
+  {
+    "path": "js/controllers/59-v6222-live-recorder.js",
+    "kind": "js",
+    "source_blocks": [
+      "v6222-live-recorder"
+    ]
+  },
+  {
+    "path": "css/47-beta-support-style.css",
+    "kind": "css",
+    "source_blocks": [
+      "beta-support-style"
+    ]
+  },
+  {
+    "path": "js/controllers/60-beta-support.js",
+    "kind": "js",
+    "source_blocks": [
+      "beta-support"
+    ]
+  },
+  {
+    "path": "css/48-spatial.css",
+    "kind": "css",
+    "source_blocks": [
+      "6.226 spatial"
+    ]
+  },
+  {
+    "path": "js/audio/spatial.js",
+    "kind": "js",
+    "source_blocks": [
+      "6.226 spatial"
+    ]
+  },
+  {
+    "path": "js/controllers/61-spatial.js",
+    "kind": "js",
+    "source_blocks": [
+      "6.226 spatial"
+    ]
+  }
+]

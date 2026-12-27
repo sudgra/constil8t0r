@@ -1,0 +1,1 @@
+(()=>{const strip=document.getElementById('harmonyStripContent');if(!strip)return;let frame=0;new MutationObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(typeof resizeConstellation==='function')resizeConstellation()})}).observe(strip,{attributes:true,attributeFilter:['hidden']});})();

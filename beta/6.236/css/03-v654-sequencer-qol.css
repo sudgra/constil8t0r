@@ -1,0 +1,6 @@
+
+.inline-step-editor .step-dial{width:72px;max-width:72px;text-align:center;background:linear-gradient(180deg,#1d3740,#10252e);border:1px solid #557a78;border-radius:8px;color:#c5f9e9;font:700 12px ui-monospace,monospace;padding:8px 7px;cursor:ns-resize;touch-action:none;user-select:none;outline-offset:2px}
+.inline-step-editor .step-dial:hover,.inline-step-editor .step-dial:focus-visible{border-color:#9ce4cb;box-shadow:0 0 0 1px #67cfb633;background:#24433f}
+#mainClearSequence{padding:7px 10px;white-space:nowrap;font-size:11px;opacity:.85}
+#mainClearSequence:hover{opacity:1}
+@media (min-width:851px){#panel-harmony,#panel-sequencer{max-height:min(72dvh,670px);max-width:calc((100vw - 44px)/2)}}

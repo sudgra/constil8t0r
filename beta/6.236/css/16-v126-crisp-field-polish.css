@@ -1,0 +1,19 @@
+
+/* Visible lettering distinguishes the two editing panels. */
+.xy-performance-bar [data-quick="envelope"],.xy-performance-bar [data-quick="fx"],.xy-performance-bar [data-quick="input"]{font:700 9px/1 system-ui!important;letter-spacing:-.02em;min-width:32px!important}
+/* Actions grow only while hovered / keyboard focused; remain compact otherwise. */
+.xy-performance-bar [data-quick="release"],.xy-performance-bar [data-quick="all"]{
+  min-width:31px!important;width:33px!important;max-width:34px!important;overflow:hidden!important;
+  padding:4px 6px!important;white-space:nowrap!important;font-size:12px!important;
+  transition:width .20s ease,max-width .20s ease,background .16s ease!important;
+}
+.xy-performance-bar [data-quick="release"]:hover,.xy-performance-bar [data-quick="release"]:focus-visible{width:128px!important;max-width:128px!important}
+.xy-performance-bar [data-quick="all"]:hover,.xy-performance-bar [data-quick="all"]:focus-visible{width:100px!important;max-width:100px!important}
+.xy-performance-bar [data-quick="release"] .hover-label,.xy-performance-bar [data-quick="all"] .hover-label{font:700 9px system-ui;letter-spacing:.02em;opacity:0;max-width:0;overflow:hidden;transition:opacity .13s ease .06s,max-width .2s ease}
+.xy-performance-bar [data-quick="release"]:hover .hover-label,.xy-performance-bar [data-quick="release"]:focus-visible .hover-label,
+.xy-performance-bar [data-quick="all"]:hover .hover-label,.xy-performance-bar [data-quick="all"]:focus-visible .hover-label{opacity:1;max-width:100px;margin-left:5px}
+.xy-performance-bar [data-quick="release"],.xy-performance-bar [data-quick="all"]{display:flex!important;align-items:center!important;justify-content:center!important}
+.stagehead #betaFocusToggle{margin-left:5px!important;flex:0 0 auto;padding:5px 8px!important;min-height:27px!important}
+#audioInputGroup.mic-focused{border:1px solid rgba(126,217,192,.65)!important;box-shadow:0 0 14px rgba(109,220,192,.16),inset 0 0 11px rgba(109,220,192,.07);transition:box-shadow .45s,border .45s}
+.canvaswrap>.proximity-panel{max-height:min(65%,310px)!important}
+@media(max-width:650px){.xy-performance-bar [data-quick="release"]:hover,.xy-performance-bar [data-quick="all"]:hover{width:36px!important;max-width:36px!important}.xy-performance-bar [data-quick] .hover-label{display:none!important}.stagehead #betaFocusToggle{font-size:9px!important;padding:4px 5px!important}}

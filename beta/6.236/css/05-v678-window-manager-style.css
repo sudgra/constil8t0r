@@ -1,0 +1,6 @@
+
+.desktop-dock .window-auto-toggle{border:1px solid #5b807d;background:#21383c;color:#c3e6dc;font-size:10px;letter-spacing:.02em}
+.desktop-dock .window-auto-toggle[aria-pressed="true"]{background:#294f49;border-color:#76c5ac;color:#e4fff5}
+.desktop-dock .window-auto-toggle[aria-pressed="false"]{opacity:.64;background:#1a2934}
+.desktop-dock .window-auto-toggle:focus-visible{outline:2px solid #98ead4;outline-offset:2px}
+@media(max-width:850px){.desktop-dock .window-auto-toggle{position:sticky;left:0;z-index:2}}

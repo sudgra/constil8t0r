@@ -1,0 +1,8 @@
+
+@media (pointer:coarse){
+ body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ body input:not([readonly]):not([type=range]):not([type=checkbox]):not([type=button]),body textarea,body [contenteditable=true]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+ #mobile159 .feedback174,#mobile159 [data-action=delete],#mobile159 [data-action=spawn]{display:none!important}
+ #panel-fx .mobile-fx-group{display:block;margin:10px 0;padding:10px;border:1px solid #39434a;border-radius:5px}
+ #panel-fx .mobile-fx-group .rail-title{margin-bottom:8px}
+}
